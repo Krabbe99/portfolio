@@ -99,7 +99,7 @@ button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:poin
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.colh{font-size:15px!important;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:0 0 22px!important}
 @media(max-width:820px){.two{grid-template-columns:1fr;gap:12px}}
 @media(max-width:720px){.skills{grid-template-columns:1fr}.wrap{padding:0 24px}.wrap.hero{padding:44px 24px 40px}.hero h1{font-size:clamp(38px,12vw,64px)}.hero p.lead{font-size:16px}.hero .role{font-size:18px}.stats{margin-top:40px}}
-.chlink{display:inline-block;margin-left:6px;color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}.chlink:hover{text-decoration:underline}
+.chlink{display:inline-block;margin:6px 0 0;color:var(--acc);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.chlink:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -247,7 +247,7 @@ function draw(){
   $("tabs").innerHTML=D.cats.map(c=>`<button class="tab" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
   const subs=D.subs[cur]||[];if(!subs.some(x=>x.n===sub))sub="";
   $("subtabs").innerHTML=subs.length?[{n:"Tất cả nhóm"},...subs].map(x=>`<button class="tab sm" aria-pressed="${x.n===sub||(!sub&&x.n==="Tất cả nhóm")}" data-s="${x.n==="Tất cả nhóm"?"":x.n}">${x.n}</button>`).join(""):"";
-  const cd=subs.find(x=>x.n===sub);$("subdesc").innerHTML=cd?`${cd.d}${cd.ch?` <a class="chlink" href="${cd.ch}" target="_blank" rel="noopener">Xem kênh TikTok ${cd.chLabel||""} ↗</a>`:""}`:"";$("subdesc").hidden=!cd;
+  const cd=subs.find(x=>x.n===sub);$("subdesc").innerHTML=cd?`${cd.d}${cd.ch?`<br><a class="chlink" href="${cd.ch}" target="_blank" rel="noopener">Xem kênh TikTok ${cd.chLabel||""} ↗</a>`:""}`:"";$("subdesc").hidden=!cd;
   $("projects").innerHTML=D.projects.filter(p=>cur===D.cats[0]?p.feat:(p.co===cur&&(!sub||p.sub===sub))).map((p,i)=>`<article class="card"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy">`:''}<span class="lbl">${p.c}</span>${p.vid?`<button class="play" data-v="${p.vid}" data-u="${p.url||''}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:''}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${p.vid?`<button class="more" data-v="${p.vid}" data-u="${p.url||''}" data-t="${p.t}">Xem video</button>`:''}</div></article>`).join("");
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.c;sub="";draw()}});
