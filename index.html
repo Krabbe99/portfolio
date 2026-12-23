@@ -128,12 +128,6 @@ body,header.nav,section,.sgroup,.card,.tab{transition:background-color .25s ease
 .hero-shell .hero{position:relative;z-index:1}
 .hero h1 span{background:linear-gradient(120deg,var(--acc),color-mix(in srgb,var(--acc2) 65%,var(--acc)));-webkit-background-clip:text;background-clip:text;color:transparent}
 .mtag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mute)}
-.marquee{position:relative;overflow:hidden;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 65%,var(--bg));padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mtrack{display:flex;width:max-content;gap:36px;align-items:center;animation:marq 30s linear infinite;will-change:transform}
-.marquee:hover .mtrack{animation-play-state:paused}
-.mitem{display:inline-flex;align-items:center;gap:36px;font:700 14px "Montserrat","Be Vietnam Pro",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.mitem::after{content:"✦";color:var(--acc);font-size:12px;opacity:.85}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 #about,#exp{background:color-mix(in srgb,var(--panel) 52%,var(--bg))}
 .photo{box-shadow:12px 12px 0 color-mix(in srgb,var(--acc) 18%,transparent),0 18px 36px color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .3s ease,box-shadow .3s ease}
 .photo:hover{transform:translateY(-4px);box-shadow:16px 16px 0 color-mix(in srgb,var(--acc) 26%,transparent),0 24px 44px color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -155,8 +149,8 @@ body,header.nav,section,.sgroup,.card,.tab{transition:background-color .25s ease
 .card:hover .play,.play:hover{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 28%,transparent),0 8px 24px rgba(0,0,0,.4)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:720px){.photo{box-shadow:8px 8px 0 color-mix(in srgb,var(--acc) 18%,transparent),0 12px 24px color-mix(in srgb,var(--ink) 10%,transparent)}.marquee{padding:13px 0}.mtrack{gap:24px}.mitem{gap:24px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.mtrack{animation:none!important;flex-wrap:wrap;justify-content:center;width:auto;padding:0 16px;gap:10px 18px}.mitem.dup{display:none}}
+@media(max-width:720px){.photo{box-shadow:8px 8px 0 color-mix(in srgb,var(--acc) 18%,transparent),0 12px 24px color-mix(in srgb,var(--ink) 10%,transparent)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -178,7 +172,6 @@ body,header.nav,section,.sgroup,.card,.tab{transition:background-color .25s ease
 <div class="stats" id="stats"></div>
 </div>
 </div>
-<div class="marquee" aria-label="Thương hiệu và kênh đã hợp tác"><div class="mtrack" id="mtrack"></div></div>
 
 <section id="about"><div class="wrap">
 <h2>Về tôi</h2><p class="sub">Vài dòng để bạn biết tôi là ai và làm việc thế nào.</p>
@@ -236,7 +229,6 @@ const D = {
   ],
   ai: ["ChatGPT","Gemini","CapCut AI","Tạo phụ đề & lồng tiếng AI","Viết kịch bản / ý tưởng","Tạo ảnh minh họa"],
   soft: ["Giải quyết vấn đề","Sáng tạo","Quản lý thời gian","Làm việc nhóm","Giao tiếp","Thích nghi","Tự tạo động lực"],
-  brands: ["Long Khoa Học","Xin Chào Việt Nam","Toshiba","GoChek","Brushie","Wilit","CSGT Ninh Bình","VS Racing","Vivimoon","Danny Dzuy","Ramen Mafia","JinPro Network"],
   cats: ["Tất cả","JinPro Network","Long Khoa Học & Xin Chào Việt Nam","Freelance"],
   subs: {
     "Long Khoa Học & Xin Chào Việt Nam":[
@@ -267,9 +259,9 @@ const D = {
     {"t": "Etesia", "c": "Quay & dựng", "co": "Freelance", "d": "Video review trải nghiệm nhà hàng Etēsia cho kênh Danny Dzuy.", "tags": ["Quay & dựng", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_etesia.webp", "vid": "11kBmzvTPhyioYXN6OXN9mjU_dCK0zIeI", "g": ["#b5179e", "#f72585"], "feat": 1},
     {"t": "Góc khuất thịt công nghệ", "c": "Quay & dựng", "co": "Freelance", "d": "Video review ẩm thực cho kênh Danny Dzuy.", "tags": ["Quay & dựng", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_thit.webp", "vid": "1kn24uK_lOvQb4SP4pbJX-hCEqW8_5eM4", "g": ["#b5179e", "#f72585"]},
     {"t": "Review cơm", "c": "Quay & dựng", "co": "Freelance", "d": "Video review món cơm cho kênh Danny Dzuy.", "tags": ["Quay & dựng", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_com.webp", "vid": "1by2M5Z6kGVvGSaHGqQTtn_UHOEMYpLC-", "g": ["#b5179e", "#f72585"]},
-    {"t": "Nước dùng", "c": "Quay & dựng", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (nước dùng hầm xương).", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_nuocdung.webp", "vid": "1_TNirezb2tCxDTLQfoUdijeYulqutdnN", "g": ["#b5179e", "#f72585"], "feat": 1},
-    {"t": "Ớt chưng ramen", "c": "Quay & dựng", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (ớt chưng tự làm).", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_otchung.webp", "vid": "1sHQ05FBvCnzcuUgJ-b7ktNxwhKQKawSy", "g": ["#b5179e", "#f72585"]},
-    {"t": "Mỳ Meso", "c": "Quay & dựng", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (mỳ Meso).", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_meso.webp", "vid": "1QxWPikW_Tdt_SRM2dgLiBDsjO5AKbCNQ", "g": ["#b5179e", "#f72585"]}
+    {"t": "Nước dùng", "c": "Quay & dựng", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (nước dùng hầm xương quá 8 tiếng).", "stat": "25.8K view", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_nuocdung.webp", "vid": "1_TNirezb2tCxDTLQfoUdijeYulqutdnN", "g": ["#b5179e", "#f72585"], "feat": 1},
+    {"t": "Ớt chưng ramen", "c": "Quay & dựng", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (ớt chưng tự làm).", "stat": "14.2K view", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_otchung.webp", "vid": "1sHQ05FBvCnzcuUgJ-b7ktNxwhKQKawSy", "g": ["#b5179e", "#f72585"]},
+    {"t": "Mỳ Meso", "c": "Quay & dựng", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (tương Miso Nhật Bản).", "stat": "12.4K view", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_meso.webp", "vid": "1QxWPikW_Tdt_SRM2dgLiBDsjO5AKbCNQ", "g": ["#b5179e", "#f72585"]}
   ],
   exp: [
     ["2026 – 2027","Editor · Long Khoa Học & Xin Chào Việt Nam","Dựng hậu kỳ các sản phẩm theo booking và dựng lại content quay cho công ty, đảm bảo đúng định hướng nội dung, nhịp điệu hình ảnh và tiến độ bàn giao."],
@@ -296,7 +288,6 @@ $("logo").textContent="🦀 "+D.nick+"."; $("avail").textContent=D.avail;
 $("name").innerHTML=D.name[0]+"<span>"+D.name[1]+"</span>";
 $("role").textContent=D.role; $("lead").textContent=D.lead;
 $("avatar").innerHTML=`<img src="${PHOTO}" alt="Ảnh Trương Anh Quân đang quay phim">`;
-$("mtrack").innerHTML=D.brands.map(b=>`<span class="mitem">${b}</span>`).join("")+D.brands.map(b=>`<span class="mitem dup" aria-hidden="true">${b}</span>`).join("");
 $("stats").innerHTML=D.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
 $("aboutText").innerHTML=D.about.map(p=>`<p>${p}</p>`).join("");
 $("skillList").innerHTML=D.skills.map(g=>`<div class="sgroup"><h3>${g.g}</h3>${g.items.map(s=>`<div class="skill"><div class="row"><span class="nm">${ICON[s[0]]||""}${s[0]}</span><span>${s[1]}%</span></div><div class="bar"><i data-w="${s[1]}"></i></div></div>`).join("")}</div>`).join("")+`<div class="sgroup"><h3>Ứng dụng AI</h3><div class="chips">${D.ai.map(x=>`<span>${x}</span>`).join("")}</div></div><div class="sgroup"><h3>Kỹ năng mềm</h3><div class="chips">${D.soft.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
