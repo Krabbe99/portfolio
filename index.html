@@ -94,6 +94,7 @@ button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:poin
 .vmodal::backdrop{background:rgba(0,0,0,.75)}.vmodal .x{position:absolute;top:6px;right:10px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
 .vbox iframe{display:block;width:100%;height:min(80vh,560px);border:0}.vbox .alt{display:block;text-align:center;padding:10px;color:#fff;font-size:14px}
 .subtabs{margin-top:-10px}.tab.sm{font-size:13px;padding:5px 13px;background:transparent}.tab.sm[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}.subtabs:empty{display:none}
+.subdesc{margin:-4px 0 22px;padding:12px 16px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 12px 12px 0;color:var(--mute);font-size:15px;max-width:70ch}
 </style>
 </head>
 <body>
@@ -127,6 +128,7 @@ button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:poin
 <h2>Dự án nổi bật</h2><p class="sub">Chọn công ty hoặc nhóm để lọc.</p>
 <div class="tabs" id="tabs"></div>
 <div class="tabs subtabs" id="subtabs"></div>
+<p class="subdesc" id="subdesc" hidden></p>
 <div class="grid" id="projects"></div>
 </div></section>
 
@@ -170,16 +172,21 @@ const D = {
   ],
   soft: ["Giải quyết vấn đề","Sáng tạo","Quản lý thời gian","Làm việc nhóm","Giao tiếp","Thích nghi","Tự tạo động lực"],
   cats: ["Tất cả","JinPro Network","Long Khoa Học & Xin Chào Việt Nam","Freelance"],
-  subs: {"Long Khoa Học & Xin Chào Việt Nam":["Booking","Thương hiệu & TVC","CSGT Ninh Bình"]},
+  subs: {"Long Khoa Học & Xin Chào Việt Nam":[
+    {n:"Booking Long Khoa Học",d:"Các dự án được booking quay review sản phẩm: giới thiệu tính năng, trải nghiệm thực tế và truyền tải thông điệp thương hiệu theo cách gần gũi, dễ tin."},
+    {n:"Xin Chào Việt Nam & Hành trình di sản",d:"Sản xuất các video về văn hoá Việt Nam: kể chuyện về di sản, con người và những giá trị truyền thống bằng ngôn ngữ hình ảnh hiện đại."},
+    {n:"VS Racing & VS Pickleball",d:"Các video content và quảng cáo thương hiệu: từ TVC đến nội dung mạng xã hội, giữ nhịp dựng nhanh, mạnh và đúng tinh thần thể thao."},
+    {n:"CSGT Ninh Bình",d:"Nội dung truyền thông cho Phòng CSGT tỉnh Ninh Bình: video hướng dẫn, tuyên truyền, trình bày rõ ràng và dễ hiểu với người dân."}
+  ]},
   projects: [
-    {t:"Brushie",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video quảng cáo sản phẩm Brushie.",tags:["Dựng hậu kỳ", "Booking"],sub:"Booking",feat:1,img:"assets/brushie.webp",vid:"1UgrAsdrU2VhfUEMMvlW43KksFSD6RwWV",g:["#d6246e","#ff6fa5"]},
-    {t:"GoChek",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video giới thiệu GoChek theo booking.",tags:["Dựng hậu kỳ", "Booking"],sub:"Booking",feat:1,img:"assets/gochek.webp",vid:"1uS8RpWVlqNjNMjAUBBzbngtrMzhZdwPH",g:["#d6246e","#ff6fa5"]},
-    {t:"Tủ lạnh Toshiba",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video review tủ lạnh Toshiba tại điểm bán.",tags:["Dựng hậu kỳ", "Review"],sub:"Booking",feat:1,img:"assets/toshiba.webp",vid:"1I9y2_L3ltSHLboYUMQGU4qqm13G1hfqS",g:["#d6246e","#ff6fa5"]},
-    {t:"Đèn bàn Wilit U2B",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video giới thiệu đèn bàn Wilit U2B.",tags:["Dựng hậu kỳ", "Booking"],sub:"Booking",img:"assets/wilit.webp",vid:"12BVeqSykcDXFGoILloBi1FU5NzxrtDa8",g:["#d6246e","#ff6fa5"]},
-    {t:"Bố cục làn điệu giá hàng Quan",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Sản phẩm dựng cho Xin Chào Việt Nam.",tags:["Dựng hậu kỳ", "Xin Chào Việt Nam"],sub:"Thương hiệu & TVC",feat:1,img:"assets/xcvn.webp",vid:"1IwxD8ZmPgT-lUS9XsBoDMeRCDLY41loc",g:["#d6246e","#ff6fa5"]},
+    {t:"Brushie",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video quảng cáo sản phẩm Brushie.",tags:["Dựng hậu kỳ", "Booking"],sub:"Booking Long Khoa Học",feat:1,img:"assets/brushie.webp",vid:"1UgrAsdrU2VhfUEMMvlW43KksFSD6RwWV",g:["#d6246e","#ff6fa5"]},
+    {t:"GoChek",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video giới thiệu GoChek theo booking.",tags:["Dựng hậu kỳ", "Booking"],sub:"Booking Long Khoa Học",feat:1,img:"assets/gochek.webp",vid:"1uS8RpWVlqNjNMjAUBBzbngtrMzhZdwPH",g:["#d6246e","#ff6fa5"]},
+    {t:"Tủ lạnh Toshiba",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video review tủ lạnh Toshiba tại điểm bán.",tags:["Dựng hậu kỳ", "Review"],sub:"Booking Long Khoa Học",feat:1,img:"assets/toshiba.webp",vid:"1I9y2_L3ltSHLboYUMQGU4qqm13G1hfqS",g:["#d6246e","#ff6fa5"]},
+    {t:"Đèn bàn Wilit U2B",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video giới thiệu đèn bàn Wilit U2B.",tags:["Dựng hậu kỳ", "Booking"],sub:"Booking Long Khoa Học",img:"assets/wilit.webp",vid:"12BVeqSykcDXFGoILloBi1FU5NzxrtDa8",g:["#d6246e","#ff6fa5"]},
+    {t:"Bố cục làn điệu giá hàng Quan",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Sản phẩm dựng cho Xin Chào Việt Nam.",tags:["Dựng hậu kỳ", "Xin Chào Việt Nam"],sub:"Xin Chào Việt Nam & Hành trình di sản",feat:1,img:"assets/xcvn.webp",vid:"1IwxD8ZmPgT-lUS9XsBoDMeRCDLY41loc",g:["#d6246e","#ff6fa5"]},
     {t:"Hướng dẫn nộp phạt trên cổng dịch vụ công",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video hướng dẫn cho Phòng CSGT tỉnh Ninh Bình.",tags:["Dựng hậu kỳ", "Hướng dẫn"],sub:"CSGT Ninh Bình",feat:1,img:"assets/csgt1.webp",vid:"1V0FDaUoGt1sCGhSwlFsIkB8ATyx9UnmL",g:["#d6246e","#ff6fa5"]},
     {t:"Ưu điểm GPLX online",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video truyền thông cho Phòng CSGT tỉnh Ninh Bình.",tags:["Dựng hậu kỳ", "Truyền thông"],sub:"CSGT Ninh Bình",img:"assets/csgt2.webp",vid:"1TAy7tNHm8efQjfZFNPI7m1ypHF2Iatb-",g:["#d6246e","#ff6fa5"]},
-    {t:"TVC VS Racing",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"TVC cho VS Racing và VS Pickleball.",tags:["TVC", "Dựng hậu kỳ"],sub:"Thương hiệu & TVC",feat:1,img:"assets/vsracing.webp",vid:"1m3Fk-m1hlQyyI6KewGJeuPRbkQzus3OS",g:["#d6246e","#ff6fa5"]},
+    {t:"TVC VS Racing",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"TVC cho VS Racing và VS Pickleball.",tags:["TVC", "Dựng hậu kỳ"],sub:"VS Racing & VS Pickleball",feat:1,img:"assets/vsracing.webp",vid:"1m3Fk-m1hlQyyI6KewGJeuPRbkQzus3OS",g:["#d6246e","#ff6fa5"]},
     {t:"Sản phẩm JinPro Network đang cập nhật",c:"Dựng video",co:"JinPro Network",d:"Các sản phẩm quay dựng tại JinPro Network sẽ được bổ sung tại đây.",tags:["Quay","Dựng"],g:["#7a1c4f","#e0489b"]},
     {t:"Job freelance đang cập nhật",c:"Dựng video",co:"Freelance",d:"Các job freelance nổi bật sẽ được bổ sung tại đây.",tags:["Quay","Chụp","Dựng"],g:["#b5179e","#f72585"]}
   ],
@@ -219,8 +226,9 @@ $("foot").textContent="© "+new Date().getFullYear()+" "+full;
 let cur=D.cats[0],sub="";
 function draw(){
   $("tabs").innerHTML=D.cats.map(c=>`<button class="tab" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
-  const subs=D.subs[cur]||[];if(!subs.includes(sub))sub="";
-  $("subtabs").innerHTML=subs.length?["Tất cả nhóm",...subs].map(c=>`<button class="tab sm" aria-pressed="${(c===sub)||(!sub&&c==="Tất cả nhóm")}" data-s="${c==="Tất cả nhóm"?"":c}">${c}</button>`).join(""):"";
+  const subs=D.subs[cur]||[];if(!subs.some(x=>x.n===sub))sub="";
+  $("subtabs").innerHTML=subs.length?[{n:"Tất cả nhóm"},...subs].map(x=>`<button class="tab sm" aria-pressed="${x.n===sub||(!sub&&x.n==="Tất cả nhóm")}" data-s="${x.n==="Tất cả nhóm"?"":x.n}">${x.n}</button>`).join(""):"";
+  const cd=subs.find(x=>x.n===sub);$("subdesc").textContent=cd?cd.d:"";$("subdesc").hidden=!cd;
   $("projects").innerHTML=D.projects.filter(p=>cur===D.cats[0]?p.feat:(p.co===cur&&(!sub||p.sub===sub))).map((p,i)=>`<article class="card"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy">`:''}<span class="lbl">${p.c}</span>${p.vid?`<button class="play" data-v="${p.vid}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:''}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${p.vid?`<button class="more" data-v="${p.vid}" data-t="${p.t}">Xem video</button>`:''}</div></article>`).join("");
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.c;sub="";draw()}});
