@@ -172,6 +172,7 @@ const D = {
     {g:"Dựng video",items:[["Adobe Premiere",90],["CapCut",85],["DaVinci Resolve",75],["Adobe After Effects",70]]},
     {g:"Thiết kế",items:[["Adobe Illustrator",80],["Adobe Photoshop",85],["Adobe InDesign",70],["Canva",90]]}
   ],
+  ai: ["ChatGPT","Gemini","CapCut AI","Tạo phụ đề & lồng tiếng AI","Viết kịch bản / ý tưởng","Tạo ảnh minh họa"],
   soft: ["Giải quyết vấn đề","Sáng tạo","Quản lý thời gian","Làm việc nhóm","Giao tiếp","Thích nghi","Tự tạo động lực"],
   cats: ["Tất cả","JinPro Network","Long Khoa Học & Xin Chào Việt Nam","Freelance"],
   subs: {"Long Khoa Học & Xin Chào Việt Nam":[
@@ -219,7 +220,7 @@ $("role").textContent=D.role; $("lead").textContent=D.lead;
 $("avatar").innerHTML=`<img src="${PHOTO}" alt="Ảnh Trương Anh Quân đang quay phim">`;
 $("stats").innerHTML=D.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
 $("aboutText").innerHTML=D.about.map(p=>`<p>${p}</p>`).join("");
-$("skillList").innerHTML=D.skills.map(g=>`<div class="sgroup"><h3>${g.g}</h3>${g.items.map(s=>`<div class="skill"><div class="row"><span class="nm">${ICON[s[0]]||""}${s[0]}</span><span>${s[1]}%</span></div><div class="bar"><i data-w="${s[1]}"></i></div></div>`).join("")}</div>`).join("")+`<div class="sgroup wide"><h3>Kỹ năng mềm</h3><div class="chips">${D.soft.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
+$("skillList").innerHTML=D.skills.map(g=>`<div class="sgroup"><h3>${g.g}</h3>${g.items.map(s=>`<div class="skill"><div class="row"><span class="nm">${ICON[s[0]]||""}${s[0]}</span><span>${s[1]}%</span></div><div class="bar"><i data-w="${s[1]}"></i></div></div>`).join("")}</div>`).join("")+`<div class="sgroup"><h3>Ứng dụng AI</h3><div class="chips">${D.ai.map(x=>`<span>${x}</span>`).join("")}</div></div><div class="sgroup"><h3>Kỹ năng mềm</h3><div class="chips">${D.soft.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
 $("timeline").innerHTML=D.exp.map(e=>`<li${e[3]?' class="nodot"':''}>${e[0]?`<time>${e[0]}</time>`:''}<h3>${e[1]}</h3><p>${e[2]}</p></li>`).join("");
 $("edu").innerHTML=D.edu.map(e=>`<li><time>${e[0]}</time><h3 class="sch">${e[3]?`<i class="ic">${e[3]}</i>`:''}<span>${e[1]}</span></h3><p>${e[2]}</p></li>`).join("");
 $("contactText").textContent=D.contactText;
