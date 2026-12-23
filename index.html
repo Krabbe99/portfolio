@@ -25,7 +25,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .nav nav{display:flex;gap:18px;font-size:14px;font-weight:500;overflow-x:auto}
 .nav nav a{text-decoration:none;color:var(--mute);white-space:nowrap}.nav nav a:hover{color:var(--ink)}
 #theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;width:36px;height:36px;cursor:pointer;font-size:16px;flex:none}
-.hero{padding:72px 0 56px}
+.hero{padding:72px 20px 56px}
 .avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:500}
 .pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.avail i{width:9px;height:9px;border-radius:50%;background:#1fa971;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,169,113,.0);opacity:.6}0%{box-shadow:0 0 0 0 rgba(31,169,113,.5)}}
@@ -96,12 +96,15 @@ button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:poin
 .subtabs{margin-top:-10px}.tab.sm{font-size:13px;padding:5px 13px;background:transparent}.tab.sm[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}.subtabs:empty{display:none}
 .subdesc{margin:-4px 0 22px;padding:12px 16px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 12px 12px 0;color:var(--mute);font-size:15px;max-width:70ch}
 .vbox iframe.tt{width:min(100%,340px);height:min(78vh,740px);margin:0 auto;background:#000}.vbox iframe.fb{height:min(70vh,420px)}.vmodal{width:min(94vw,900px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.colh{font-size:15px!important;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:0 0 22px!important}
+@media(max-width:820px){.two{grid-template-columns:1fr;gap:12px}}
+@media(max-width:720px){.hero{padding:44px 24px 40px}.wrap{padding:0 24px}.hero h1{font-size:clamp(38px,12vw,64px)}.hero p.lead{font-size:16px}.hero .role{font-size:18px}.stats{margin-top:40px}}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
 <a class="logo" href="#top" id="logo"></a>
-<nav><a href="#about">Giới thiệu</a><a href="#skills">Kỹ năng</a><a href="#work">Dự án</a><a href="#exp">Kinh nghiệm</a><a href="#edu-sec">Học vấn</a><a href="#contact">Liên hệ</a></nav>
+<nav><a href="#about">Giới thiệu</a><a href="#skills">Kỹ năng</a><a href="#exp">Kinh nghiệm</a><a href="#work">Dự án</a><a href="#contact">Liên hệ</a></nav>
 <button id="theme" aria-label="Đổi giao diện sáng/tối">◐</button>
 </div></header>
 
@@ -125,22 +128,20 @@ button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:poin
 <div class="skills" id="skillList"></div>
 </div></section>
 
+<section id="exp"><div class="wrap">
+<h2>Kinh nghiệm &amp; Học vấn</h2><p class="sub">Nơi mình đã làm việc và nền tảng học tập phía sau.</p>
+<div class="two">
+<div><h3 class="colh">Kinh nghiệm</h3><ul class="tl" id="timeline"></ul></div>
+<div id="edu-sec"><h3 class="colh">Học vấn</h3><ul class="tl" id="edu"></ul></div>
+</div>
+</div></section>
+
 <section id="work"><div class="wrap">
 <h2>Dự án nổi bật</h2><p class="sub">Chọn công ty hoặc nhóm để lọc.</p>
 <div class="tabs" id="tabs"></div>
 <div class="tabs subtabs" id="subtabs"></div>
 <p class="subdesc" id="subdesc" hidden></p>
 <div class="grid" id="projects"></div>
-</div></section>
-
-<section id="exp"><div class="wrap">
-<h2>Kinh nghiệm</h2><p class="sub">Hành trình làm việc và học tập.</p>
-<ul class="tl" id="timeline"></ul>
-</div></section>
-
-<section id="edu-sec"><div class="wrap">
-<h2>Học vấn</h2><p class="sub">Nền tảng học tập và các khóa học chuyên sâu.</p>
-<ul class="tl" id="edu"></ul>
 </div></section>
 
 <section id="contact"><div class="wrap">
