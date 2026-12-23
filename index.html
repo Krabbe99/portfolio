@@ -99,6 +99,7 @@ button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:poin
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.colh{font-size:15px!important;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:0 0 22px!important}
 @media(max-width:820px){.two{grid-template-columns:1fr;gap:12px}}
 @media(max-width:720px){.skills{grid-template-columns:1fr}.wrap{padding:0 24px}.wrap.hero{padding:44px 24px 40px}.hero h1{font-size:clamp(38px,12vw,64px)}.hero p.lead{font-size:16px}.hero .role{font-size:18px}.stats{margin-top:40px}}
+.chlink{display:inline-block;margin-left:6px;color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}.chlink:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -175,12 +176,19 @@ const D = {
   ai: ["ChatGPT","Gemini","CapCut AI","Tạo phụ đề & lồng tiếng AI","Viết kịch bản / ý tưởng","Tạo ảnh minh họa"],
   soft: ["Giải quyết vấn đề","Sáng tạo","Quản lý thời gian","Làm việc nhóm","Giao tiếp","Thích nghi","Tự tạo động lực"],
   cats: ["Tất cả","JinPro Network","Long Khoa Học & Xin Chào Việt Nam","Freelance"],
-  subs: {"Long Khoa Học & Xin Chào Việt Nam":[
-    {n:"Booking Long Khoa Học",d:"Các dự án được booking quay review sản phẩm: giới thiệu tính năng, trải nghiệm thực tế và truyền tải thông điệp thương hiệu theo cách gần gũi, dễ tin."},
-    {n:"Xin Chào Việt Nam & Hành trình di sản",d:"Sản xuất các video về văn hoá Việt Nam: kể chuyện về di sản, con người và những giá trị truyền thống bằng ngôn ngữ hình ảnh hiện đại."},
-    {n:"VS Racing & VS Pickleball",d:"Các video content và quảng cáo thương hiệu: từ TVC đến nội dung mạng xã hội, giữ nhịp dựng nhanh, mạnh và đúng tinh thần thể thao."},
-    {n:"CSGT Ninh Bình",d:"Nội dung truyền thông cho Phòng CSGT tỉnh Ninh Bình: video hướng dẫn, tuyên truyền, trình bày rõ ràng và dễ hiểu với người dân."}
-  ]},
+  subs: {
+    "Long Khoa Học & Xin Chào Việt Nam":[
+      {n:"Booking Long Khoa Học",d:"Các dự án được booking quay review sản phẩm: giới thiệu tính năng, trải nghiệm thực tế và truyền tải thông điệp thương hiệu theo cách gần gũi, dễ tin.",ch:"https://www.tiktok.com/@longkhoahoc",chLabel:"@longkhoahoc"},
+      {n:"Xin Chào Việt Nam & Hành trình di sản",d:"Sản xuất các video về văn hoá Việt Nam: kể chuyện về di sản, con người và những giá trị truyền thống bằng ngôn ngữ hình ảnh hiện đại.",ch:"https://www.tiktok.com/@hanhtrinhdisan.xcvn",chLabel:"@hanhtrinhdisan.xcvn"},
+      {n:"VS Racing & VS Pickleball",d:"Các video content và quảng cáo thương hiệu: từ TVC đến nội dung mạng xã hội, giữ nhịp dựng nhanh, mạnh và đúng tinh thần thể thao."},
+      {n:"CSGT Ninh Bình",d:"Nội dung truyền thông cho Phòng CSGT tỉnh Ninh Bình: video hướng dẫn, tuyên truyền, trình bày rõ ràng và dễ hiểu với người dân."}
+    ],
+    "Freelance":[
+      {n:"Ở đây bán lens (Vivimoon)",d:"Sản xuất & dựng video tình huống ngắn cho kênh TikTok thương hiệu kính áp tròng Vivimoon, tập trung vào hook nhanh và tương tác tự nhiên.",ch:"https://www.tiktok.com/@vivimoon.chuyenbanlens",chLabel:"@vivimoon.chuyenbanlens"},
+      {n:"Danny Dzuy",d:"Dựng video review ẩm thực và trải nghiệm nhà hàng cho kênh TikTok Danny Dzuy, giữ nhịp dựng gọn, màu sắc hấp dẫn và rõ ý.",ch:"https://www.tiktok.com/@danny.dzuy",chLabel:"@danny.dzuy"},
+      {n:"Ramen Mafia",d:"Dựng các video kể chuyện ẩm thực và hậu trường bếp cho thương hiệu Ramen Mafia.",ch:"https://www.tiktok.com/@ramen.mafia",chLabel:"@ramen.mafia"}
+    ]
+  },
   projects: [
     {t:"Brushie",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video quảng cáo sản phẩm Brushie.",tags:["Dựng hậu kỳ", "Booking"],sub:"Booking Long Khoa Học",feat:1,url:"https://www.tiktok.com/@longkhoahoc/video/7688666766641351956",img:"assets/brushie.webp",vid:"1UgrAsdrU2VhfUEMMvlW43KksFSD6RwWV",g:["#d6246e","#ff6fa5"]},
     {t:"GoChek",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video giới thiệu GoChek theo booking.",tags:["Dựng hậu kỳ", "Booking"],sub:"Booking Long Khoa Học",feat:1,url:"https://www.tiktok.com/@longkhoahoc/video/7717493531350158612",img:"assets/gochek.webp",vid:"1uS8RpWVlqNjNMjAUBBzbngtrMzhZdwPH",g:["#d6246e","#ff6fa5"]},
@@ -191,7 +199,15 @@ const D = {
     {t:"Ưu điểm GPLX online",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video truyền thông cho Phòng CSGT tỉnh Ninh Bình.",tags:["Dựng hậu kỳ", "Truyền thông"],sub:"CSGT Ninh Bình",url:"https://www.facebook.com/share/v/197TH9Vpeb/",img:"assets/csgt2.webp",vid:"1TAy7tNHm8efQjfZFNPI7m1ypHF2Iatb-",g:["#d6246e","#ff6fa5"]},
     {t:"TVC VS Racing",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"TVC cho VS Racing và VS Pickleball.",tags:["TVC", "Dựng hậu kỳ"],sub:"VS Racing & VS Pickleball",feat:1,url:"https://www.facebook.com/share/v/1FebZ1HMDu/",img:"assets/vsracing.webp",vid:"1m3Fk-m1hlQyyI6KewGJeuPRbkQzus3OS",g:["#d6246e","#ff6fa5"]},
     {t:"Sản phẩm JinPro Network đang cập nhật",c:"Dựng video",co:"JinPro Network",d:"Các sản phẩm quay dựng tại JinPro Network sẽ được bổ sung tại đây.",tags:["Quay","Dựng"],g:["#7a1c4f","#e0489b"]},
-    {t:"Job freelance đang cập nhật",c:"Dựng video",co:"Freelance",d:"Các job freelance nổi bật sẽ được bổ sung tại đây.",tags:["Quay","Chụp","Dựng"],g:["#b5179e","#f72585"]}
+    {"t": "Vợ chồng xem lens", "c": "Dựng video", "co": "Freelance", "d": "Video tình huống cho kênh Ở đây bán lens – Vivimoon (11.1K view, 1.5K tim).", "tags": ["Dựng hậu kỳ", "Vivimoon"], "sub": "Ở đây bán lens (Vivimoon)", "img": "assets/vivi_vochong.webp", "vid": "1vZE3_1JQAusMvyRcizWOcPaNfDvkQNgP", "g": ["#b5179e", "#f72585"], "feat": 1},
+    {"t": "Thầy bói xem lens", "c": "Dựng video", "co": "Freelance", "d": "Video tình huống cho kênh Ở đây bán lens – Vivimoon (5.6K view, 650 tim).", "tags": ["Dựng hậu kỳ", "Vivimoon"], "sub": "Ở đây bán lens (Vivimoon)", "img": "assets/vivi_thayboi.webp", "vid": "1DM-aMCreIe5au0scgEZrUC4hToZDjV7U", "g": ["#b5179e", "#f72585"]},
+    {"t": "Đấu trí", "c": "Dựng video", "co": "Freelance", "d": "Video tình huống cho kênh Ở đây bán lens – Vivimoon.", "tags": ["Dựng hậu kỳ", "Vivimoon"], "sub": "Ở đây bán lens (Vivimoon)", "img": "assets/vivi_dautri.webp", "vid": "1nGjTmb9e0E9Y1XTHwjR5qQKhJkSyO5eI", "g": ["#b5179e", "#f72585"]},
+    {"t": "Etesia", "c": "Dựng video", "co": "Freelance", "d": "Video review trải nghiệm nhà hàng Etēsia cho kênh Danny Dzuy.", "tags": ["Dựng hậu kỳ", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_etesia.webp", "vid": "11kBmzvTPhyioYXN6OXN9mjU_dCK0zIeI", "g": ["#b5179e", "#f72585"], "feat": 1},
+    {"t": "Góc khuất thịt công nghệ", "c": "Dựng video", "co": "Freelance", "d": "Video review ẩm thực cho kênh Danny Dzuy.", "tags": ["Dựng hậu kỳ", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_thit.webp", "vid": "1kn24uK_lOvQb4SP4pbJX-hCEqW8_5eM4", "g": ["#b5179e", "#f72585"]},
+    {"t": "Review cơm", "c": "Dựng video", "co": "Freelance", "d": "Video review món cơm cho kênh Danny Dzuy.", "tags": ["Dựng hậu kỳ", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_com.webp", "vid": "1by2M5Z6kGVvGSaHGqQTtn_UHOEMYpLC-", "g": ["#b5179e", "#f72585"]},
+    {"t": "Nước dùng", "c": "Dựng video", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (nước dùng hầm xương).", "tags": ["Dựng hậu kỳ", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_nuocdung.webp", "vid": "1_TNirezb2tCxDTLQfoUdijeYulqutdnN", "g": ["#b5179e", "#f72585"], "feat": 1},
+    {"t": "Ớt chưng ramen", "c": "Dựng video", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (ớt chưng tự làm).", "tags": ["Dựng hậu kỳ", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_otchung.webp", "vid": "1sHQ05FBvCnzcuUgJ-b7ktNxwhKQKawSy", "g": ["#b5179e", "#f72585"]},
+    {"t": "Mỳ Meso", "c": "Dựng video", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (mỳ Meso).", "tags": ["Dựng hậu kỳ", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_meso.webp", "vid": "1QxWPikW_Tdt_SRM2dgLiBDsjO5AKbCNQ", "g": ["#b5179e", "#f72585"]}
   ],
   exp: [
     ["2026 – 2027","Editor · Long Khoa Học & Xin Chào Việt Nam","Dựng hậu kỳ các sản phẩm theo booking và dựng lại content quay cho công ty, đảm bảo đúng định hướng nội dung, nhịp điệu hình ảnh và tiến độ bàn giao."],
@@ -231,7 +247,7 @@ function draw(){
   $("tabs").innerHTML=D.cats.map(c=>`<button class="tab" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
   const subs=D.subs[cur]||[];if(!subs.some(x=>x.n===sub))sub="";
   $("subtabs").innerHTML=subs.length?[{n:"Tất cả nhóm"},...subs].map(x=>`<button class="tab sm" aria-pressed="${x.n===sub||(!sub&&x.n==="Tất cả nhóm")}" data-s="${x.n==="Tất cả nhóm"?"":x.n}">${x.n}</button>`).join(""):"";
-  const cd=subs.find(x=>x.n===sub);$("subdesc").textContent=cd?cd.d:"";$("subdesc").hidden=!cd;
+  const cd=subs.find(x=>x.n===sub);$("subdesc").innerHTML=cd?`${cd.d}${cd.ch?` <a class="chlink" href="${cd.ch}" target="_blank" rel="noopener">Xem kênh TikTok ${cd.chLabel||""} ↗</a>`:""}`:"";$("subdesc").hidden=!cd;
   $("projects").innerHTML=D.projects.filter(p=>cur===D.cats[0]?p.feat:(p.co===cur&&(!sub||p.sub===sub))).map((p,i)=>`<article class="card"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy">`:''}<span class="lbl">${p.c}</span>${p.vid?`<button class="play" data-v="${p.vid}" data-u="${p.url||''}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:''}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${p.vid?`<button class="more" data-v="${p.vid}" data-u="${p.url||''}" data-t="${p.t}">Xem video</button>`:''}</div></article>`).join("");
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.c;sub="";draw()}});
