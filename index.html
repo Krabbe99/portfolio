@@ -82,6 +82,17 @@ footer{padding:32px 0;color:var(--mute);font-size:14px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .sgroup{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}.sgroup h3{font-size:22px;margin-bottom:20px}.skill{margin-bottom:18px}.skill:last-child{margin-bottom:0}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.sgroup.wide{grid-column:1/-1}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{border:1px solid var(--line);padding:4px 14px;border-radius:99px;font-size:14px;color:var(--mute)}
+
+.card .cover{position:relative;overflow:hidden}.card .cover.has{height:auto;aspect-ratio:4/5;padding:0}
+.card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.card .cover .lbl{position:absolute;left:12px;bottom:12px;font:600 12px "Be Vietnam Pro",sans-serif;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:99px;color:#fff}
+.cover:not(.has) .lbl{position:static;background:none;padding:0;font:800 26px "Montserrat",sans-serif}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:var(--accink);font-size:22px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.card .co{color:var(--acc);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:pointer;font:600 14px "Be Vietnam Pro",sans-serif;color:var(--acc)}
+.vmodal{border:0;border-radius:16px;padding:0;background:#000;width:min(94vw,900px);max-height:92vh;overflow:hidden}
+.vmodal::backdrop{background:rgba(0,0,0,.75)}.vmodal .x{position:absolute;top:6px;right:10px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
+.vbox iframe{display:block;width:100%;height:min(80vh,560px);border:0}.vbox .alt{display:block;text-align:center;padding:10px;color:#fff;font-size:14px}
 </style>
 </head>
 <body>
@@ -112,7 +123,7 @@ footer{padding:32px 0;color:var(--mute);font-size:14px;text-align:center}
 </div></section>
 
 <section id="work"><div class="wrap">
-<h2>Dự án nổi bật</h2><p class="sub">Chọn nhóm để lọc.</p>
+<h2>Dự án nổi bật</h2><p class="sub">Chọn công ty hoặc nhóm để lọc.</p>
 <div class="tabs" id="tabs"></div>
 <div class="grid" id="projects"></div>
 </div></section>
@@ -156,11 +167,18 @@ const D = {
     {g:"Thiết kế",items:[["Adobe Illustrator",80],["Adobe Photoshop",85],["Adobe InDesign",70],["Canva",90]]}
   ],
   soft: ["Giải quyết vấn đề","Sáng tạo","Quản lý thời gian","Làm việc nhóm","Giao tiếp","Thích nghi","Tự tạo động lực"],
-  cats: ["Tất cả","Dựng video","Thiết kế"],
+  cats: ["Tất cả","JinPro Network","Long Khoa Học & Xin Chào Việt Nam","Freelance"],
   projects: [
-    {t:"Dự án video đang cập nhật",c:"Dựng video",d:"Các sản phẩm dựng video nổi bật sẽ được bổ sung tại đây.",tags:["Premiere","DaVinci"],link:"#",g:["#d6246e","#ff6fa5"]},
-    {t:"Dự án thiết kế đang cập nhật",c:"Thiết kế",d:"Các sản phẩm thiết kế nổi bật sẽ được bổ sung tại đây.",tags:["Photoshop","Illustrator"],link:"#",g:["#b5179e","#f72585"]},
-    {t:"Dự án đang cập nhật",c:"Dựng video",d:"Các sản phẩm nổi bật sẽ được bổ sung tại đây.",tags:["CapCut"],link:"#",g:["#7a1c4f","#e0489b"]}
+    {t:"Brushie",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video quảng cáo sản phẩm Brushie.",tags:["Dựng hậu kỳ", "Booking"],img:"assets/brushie.webp",vid:"1UgrAsdrU2VhfUEMMvlW43KksFSD6RwWV",g:["#d6246e","#ff6fa5"]},
+    {t:"GoChek",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video giới thiệu GoChek theo booking.",tags:["Dựng hậu kỳ", "Booking"],img:"assets/gochek.webp",vid:"1uS8RpWVlqNjNMjAUBBzbngtrMzhZdwPH",g:["#d6246e","#ff6fa5"]},
+    {t:"Tủ lạnh Toshiba",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video review tủ lạnh Toshiba tại điểm bán.",tags:["Dựng hậu kỳ", "Review"],img:"assets/toshiba.webp",vid:"1I9y2_L3ltSHLboYUMQGU4qqm13G1hfqS",g:["#d6246e","#ff6fa5"]},
+    {t:"Đèn bàn Wilit U2B",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video giới thiệu đèn bàn Wilit U2B.",tags:["Dựng hậu kỳ", "Booking"],img:"assets/wilit.webp",vid:"12BVeqSykcDXFGoILloBi1FU5NzxrtDa8",g:["#d6246e","#ff6fa5"]},
+    {t:"Bố cục làn điệu giá hàng Quan",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Sản phẩm dựng cho Xin Chào Việt Nam.",tags:["Dựng hậu kỳ", "Xin Chào Việt Nam"],img:"assets/xcvn.webp",vid:"1IwxD8ZmPgT-lUS9XsBoDMeRCDLY41loc",g:["#d6246e","#ff6fa5"]},
+    {t:"Hướng dẫn nộp phạt trên cổng dịch vụ công",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video hướng dẫn cho Phòng CSGT tỉnh Ninh Bình.",tags:["Dựng hậu kỳ", "Hướng dẫn"],img:"assets/csgt1.webp",vid:"1V0FDaUoGt1sCGhSwlFsIkB8ATyx9UnmL",g:["#d6246e","#ff6fa5"]},
+    {t:"Ưu điểm GPLX online",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"Video truyền thông cho Phòng CSGT tỉnh Ninh Bình.",tags:["Dựng hậu kỳ", "Truyền thông"],img:"assets/csgt2.webp",vid:"1TAy7tNHm8efQjfZFNPI7m1ypHF2Iatb-",g:["#d6246e","#ff6fa5"]},
+    {t:"TVC VS Racing",c:"Dựng video",co:"Long Khoa Học & Xin Chào Việt Nam",d:"TVC cho VS Racing và VS Pickleball.",tags:["TVC", "Dựng hậu kỳ"],img:"assets/vsracing.webp",vid:"1m3Fk-m1hlQyyI6KewGJeuPRbkQzus3OS",g:["#d6246e","#ff6fa5"]},
+    {t:"Sản phẩm JinPro Network đang cập nhật",c:"Dựng video",co:"JinPro Network",d:"Các sản phẩm quay dựng tại JinPro Network sẽ được bổ sung tại đây.",tags:["Quay","Dựng"],g:["#7a1c4f","#e0489b"]},
+    {t:"Job freelance đang cập nhật",c:"Dựng video",co:"Freelance",d:"Các job freelance nổi bật sẽ được bổ sung tại đây.",tags:["Quay","Chụp","Dựng"],g:["#b5179e","#f72585"]}
   ],
   exp: [
     ["2026 – 2027","Editor · Long Khoa Học & Xin Chào Việt Nam","Dựng hậu kỳ các sản phẩm theo booking và dựng lại content quay cho công ty, đảm bảo đúng định hướng nội dung, nhịp điệu hình ảnh và tiến độ bàn giao."],
@@ -198,10 +216,14 @@ $("foot").textContent="© "+new Date().getFullYear()+" "+full;
 let cur=D.cats[0];
 function draw(){
   $("tabs").innerHTML=D.cats.map(c=>`<button class="tab" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
-  $("projects").innerHTML=D.projects.filter(p=>cur===D.cats[0]||p.c===cur).map(p=>`<article class="card"><div class="cover" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.c}</div><div class="body"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div><a class="more" href="${p.link}">Xem chi tiết</a></div></article>`).join("");
+  $("projects").innerHTML=D.projects.filter(p=>cur===D.cats[0]||p.co===cur).map((p,i)=>`<article class="card"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy">`:''}<span class="lbl">${p.c}</span>${p.vid?`<button class="play" data-v="${p.vid}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:''}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${p.vid?`<button class="more" data-v="${p.vid}" data-t="${p.t}">Xem video</button>`:''}</div></article>`).join("");
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.c;draw()}});
 draw();
+const dlg=document.createElement("dialog");dlg.className="vmodal";dlg.innerHTML='<button class="x" aria-label="Đóng">×</button><div class="vbox"></div>';document.body.appendChild(dlg);
+function closeV(){dlg.querySelector(".vbox").innerHTML="";dlg.close()}
+dlg.querySelector(".x").onclick=closeV;dlg.addEventListener("click",e=>{if(e.target===dlg)closeV()});dlg.addEventListener("cancel",()=>{dlg.querySelector(".vbox").innerHTML=""});
+$("projects").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;dlg.querySelector(".vbox").innerHTML=`<iframe src="https://drive.google.com/file/d/${b.dataset.v}/preview" title="${b.dataset.t}" allow="autoplay; fullscreen" allowfullscreen></iframe><a class="alt" href="https://drive.google.com/file/d/${b.dataset.v}/view" target="_blank" rel="noopener">Mở trên Google Drive ↗</a>`;dlg.showModal()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+"%";io.unobserve(e.target)}}),{threshold:.4});
 document.querySelectorAll(".bar i").forEach(i=>io.observe(i));
 const root=document.documentElement;
