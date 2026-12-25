@@ -797,13 +797,23 @@ let beatEnergy=0;
     waveRaf=requestAnimationFrame(tickWave);
   }
 
-  async function setMusic(on){
+  let unlocking=false;
+  async function setMusic(on,isAuto){
     clearTimeout(fadeTimer);
     if(on){
-      const hasGraph=ensureAudioGraph();
-      if(audioCtx&&audioCtx.state==="suspended"){try{await audioCtx.resume()}catch(_){}}
+      let hasGraph=Boolean(audioCtx);
+      if(!isAuto){
+        hasGraph=ensureAudioGraph();
+        if(audioCtx&&audioCtx.state==="suspended"){audioCtx.resume().catch(()=>{})}
+      }else{
+        bgm.volume=TARGET_GAIN;
+      }
       try{
         await bgm.play();
+        if(!hasGraph){
+          hasGraph=ensureAudioGraph();
+          if(audioCtx&&audioCtx.state==="suspended"){audioCtx.resume().catch(()=>{})}
+        }
         musicOn=true;
         if(gainNode&&audioCtx){
           const now=audioCtx.currentTime;
@@ -813,6 +823,7 @@ let beatEnergy=0;
         }else{bgm.volume=TARGET_GAIN}
         syncUI(true,hasGraph);
         if(hasGraph){cancelAnimationFrame(waveRaf);waveRaf=requestAnimationFrame(tickWave)}
+        cleanupUnlock();
         return true;
       }catch(_){
         musicOn=false;
@@ -835,32 +846,33 @@ let beatEnergy=0;
   }
 
   function cleanupUnlock(){
+    removeEventListener("click",unlock,true);
     removeEventListener("pointerdown",unlock,true);
+    removeEventListener("touchstart",unlock,true);
     removeEventListener("keydown",unlock,true);
   }
   function unlock(e){
     if(userMuted||musicOn){cleanupUnlock();return}
+    if(unlocking)return;
     if(e.target&&e.target.closest&&e.target.closest("#music,#beatToggle,[data-v]"))return;
-    cleanupUnlock();
-    setMusic(true);
+    unlocking=true;
+    setMusic(true,false).finally(()=>{unlocking=false});
   }
-  // Try auto-playing immediately; if browser autoplay policy waits for a gesture, start smoothly on first interaction
-  setMusic(true).then(ok=>{
-    if(!ok&&!userMuted){
-      addEventListener("pointerdown",unlock,{capture:true,passive:true});
-      addEventListener("keydown",unlock,{capture:true,passive:true});
-    }
-  });
+  addEventListener("click",unlock,{capture:true,passive:true});
+  addEventListener("pointerdown",unlock,{capture:true,passive:true});
+  addEventListener("touchstart",unlock,{capture:true,passive:true});
+  addEventListener("keydown",unlock,{capture:true,passive:true});
+  setMusic(true,true);
 
   const toggle=()=>{
     cleanupUnlock();
-    if(musicOn){userMuted=true;setMusic(false)}
-    else{userMuted=false;setMusic(true)}
+    if(musicOn){userMuted=true;setMusic(false,false)}
+    else{userMuted=false;setMusic(true,false)}
   };
   if(mbtn)mbtn.addEventListener("click",toggle);
   if(bbtn)bbtn.addEventListener("click",toggle);
-  pauseBgmForVideo=()=>{if(musicOn){pausedByVideo=true;setMusic(false)}};
-  resumeBgmAfterVideo=()=>{if(pausedByVideo&&!userMuted){pausedByVideo=false;setMusic(true)}};
+  pauseBgmForVideo=()=>{if(musicOn){pausedByVideo=true;setMusic(false,false)}};
+  resumeBgmAfterVideo=()=>{if(pausedByVideo&&!userMuted){pausedByVideo=false;setMusic(true,false)}};
 })();
 
 const prog=$("prog"),hdr=document.querySelector("header.nav"),btt=$("btt");
