@@ -51,7 +51,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;margin-top:56px;border-top:1px solid var(--line)}
 .stat{padding:22px 0;border-bottom:1px solid var(--line)}
 .stat b{display:block;font:800 40px "Montserrat",sans-serif}
 .stat span{color:var(--mute);font-size:14px}
@@ -326,6 +326,7 @@ button.more:hover::after{transform:translateX(4px)}
 .gdots button[aria-current="true"]{width:20px;background:#ff8fc0}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-media .id-stage{padding:4px 0 6px}}
 @media(max-width:720px){.wrap{padding:0 24px}.wrap.hero{padding:44px 24px 40px}.hero h1{font-size:clamp(38px,12vw,64px)}.id-rl{font-size:11px;white-space:nowrap}.gstage{padding:14px 44px;min-height:240px}.gnav{width:34px;height:34px;font-size:18px}.gfoot{padding:10px 14px;font-size:13px}}
+.vstat.gcount{display:inline-flex;align-items:center;gap:5px}
 </style>
 </head>
 <body>
@@ -531,7 +532,7 @@ function draw(){
   const list=D.projects.map((p,idx)=>({...p,_i:idx})).filter(p=>cur===D.cats[0]?p.feat:(p.co===cur&&(!sub||p.sub===sub)));
   $("projects").innerHTML=list.map((p,i)=>{
     const isG=Array.isArray(p.gallery)&&p.gallery.length>0;
-    const badge=p.stat?`<span class="vstat">🔥 ${p.stat}</span>`:(isG?`<span class="vstat">🖼 ${p.gallery.length} ảnh</span>`:"");
+    const badge=p.stat?`<span class="vstat">🔥 ${p.stat}</span>`:(isG?`<span class="vstat gcount"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg> ${p.gallery.length} ảnh</span>`:"");
     const actBtn=isG
       ? `<button class="play gbtn" data-g="${p._i}" aria-label="Xem bộ ảnh ${p.t}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg></button>`
       : (p.vid?`<button class="play" data-v="${p.vid}" data-u="${p.url||''}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:"");
