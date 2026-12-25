@@ -93,7 +93,6 @@ blockquote p{margin:0 0 14px}blockquote cite{font-style:normal;font-weight:600;f
 .ct{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start}.ct h2{font-size:clamp(24px,3.8vw,40px);letter-spacing:-.02em;margin-bottom:10px;white-space:nowrap}.clist{border-top:1px solid var(--line)}.crow{display:grid;grid-template-columns:190px 1fr auto;gap:12px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s,color .2s}.crow:hover{color:var(--acc);padding-left:12px}.cl{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-weight:600}.cl b{font-weight:600}.ci{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font:700 11px "Montserrat",sans-serif;font-style:normal;letter-spacing:0;text-transform:none;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}.cv{font-weight:600;overflow-wrap:anywhere}.ar{color:var(--acc)}@media(max-width:720px){.ct{grid-template-columns:1fr;gap:20px}.crow{grid-template-columns:42px 1fr auto}.cl b{display:none}}
 footer{padding:32px 0;color:var(--mute);font-size:14px;text-align:center}
 @media(max-width:720px){.about{grid-template-columns:1fr}.photo{max-width:200px;font-size:56px}.nav nav{display:none}.hero{padding-top:44px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .sgroup{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}.sgroup h3{font-size:22px;margin-bottom:20px}.skill{margin-bottom:18px}.skill:last-child{margin-bottom:0}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.sgroup.wide{grid-column:1/-1}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{border:1px solid var(--line);padding:4px 14px;border-radius:99px;font-size:14px;color:var(--mute)}
 
@@ -150,7 +149,7 @@ body,header.nav,section,.sgroup,.card,.tab{transition:background-color .25s ease
 .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(max-width:720px){.photo{box-shadow:8px 8px 0 color-mix(in srgb,var(--acc) 18%,transparent),0 12px 24px color-mix(in srgb,var(--ink) 10%,transparent)}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
+
 /* Motion system */
 section{overflow-x:clip}
 header.nav{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
@@ -213,7 +212,6 @@ button.more:hover::after{transform:translateX(4px)}
 #btt:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
 #btt:active{transform:scale(.94)}
 @media(max-width:720px){#btt{right:16px;bottom:16px;width:42px;height:42px}}
-@media(prefers-reduced-motion:reduce){.hero>*,.hero-shell::before,.hero-shell::after,.bar i::after,.card.pop,.subdesc,.vmodal[open],.vmodal[open]::backdrop{animation:none!important;opacity:1!important;transform:none!important}}
 
 /* 1. Hero Visual LED Canvas */
 .hero-led{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
@@ -288,7 +286,6 @@ button.more:hover::after{transform:translateX(4px)}
 .play.burst::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff9bc4;animation:playBurst .48s cubic-bezier(.16,1,.3,1) forwards;pointer-events:none}
 @keyframes playBurst{from{transform:scale(.9);opacity:.95}to{transform:scale(1.85);opacity:0}}
 @media(max-width:720px){.vtag{display:none}.vbar{padding:10px 12px 10px 14px}.vbox iframe{height:min(66vh,460px)}}
-@media(prefers-reduced-motion:reduce){.id-rig,.id-glare,.vmodal[open],.clap-top,.veq i,.vdot{animation:none!important}}
 </style>
 </head>
 <body>
@@ -507,12 +504,12 @@ const onScroll=()=>{
   navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===active));
 };
 addEventListener("scroll",onScroll,{passive:true});onScroll();
-btt.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}));
+btt.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
 const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvo.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -24px 0px"});
 function watchRv(scope=document){scope.querySelectorAll(".rv:not(.in)").forEach(el=>rvo.observe(el))}
 document.querySelectorAll(".about,.sgroup,.tl li,.ct").forEach((el,i)=>{el.classList.add("rv");if(el.matches(".sgroup"))el.style.transitionDelay=(i%2)*70+"ms"});
 watchRv();
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+{
   const statEls=[...document.querySelectorAll(".stat b")];
   const statIO=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting)return;
@@ -537,7 +534,7 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 (()=>{
   const cv=$("heroLed");if(!cv)return;
   const ctx=cv.getContext("2d");if(!ctx)return;
-  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const reduced=false;
   let W=0,H=0,raf=0,visible=true;
   const orbs=[
     {cx:.78,cy:.24,rx:.24,ry:.22,sx:.00055,sy:.00043,ph:0,r:.42,cLight:"rgba(255,130,185,0.44)",cDark:"rgba(255,95,165,0.30)"},
