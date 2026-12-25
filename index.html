@@ -277,10 +277,11 @@ button.more:hover::after{transform:translateX(4px)}
 .vtitle{font:700 14px "NANG Mont",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vmodal .x{position:static;flex:none;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,155,196,.25);border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .2s ease,background-color .2s ease,border-color .2s ease}
 .vmodal .x:hover{background:var(--acc);border-color:var(--acc);transform:rotate(90deg)}
-.vstage{position:relative;background:#080409;overflow:hidden}
-.vbox iframe{display:block;width:100%;height:min(74vh,540px);border:0;opacity:0;transform:scale(.985);transition:opacity .42s ease,transform .42s cubic-bezier(.16,1,.3,1)}
-.vbox.ready iframe{opacity:1;transform:none}
-.vloader{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,rgba(214,36,110,.28),#0c060e 72%);color:#fbeef4;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.vstage{position:relative;background:#080409;overflow:hidden;min-height:260px;display:flex;align-items:center;justify-content:center}
+.vbox iframe,.vbox video{display:block;width:100%;height:min(74vh,540px);border:0;opacity:0;transform:scale(.985);transition:opacity .35s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+.vbox video{height:auto;max-height:min(74vh,560px);background:#000;object-fit:contain}
+.vbox.ready iframe,.vbox.ready video{opacity:1;transform:none}
+.vloader{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,rgba(214,36,110,.28),#0c060e 72%);color:#fbeef4;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
 .vbox.ready .vloader{opacity:0;transform:scale(1.05)}
 .clap-svg{width:76px;height:76px;filter:drop-shadow(0 8px 22px rgba(214,36,110,.5))}
 .clap-top{transform-origin:12px 28px;animation:clapArm .85s cubic-bezier(.22,1,.36,1) infinite}
@@ -294,7 +295,7 @@ button.more:hover::after{transform:translateX(4px)}
 .vbox .alt:hover{background:#241122;color:#fff}
 .play.burst::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff9bc4;animation:playBurst .48s cubic-bezier(.16,1,.3,1) forwards;pointer-events:none}
 @keyframes playBurst{from{transform:scale(.9);opacity:.95}to{transform:scale(1.85);opacity:0}}
-@media(max-width:720px){.vtag{display:none}.vbar{padding:10px 12px 10px 14px}.vbox iframe{height:min(66vh,460px)}}
+@media(max-width:720px){.vtag{display:none}.vbar{padding:10px 12px 10px 14px}.vbox iframe{height:min(66vh,460px)}.vbox video{max-height:min(68vh,480px)}}
 
 /* 4. Hero 2-col with Media Pass, About Pillars & Gallery Lightbox */
 .wrap.hero{padding:52px 20px 44px}
@@ -594,13 +595,14 @@ function draw(){
   const list=D.projects.map((p,idx)=>({...p,_i:idx})).filter(p=>cur===D.cats[0]?p.feat:(p.co===cur&&(!sub||p.sub===sub)));
   $("projects").innerHTML=list.map((p,i)=>{
     const isG=Array.isArray(p.gallery)&&p.gallery.length>0;
+    const mp4=p.vid&&p.img?"assets/videos/"+p.img.replace(/^assets\//,"").replace(/\.[^.]+$/,".mp4"):"";
     const badge=p.stat?`<span class="vstat">🔥 ${p.stat}</span>`:(isG?`<span class="vstat gcount"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg> ${p.gallery.length} ảnh</span>`:"");
     const actBtn=isG
       ? `<button class="play gbtn" data-g="${p._i}" aria-label="Xem bộ ảnh ${p.t}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg></button>`
-      : (p.vid?`<button class="play" data-v="${p.vid}" data-u="${p.url||''}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:"");
+      : (p.vid?`<button class="play" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:"");
     const moreBtn=isG
       ? `<button class="more" data-g="${p._i}">Xem bộ ảnh (${p.gallery.length})</button>`
-      : (p.vid?`<button class="more" data-v="${p.vid}" data-u="${p.url||''}" data-t="${p.t}">Xem video</button>`:"");
+      : (p.vid?`<button class="more" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}">Xem video</button>`:"");
     const imgPos=p.pos?` style="object-position:${p.pos}"`:"";
     return `<article class="card pop" style="animation-delay:${Math.min(i,7)*42}ms"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy"${imgPos}>`:''}<span class="lbl">${p.c}</span>${badge}${actBtn}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${moreBtn}</div></article>`;
   }).join("");
@@ -611,7 +613,13 @@ const _draw=draw;draw=function(){_draw();if(typeof watchRv==="function")watchRv(
 _draw();
 const dlg=document.createElement("dialog");dlg.className="vmodal";dlg.innerHTML='<div class="vbar"><div class="vbar-info"><span class="vdot" aria-hidden="true"></span><span class="vtag" id="vtag">NOW PLAYING</span><span class="vtitle" id="vtitle"></span></div><button class="x" aria-label="Đóng">×</button></div><div class="vbox"></div>';document.body.appendChild(dlg);
 let vTimer=0,gItems=null,gIdx=0,pauseBgmForVideo=()=>{},resumeBgmAfterVideo=()=>{};
-function cleanupModal(){clearTimeout(vTimer);gItems=null;const vb=dlg.querySelector(".vbox");vb.classList.remove("ready");vb.innerHTML="";resumeBgmAfterVideo()}
+function cleanupModal(){
+  clearTimeout(vTimer);gItems=null;
+  const vb=dlg.querySelector(".vbox"),vEl=vb.querySelector("video");
+  if(vEl){try{vEl.pause();vEl.removeAttribute("src");vEl.load()}catch(_){}}
+  vb.classList.remove("ready");vb.innerHTML="";
+  resumeBgmAfterVideo();
+}
 function closeV(){cleanupModal();dlg.close()}
 dlg.querySelector(".x").onclick=closeV;dlg.addEventListener("click",e=>{if(e.target===dlg)closeV()});dlg.addEventListener("cancel",cleanupModal);
 function renderGallery(){
@@ -651,17 +659,35 @@ $("projects").addEventListener("click",e=>{
   if(b.classList.contains("play")){b.classList.remove("burst");void b.offsetWidth;b.classList.add("burst")}
   pauseBgmForVideo();
   gItems=null;
-  const u=b.dataset.u,em=embedOf(u,b.dataset.v),orig=u||"https://drive.google.com/file/d/"+b.dataset.v+"/view";
+  const u=b.dataset.u,mp4=b.dataset.m,poster=b.dataset.p||"",em=embedOf(u,b.dataset.v),orig=u||"https://drive.google.com/file/d/"+b.dataset.v+"/view";
+  const altLink=`<a class="alt" href="${orig}" target="_blank" rel="noopener">${u?"Xem bản gốc trên "+(/tiktok/.test(u)?"TikTok":"Facebook"):"Xem bản gốc chất lượng cao trên Google Drive"} ↗</a>`;
   $("vtag").textContent="NOW PLAYING";
   $("vtitle").textContent=b.dataset.t;
   const vb=dlg.querySelector(".vbox");
   vb.classList.remove("ready");
-  vb.innerHTML=`<div class="vstage"><div class="vloader" aria-hidden="true">${CLAP_SVG}<div class="veq"><i></i><i></i><i></i><i></i><i></i></div><div class="vload-txt">Đang mở trình chiếu...</div></div><iframe class="${em.cls}" src="${em.src}" title="${b.dataset.t}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div><a class="alt" href="${orig}" target="_blank" rel="noopener">${u?"Xem bản gốc trên "+(/tiktok/.test(u)?"TikTok":"Facebook"):"Mở trên Google Drive"} ↗</a>`;
-  const tOpen=performance.now();
-  const reveal=()=>{clearTimeout(vTimer);const wait=Math.max(0,650-(performance.now()-tOpen));vTimer=setTimeout(()=>vb.classList.add("ready"),wait)};
-  vb.querySelector("iframe").addEventListener("load",reveal,{once:true});
-  vTimer=setTimeout(()=>vb.classList.add("ready"),2200);
-  dlg.showModal();
+  if(mp4){
+    vb.innerHTML=`<div class="vstage"><div class="vloader" aria-hidden="true">${CLAP_SVG}<div class="veq"><i></i><i></i><i></i><i></i><i></i></div><div class="vload-txt">Đang phát video...</div></div><video src="${mp4}"${poster?` poster="${poster}"`:""} controls autoplay playsinline preload="auto"></video></div>${altLink}`;
+    dlg.showModal();
+    const vEl=vb.querySelector("video"),tOpen=performance.now();
+    const reveal=()=>{clearTimeout(vTimer);const wait=Math.max(0,360-(performance.now()-tOpen));vTimer=setTimeout(()=>vb.classList.add("ready"),wait)};
+    vEl.addEventListener("playing",reveal,{once:true});
+    vEl.addEventListener("canplay",()=>{if(vEl.paused)vEl.play().catch(()=>{})},{once:true});
+    vEl.addEventListener("error",()=>{
+      clearTimeout(vTimer);
+      vb.innerHTML=`<div class="vstage"><iframe class="${em.cls}" src="${em.src}" title="${b.dataset.t}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>${altLink}`;
+      vb.classList.add("ready");
+    },{once:true});
+    const pr=vEl.play();
+    if(pr&&pr.catch)pr.catch(()=>{clearTimeout(vTimer);vb.classList.add("ready")});
+    vTimer=setTimeout(()=>vb.classList.add("ready"),1600);
+  }else{
+    vb.innerHTML=`<div class="vstage"><div class="vloader" aria-hidden="true">${CLAP_SVG}<div class="veq"><i></i><i></i><i></i><i></i><i></i></div><div class="vload-txt">Đang mở trình chiếu...</div></div><iframe class="${em.cls}" src="${em.src}" title="${b.dataset.t}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>${altLink}`;
+    const tOpen=performance.now();
+    const reveal=()=>{clearTimeout(vTimer);const wait=Math.max(0,650-(performance.now()-tOpen));vTimer=setTimeout(()=>vb.classList.add("ready"),wait)};
+    vb.querySelector("iframe").addEventListener("load",reveal,{once:true});
+    vTimer=setTimeout(()=>vb.classList.add("ready"),2200);
+    dlg.showModal();
+  }
 });
 const root=document.documentElement;
 const themeMeta=document.querySelector('meta[name="theme-color"]');
@@ -671,17 +697,18 @@ $("theme").addEventListener("click",()=>{
   if(themeMeta)themeMeta.content=dark?"#fdf4f7":"#1a0f19";
 });
 
-/* Background Music & Real-Time Beat-Synced Waveforms */
+/* Background Music (Auto-Play @ 22% Gain) & Real-Time Beat-Synced Waveforms */
 let beatEnergy=0;
 (()=>{
+  const TARGET_GAIN=0.22; // ~40% of previous 0.55 level
   const mbtn=$("music"),mtxt=mbtn&&mbtn.querySelector(".mtxt"),meqBars=mbtn?[...mbtn.querySelectorAll(".meq i")]:[];
   const bbtn=$("beatToggle"),btxt=$("beatTxt");
   const waveEls=[...document.querySelectorAll(".wave")];
   const waveBars=waveEls.map(w=>[...w.querySelectorAll(".wb.on")].map(el=>({el,base:parseFloat(el.dataset.b)||.55})));
   const bgm=new Audio("assets/audio/bgm.mp3");
-  bgm.loop=true;bgm.preload="none";bgm.volume=0.55;
+  bgm.loop=true;bgm.preload="metadata";bgm.volume=1;
   let audioCtx=null,analyser=null,gainNode=null,freqData=null;
-  let musicOn=false,pausedByVideo=false,waveRaf=0,fadeTimer=0,skillsVis=true;
+  let musicOn=false,userMuted=false,pausedByVideo=false,waveRaf=0,fadeTimer=0,skillsVis=true;
 
   const skillsSec=$("skills");
   if(skillsSec){
@@ -691,7 +718,7 @@ let beatEnergy=0;
   function ensureAudioGraph(){
     if(audioCtx)return true;
     const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return false;
+    if(!AC){bgm.volume=TARGET_GAIN;return false}
     try{
       audioCtx=new AC();
       const src=audioCtx.createMediaElementSource(bgm);
@@ -706,8 +733,9 @@ let beatEnergy=0;
       analyser.connect(gainNode);
       gainNode.connect(audioCtx.destination);
       freqData=new Uint8Array(analyser.frequencyBinCount);
+      bgm.volume=1;
       return true;
-    }catch(_){audioCtx=null;analyser=null;gainNode=null;return false}
+    }catch(_){audioCtx=null;analyser=null;gainNode=null;bgm.volume=TARGET_GAIN;return false}
   }
 
   function syncUI(on,live){
@@ -781,13 +809,15 @@ let beatEnergy=0;
           const now=audioCtx.currentTime;
           gainNode.gain.cancelScheduledValues(now);
           gainNode.gain.setValueAtTime(Math.max(.001,gainNode.gain.value),now);
-          gainNode.gain.linearRampToValueAtTime(1,now+.45);
-        }
+          gainNode.gain.linearRampToValueAtTime(TARGET_GAIN,now+.55);
+        }else{bgm.volume=TARGET_GAIN}
         syncUI(true,hasGraph);
         if(hasGraph){cancelAnimationFrame(waveRaf);waveRaf=requestAnimationFrame(tickWave)}
+        return true;
       }catch(_){
         musicOn=false;
         syncUI(false,false);
+        return false;
       }
     }else{
       musicOn=false;
@@ -800,14 +830,37 @@ let beatEnergy=0;
         fadeTimer=setTimeout(()=>bgm.pause(),230);
       }else{bgm.pause()}
       syncUI(false,false);
+      return false;
     }
   }
 
-  const toggle=()=>setMusic(!musicOn);
+  function cleanupUnlock(){
+    removeEventListener("pointerdown",unlock,true);
+    removeEventListener("keydown",unlock,true);
+  }
+  function unlock(e){
+    if(userMuted||musicOn){cleanupUnlock();return}
+    if(e.target&&e.target.closest&&e.target.closest("#music,#beatToggle,[data-v]"))return;
+    cleanupUnlock();
+    setMusic(true);
+  }
+  // Try auto-playing immediately; if browser autoplay policy waits for a gesture, start smoothly on first interaction
+  setMusic(true).then(ok=>{
+    if(!ok&&!userMuted){
+      addEventListener("pointerdown",unlock,{capture:true,passive:true});
+      addEventListener("keydown",unlock,{capture:true,passive:true});
+    }
+  });
+
+  const toggle=()=>{
+    cleanupUnlock();
+    if(musicOn){userMuted=true;setMusic(false)}
+    else{userMuted=false;setMusic(true)}
+  };
   if(mbtn)mbtn.addEventListener("click",toggle);
   if(bbtn)bbtn.addEventListener("click",toggle);
   pauseBgmForVideo=()=>{if(musicOn){pausedByVideo=true;setMusic(false)}};
-  resumeBgmAfterVideo=()=>{if(pausedByVideo){pausedByVideo=false;setMusic(true)}};
+  resumeBgmAfterVideo=()=>{if(pausedByVideo&&!userMuted){pausedByVideo=false;setMusic(true)}};
 })();
 
 const prog=$("prog"),hdr=document.querySelector("header.nav"),btt=$("btt");
