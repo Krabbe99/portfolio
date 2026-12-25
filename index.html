@@ -19,23 +19,32 @@
 <meta name="twitter:title" content="Portfolio – Trương Anh Quân | Media Designer">
 <meta name="twitter:description" content="Quay dựng video & Thiết kế đồ họa. Xem các dự án nổi bật của Trương Anh Quân.">
 <meta name="twitter:image" content="https://krabbe99.github.io/portfolio/assets/og-cover.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/SVN-Gilroy-XBold.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/NANGMont-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/NANGMont-SemiBold.woff2" crossorigin>
 <style>
+@font-face{font-family:"SVN-Gilroy";src:url("assets/fonts/SVN-Gilroy-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url("assets/fonts/SVN-Gilroy-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url("assets/fonts/SVN-Gilroy-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url("assets/fonts/SVN-Gilroy-XBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"NANG Mont";src:url("assets/fonts/NANGMont-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"NANG Mont";src:url("assets/fonts/NANGMont-Regular.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"NANG Mont";src:url("assets/fonts/NANGMont-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"NANG Mont";src:url("assets/fonts/NANGMont-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root{--bg:#fdf4f7;--panel:#fff;--ink:#2b1626;--mute:#6e5967;--line:#ecd8e1;--acc:#d6246e;--acc2:#ff9bc4;--accink:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0f19;--panel:#261624;--ink:#fbeef4;--mute:#c9a8ba;--line:#45293f;--acc:#ff8fc0;--acc2:#ff9bc4;--accink:#1a0f19}}
 :root[data-theme="dark"]{--bg:#1a0f19;--panel:#261624;--ink:#fbeef4;--mute:#c9a8ba;--line:#45293f;--acc:#ff8fc0;--acc2:#ff9bc4;--accink:#1a0f19}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
-h1,h2,h3{font-family:"Montserrat","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "NANG Mont",system-ui,sans-serif}
+h1,h2,h3{font-family:"SVN-Gilroy","NANG Mont",sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
-.logo{font:800 20px "Montserrat",sans-serif;text-decoration:none}
+.logo{font:800 20px "SVN-Gilroy",sans-serif;text-decoration:none}
 .nav nav{display:flex;gap:18px;font-size:14px;font-weight:500;overflow-x:auto}
 .nav nav a{text-decoration:none;color:var(--mute);white-space:nowrap}.nav nav a:hover{color:var(--ink)}
 #theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;width:36px;height:36px;cursor:pointer;font-size:16px;flex:none}
@@ -45,7 +54,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,169,113,.0);opacity:.6}0%{box-shadow:0 0 0 0 rgba(31,169,113,.5)}}
 .hero h1{font-size:clamp(40px,9.5vw,104px);font-weight:800;letter-spacing:-.035em;margin:0 0 20px}
 .hero h1 span{display:block;color:var(--acc)}
-.hero .role{font:500 clamp(18px,3vw,26px)/1.3 "Montserrat",sans-serif;margin:0 0 16px}
+.hero .role{font:500 clamp(18px,3vw,26px)/1.3 "SVN-Gilroy",sans-serif;margin:0 0 16px}
 .hero p.lead{max-width:56ch;color:var(--mute);font-size:18px;margin:0 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
@@ -53,24 +62,24 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .btn.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;margin-top:56px;border-top:1px solid var(--line)}
 .stat{padding:22px 0;border-bottom:1px solid var(--line)}
-.stat b{display:block;font:800 40px "Montserrat",sans-serif}
+.stat b{display:block;font:800 40px "SVN-Gilroy",sans-serif}
 .stat span{color:var(--mute);font-size:14px}
 section{padding:64px 0;border-top:1px solid var(--line)}
 section>.wrap>h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em;margin-bottom:10px}
 .sub{color:var(--mute);max-width:58ch;margin:0 0 34px}
 .about{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
-.photo{overflow:hidden;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(150deg,var(--acc),var(--acc2));display:grid;place-items:center;color:var(--accink);font:800 72px "Montserrat",sans-serif;max-width:340px;width:100%}
+.photo{overflow:hidden;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(150deg,var(--acc),var(--acc2));display:grid;place-items:center;color:var(--accink);font:800 72px "SVN-Gilroy",sans-serif;max-width:340px;width:100%}
 .about p{margin:0 0 14px}
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.skill .row{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:10px}.nm{display:flex;align-items:center;gap:12px}.ic{width:36px;height:36px;border-radius:10px;display:inline-grid;place-items:center;flex:none;font:800 15px "Montserrat",sans-serif;font-style:normal;letter-spacing:-.02em;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.skill .row{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:10px}.nm{display:flex;align-items:center;gap:12px}.ic{width:36px;height:36px;border-radius:10px;display:inline-grid;place-items:center;flex:none;font:800 15px "SVN-Gilroy",sans-serif;font-style:normal;letter-spacing:-.02em;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.tab{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:99px;font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:99px;font:500 14px "NANG Mont",sans-serif;cursor:pointer}
 .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card .cover{height:150px;display:flex;align-items:flex-end;padding:14px;font:800 26px "Montserrat",sans-serif;color:#fff}
+.card .cover{height:150px;display:flex;align-items:flex-end;padding:14px;font:800 26px "SVN-Gilroy",sans-serif;color:#fff}
 .card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:21px}.card p{margin:0;color:var(--mute);font-size:15px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
@@ -90,7 +99,7 @@ blockquote p{margin:0 0 14px}blockquote cite{font-style:normal;font-weight:600;f
 .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .links a{padding:12px 20px;border-radius:12px;border:2px solid var(--bg);text-decoration:none;font-weight:600}
 .links a:first-child{background:var(--acc2);border-color:var(--acc2);color:#2b1626}
-.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start}.ct h2{font-size:clamp(24px,3.8vw,40px);letter-spacing:-.02em;margin-bottom:10px;white-space:nowrap}.clist{border-top:1px solid var(--line)}.crow{display:grid;grid-template-columns:190px 1fr auto;gap:12px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s,color .2s}.crow:hover{color:var(--acc);padding-left:12px}.cl{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-weight:600}.cl b{font-weight:600}.ci{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font:700 11px "Montserrat",sans-serif;font-style:normal;letter-spacing:0;text-transform:none;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}.cv{font-weight:600;overflow-wrap:anywhere}.ar{color:var(--acc)}@media(max-width:720px){.ct{grid-template-columns:1fr;gap:20px}.crow{grid-template-columns:42px 1fr auto}.cl b{display:none}}
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start}.ct h2{font-size:clamp(24px,3.8vw,40px);letter-spacing:-.02em;margin-bottom:10px;white-space:nowrap}.clist{border-top:1px solid var(--line)}.crow{display:grid;grid-template-columns:190px 1fr auto;gap:12px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s,color .2s}.crow:hover{color:var(--acc);padding-left:12px}.cl{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-weight:600}.cl b{font-weight:600}.ci{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font:700 11px "SVN-Gilroy",sans-serif;font-style:normal;letter-spacing:0;text-transform:none;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}.cv{font-weight:600;overflow-wrap:anywhere}.ar{color:var(--acc)}@media(max-width:720px){.ct{grid-template-columns:1fr;gap:20px}.crow{grid-template-columns:42px 1fr auto}.cl b{display:none}}
 footer{padding:32px 0;color:var(--mute);font-size:14px;text-align:center}
 @media(max-width:720px){.about{grid-template-columns:1fr}.photo{max-width:200px;font-size:56px}.nav nav{display:none}.hero{padding-top:44px}}
 .sgroup{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}.sgroup h3{font-size:22px;margin-bottom:20px}.skill{margin-bottom:18px}.skill:last-child{margin-bottom:0}
@@ -98,11 +107,11 @@ footer{padding:32px 0;color:var(--mute);font-size:14px;text-align:center}
 
 .card .cover{position:relative;overflow:hidden}.card .cover.has{height:auto;aspect-ratio:4/5;padding:0}
 .card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.card .cover .lbl{position:absolute;left:12px;bottom:12px;font:600 12px "Be Vietnam Pro",sans-serif;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:99px;color:#fff}
-.cover:not(.has) .lbl{position:static;background:none;padding:0;font:800 26px "Montserrat",sans-serif}
+.card .cover .lbl{position:absolute;left:12px;bottom:12px;font:600 12px "NANG Mont",sans-serif;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:99px;color:#fff}
+.cover:not(.has) .lbl{position:static;background:none;padding:0;font:800 26px "SVN-Gilroy",sans-serif}
 .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:var(--accink);font-size:22px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .card .co{color:var(--acc);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:pointer;font:600 14px "Be Vietnam Pro",sans-serif;color:var(--acc)}
+button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:pointer;font:600 14px "NANG Mont",sans-serif;color:var(--acc)}
 .vmodal{border:0;border-radius:16px;padding:0;background:#000;width:min(94vw,900px);max-height:92vh;overflow:hidden}
 .vmodal::backdrop{background:rgba(0,0,0,.75)}.vmodal .x{position:absolute;top:6px;right:10px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
 .vbox iframe{display:block;width:100%;height:min(80vh,560px);border:0}.vbox .alt{display:block;text-align:center;padding:10px;color:#fff;font-size:14px}
@@ -143,7 +152,7 @@ body,header.nav,section,.sgroup,.card,.tab{transition:background-color .25s ease
 .card:hover .cover img{transform:scale(1.05)}
 .card .cover.has::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,transparent 32%,transparent 58%,rgba(0,0,0,.58) 100%);pointer-events:none;z-index:1}
 .card .cover .lbl{z-index:2;backdrop-filter:blur(6px)}
-.card .cover .vstat{position:absolute;top:12px;right:12px;z-index:2;font:600 12px "Be Vietnam Pro",sans-serif;background:rgba(26,15,25,.72);color:#ffdfed;border:1px solid rgba(255,155,196,.42);padding:3px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.card .cover .vstat{position:absolute;top:12px;right:12px;z-index:2;font:600 12px "NANG Mont",sans-serif;background:rgba(26,15,25,.72);color:#ffdfed;border:1px solid rgba(255,155,196,.42);padding:3px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 .play{z-index:2;padding-left:3px;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .2s ease}
 .card:hover .play,.play:hover{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 28%,transparent),0 8px 24px rgba(0,0,0,.4)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -239,17 +248,17 @@ button.more:hover::after{transform:translateX(4px)}
 .id-card{position:relative;width:min(100%,304px);background:var(--panel);border:1.5px solid color-mix(in srgb,var(--acc) 32%,var(--line));border-radius:22px;padding:18px 16px 16px;box-shadow:0 22px 44px color-mix(in srgb,var(--ink) 16%,transparent),0 6px 18px color-mix(in srgb,var(--acc) 16%,transparent);overflow:hidden;cursor:pointer;user-select:none;transition:box-shadow .3s ease,border-color .3s ease}
 .id-card:hover{border-color:var(--acc);box-shadow:0 26px 52px color-mix(in srgb,var(--ink) 20%,transparent),0 10px 26px color-mix(in srgb,var(--acc) 26%,transparent)}
 .id-slot{width:54px;height:10px;border-radius:99px;background:var(--bg);border:1.5px solid var(--line);margin:0 auto 12px;box-shadow:inset 0 2px 4px rgba(0,0,0,.14)}
-.id-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font:800 11px "Montserrat",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.id-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font:800 11px "SVN-Gilroy",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .id-brand{color:var(--ink)}.id-pass{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:10px}
 .id-pass i{width:6px;height:6px;border-radius:50%;background:#1fa971;display:inline-block}
 .id-pic{position:relative;aspect-ratio:4/4.6;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,var(--acc),var(--acc2));border:1px solid var(--line)}
 .id-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
 .id-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px dashed var(--line)}
-.id-nm{font:800 16px/1.2 "Montserrat",sans-serif;color:var(--ink)}
+.id-nm{font:800 16px/1.2 "SVN-Gilroy",sans-serif;color:var(--ink)}
 .id-rl{font-size:12px;color:var(--mute);margin-top:2px}
 .id-code{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
 .id-code svg{display:block;color:var(--ink);opacity:.65}
-.id-code span{font:700 9.5px "Montserrat",monospace;letter-spacing:.08em;color:var(--mute)}
+.id-code span{font:700 9.5px "SVN-Gilroy",monospace;letter-spacing:.08em;color:var(--mute)}
 .id-glare{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.34) 48%,rgba(255,155,196,.22) 53%,transparent 65%);animation:badgeGlare 5.2s ease-in-out infinite;mix-blend-mode:soft-light}
 :root[data-theme="dark"] .id-glare{background:linear-gradient(115deg,transparent 36%,rgba(255,180,218,.22) 49%,transparent 64%);mix-blend-mode:screen}
 @keyframes badgeGlare{0%,100%{transform:translateX(-28%)}50%{transform:translateX(28%)}}
@@ -264,8 +273,8 @@ button.more:hover::after{transform:translateX(4px)}
 .vbar-info{display:flex;align-items:center;gap:10px;min-width:0}
 .vdot{width:8px;height:8px;border-radius:50%;background:#ff4d94;flex:none;box-shadow:0 0 10px #ff4d94;animation:vRec 1.4s ease-in-out infinite}
 @keyframes vRec{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
-.vtag{font:700 10px "Montserrat",sans-serif;letter-spacing:.12em;color:#ff9bc4;text-transform:uppercase;flex:none}
-.vtitle{font:700 14px "Be Vietnam Pro",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vtag{font:700 10px "SVN-Gilroy",sans-serif;letter-spacing:.12em;color:#ff9bc4;text-transform:uppercase;flex:none}
+.vtitle{font:700 14px "NANG Mont",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vmodal .x{position:static;flex:none;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,155,196,.25);border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .2s ease,background-color .2s ease,border-color .2s ease}
 .vmodal .x:hover{background:var(--acc);border-color:var(--acc);transform:rotate(90deg)}
 .vstage{position:relative;background:#080409;overflow:hidden}
@@ -280,7 +289,7 @@ button.more:hover::after{transform:translateX(4px)}
 .veq i{width:4px;border-radius:4px;background:linear-gradient(180deg,#ff9bc4,#d6246e);animation:eqBar .85s ease-in-out infinite alternate}
 .veq i:nth-child(1){height:8px;animation-delay:0ms}.veq i:nth-child(2){height:18px;animation-delay:140ms}.veq i:nth-child(3){height:12px;animation-delay:280ms}.veq i:nth-child(4){height:20px;animation-delay:90ms}.veq i:nth-child(5){height:10px;animation-delay:220ms}
 @keyframes eqBar{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1);opacity:1}}
-.vload-txt{font:600 13px "Be Vietnam Pro",sans-serif;letter-spacing:.04em;color:#ffcae1}
+.vload-txt{font:600 13px "NANG Mont",sans-serif;letter-spacing:.04em;color:#ffcae1}
 .vbox .alt{display:block;text-align:center;padding:11px 14px;background:#140a14;border-top:1px solid rgba(255,155,196,.16);color:#ffcae1;font-size:14px;font-weight:600;text-decoration:none;transition:background-color .2s ease,color .2s ease}
 .vbox .alt:hover{background:#241122;color:#fff}
 .play.burst::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff9bc4;animation:playBurst .48s cubic-bezier(.16,1,.3,1) forwards;pointer-events:none}
@@ -307,8 +316,8 @@ button.more:hover::after{transform:translateX(4px)}
 .about-pillars{display:grid;gap:14px}
 .pillar{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
 .pillar:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 12px 26px color-mix(in srgb,var(--acc) 10%,transparent)}
-.pillar small{display:block;font:800 11px "Montserrat",sans-serif;letter-spacing:.1em;color:var(--acc);text-transform:uppercase;margin-bottom:4px}
-.pillar strong{display:block;font:700 16px "Montserrat","Be Vietnam Pro",sans-serif;color:var(--ink);margin-bottom:4px}
+.pillar small{display:block;font:800 11px "SVN-Gilroy",sans-serif;letter-spacing:.1em;color:var(--acc);text-transform:uppercase;margin-bottom:4px}
+.pillar strong{display:block;font:700 16px "SVN-Gilroy","NANG Mont",sans-serif;color:var(--ink);margin-bottom:4px}
 .pillar p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
 .play.gbtn{padding-left:0;font-size:20px;background:rgba(26,15,25,.78);color:#ffcae1;border:1.5px solid rgba(255,155,196,.65);backdrop-filter:blur(6px)}
 .card:hover .play.gbtn,.play.gbtn:hover{background:var(--acc);color:var(--accink);border-color:var(--acc)}
@@ -320,7 +329,7 @@ button.more:hover::after{transform:translateX(4px)}
 .gnav.prev{left:10px}.gnav.next{right:10px}
 .gfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;background:#140a14;border-top:1px solid rgba(255,155,196,.16);color:#fbeef4;font-size:14px}
 .gcap{color:#ffcae1;font-weight:500}.gmeta{display:flex;align-items:center;gap:10px;margin-left:auto}
-.gcnt{font:700 12px "Montserrat",sans-serif;color:rgba(255,202,225,.8);letter-spacing:.06em}
+.gcnt{font:700 12px "SVN-Gilroy",sans-serif;color:rgba(255,202,225,.8);letter-spacing:.06em}
 .gdots{display:flex;gap:6px;align-items:center}
 .gdots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,155,196,.3);cursor:pointer;transition:width .22s ease,background-color .22s ease}
 .gdots button[aria-current="true"]{width:20px;background:#ff8fc0}
