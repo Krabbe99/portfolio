@@ -493,27 +493,25 @@ button.more:hover::after{transform:translateX(4px)}
 }
 @media(max-width:400px){.cv{font-size:14px}}
 
-/* 8. Full-Page Visual LED Stage & Frosted Glass Surfaces */
+/* 8. Full-Page Ambient Stage Silk & Studio Light Beams */
 .page-led-stage{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .page-led{position:absolute;inset:0;width:100%;height:100%;display:block}
-.page-led-dots{position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--acc) 22%,transparent) 1px,transparent 1px);background-size:26px 26px;opacity:.32}
-:root[data-theme="light"] .page-led-dots{opacity:.22}
-header.nav{background:color-mix(in srgb,var(--bg) 76%,transparent)}
-section{border-top-color:color-mix(in srgb,var(--acc) 18%,var(--line))}
-#about,#skills{background:color-mix(in srgb,var(--panel) 30%,transparent)}
-:root[data-theme="light"] #about,:root[data-theme="light"] #skills{background:color-mix(in srgb,var(--panel) 44%,transparent)}
-.card{background:color-mix(in srgb,var(--panel) 84%,transparent)}
-.reel{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 13%,color-mix(in srgb,var(--panel) 84%,transparent)),color-mix(in srgb,var(--panel) 86%,transparent));backdrop-filter:blur(10px)}
-.sgroup,.pillar,.subdesc{background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(8px)}
-.tab,.beat-pill,.avail{background:color-mix(in srgb,var(--panel) 82%,transparent)}
+header.nav{background:color-mix(in srgb,var(--bg) 78%,transparent)}
+section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
+#about,#skills{background:color-mix(in srgb,var(--panel) 24%,transparent)}
+:root[data-theme="light"] #about,:root[data-theme="light"] #skills{background:color-mix(in srgb,var(--panel) 38%,transparent)}
+.card{background:color-mix(in srgb,var(--panel) 86%,transparent)}
+.reel{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 11%,color-mix(in srgb,var(--panel) 86%,transparent)),color-mix(in srgb,var(--panel) 88%,transparent));backdrop-filter:blur(10px)}
+.sgroup,.pillar,.subdesc{background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(8px)}
+.tab,.beat-pill,.avail{background:color-mix(in srgb,var(--panel) 84%,transparent)}
 .tab[aria-pressed="true"]{background:var(--ink)}
 .tab.sm[aria-pressed="true"]{background:var(--acc)}
-.id-card{background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(12px)}
-footer{border-top:1px solid color-mix(in srgb,var(--acc) 14%,var(--line));background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.id-card{background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px)}
+footer{border-top:1px solid color-mix(in srgb,var(--acc) 14%,var(--line));background:color-mix(in srgb,var(--bg) 42%,transparent)}
 </style>
 </head>
 <body>
-<div class="page-led-stage" aria-hidden="true"><canvas id="pageLed" class="page-led"></canvas><div class="page-led-dots"></div></div>
+<div class="page-led-stage" aria-hidden="true"><canvas id="pageLed" class="page-led"></canvas></div>
 <header class="nav"><div class="wrap">
 <a class="logo" href="#top" id="logo"></a>
 <nav><a href="#work">Dự án</a><a href="#about">Về tôi</a><a href="#exp">Kinh nghiệm</a><a href="#skills">Kỹ năng</a><a href="#contact">Liên hệ</a></nav>
@@ -1343,17 +1341,48 @@ watchRv();
   });
 })();
 
-/* Full-Page Visual LED Canvas Engine (Scroll-Reactive & Beat-Reactive) */
+/* Full-Page Ambient Stage Silk + Volumetric Studio Light Beams (1 + 3 Fusion) */
 (()=>{
   const cv=$("pageLed");if(!cv)return;
   const ctx=cv.getContext("2d");if(!ctx)return;
   let W=0,H=0,raf=0,running=!document.hidden,sy=scrollY;
-  const orbs=[
-    {cx:.80,cy:.22,rx:.24,ry:.22,sx:.00050,sy:.00040,ph:0,r:.46,pr:.09,cLight:"rgba(255,126,184,0.36)",cDark:"rgba(255,95,165,0.30)"},
-    {cx:.18,cy:.78,rx:.26,ry:.22,sx:.00042,sy:.00056,ph:1.9,r:.44,pr:-.07,cLight:"rgba(214,36,110,0.20)",cDark:"rgba(181,23,158,0.28)"},
-    {cx:.54,cy:.48,rx:.32,ry:.26,sx:.00062,sy:.00048,ph:3.7,r:.38,pr:.06,cLight:"rgba(255,168,208,0.34)",cDark:"rgba(255,143,192,0.22)"},
-    {cx:.84,cy:.76,rx:.22,ry:.24,sx:.00048,sy:.00062,ph:5.1,r:.34,pr:-.08,cLight:"rgba(247,37,133,0.16)",cDark:"rgba(214,36,110,0.25)"}
+
+  function makeBeamSprite(r,g,b){
+    const c=document.createElement("canvas");
+    c.width=128;c.height=256;
+    const x=c.getContext("2d"),img=x.createImageData(128,256),d=img.data;
+    for(let y=0;y<256;y++){
+      const v=y/255;
+      const halfW=.16+.34*v;
+      const vFall=Math.min(1,v*5.5)*Math.pow(1-v,1.35);
+      for(let i=0;i<128;i++){
+        const u=i/127,dist=Math.abs(u-.5)/halfW;
+        if(dist<1){
+          const hFall=Math.pow(Math.cos(dist*Math.PI*.5),2.3);
+          const idx=(y*128+i)*4;
+          d[idx]=r;d[idx+1]=g;d[idx+2]=b;d[idx+3]=Math.round(255*hFall*vFall);
+        }
+      }
+    }
+    x.putImageData(img,0,0);
+    return c;
+  }
+  const beamDarkA=makeBeamSprite(255,126,186);
+  const beamDarkB=makeBeamSprite(196,64,168);
+  const beamLightA=makeBeamSprite(214,36,110);
+  const beamLightB=makeBeamSprite(255,122,182);
+
+  const silk=[
+    {cx:.16,cy:.22,rx:.14,ry:.14,sx:.00026,sy:.00021,ph:0,r:.58,pr:.07,cLight:"rgba(255,134,190,0.26)",cDark:"rgba(214,36,110,0.18)"},
+    {cx:.86,cy:.78,rx:.14,ry:.14,sx:.00022,sy:.00028,ph:2.1,r:.56,pr:-.06,cLight:"rgba(232,118,176,0.20)",cDark:"rgba(154,26,132,0.19)"},
+    {cx:.54,cy:.48,rx:.18,ry:.12,sx:.00019,sy:.00017,ph:4.2,r:.46,pr:.04,cLight:"rgba(255,180,214,0.22)",cDark:"rgba(255,132,190,0.075)"}
   ];
+  const beams=[
+    {x:.18,sw:.12,spd:.00024,ang:-.34,w:.42,aD:.12,aL:.11,ph:.2,alt:false},
+    {x:.52,sw:.14,spd:.00029,ang:-.26,w:.50,aD:.145,aL:.13,ph:2.1,alt:true},
+    {x:.84,sw:.11,spd:.00021,ang:-.38,w:.38,aD:.105,aL:.095,ph:4.0,alt:false}
+  ];
+
   function resize(){
     const dpr=Math.min(devicePixelRatio||1,1.5);
     W=Math.max(1,Math.floor(innerWidth));H=Math.max(1,Math.floor(innerHeight));
@@ -1361,75 +1390,48 @@ watchRv();
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
   function isDark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+
   function render(t){
     ctx.clearRect(0,0,W,H);
-    sy+=(scrollY-sy)*.1;
-    const dark=isDark(),base=Math.max(W,H),pulse=1+beatEnergy*.16,sp=sy*.0012;
-    const pts=[];
-    // Flowing pink/magenta LED orbs with smooth scroll parallax
-    for(const o of orbs){
-      const x=(o.cx+Math.sin(t*o.sx+o.ph+sp*o.pr*6)*o.rx)*W;
-      const y=(o.cy+Math.cos(t*o.sy+o.ph*1.3+sp*o.pr*8)*o.ry)*H;
+    sy+=(scrollY-sy)*.07;
+    const dark=isDark(),base=Math.max(W,H),pulse=1+beatEnergy*.12,sp=sy*.0009;
+
+    // 1. Ambient Stage Silk (ultra-soft drifting stage glow)
+    for(const o of silk){
+      const x=(o.cx+Math.sin(t*o.sx+o.ph+sp*o.pr*5)*o.rx)*W;
+      const y=(o.cy+Math.cos(t*o.sy+o.ph*1.2+sp*o.pr*7)*o.ry)*H;
       const rad=base*o.r*pulse;
-      pts.push({x,y,r2:rad*.74,inv:1/(rad*.74)});
       const g=ctx.createRadialGradient(x,y,0,x,y,rad);
       g.addColorStop(0,dark?o.cDark:o.cLight);
-      g.addColorStop(0.55,dark?"rgba(214,36,110,0.09)":"rgba(255,155,196,0.11)");
-      g.addColorStop(1,"rgba(255,155,196,0)");
+      g.addColorStop(.55,dark?"rgba(181,23,158,0.045)":"rgba(255,155,196,0.07)");
+      g.addColorStop(1,"rgba(214,36,110,0)");
       ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     }
-    // Sweeping concert-stage Visual LED ribbons
+
+    // 2. Soft Volumetric Studio Light Beams (2D-feathered, zero hard edges)
     ctx.save();
-    const ribCfg=[
-      {y:.28,a:.10,spd:.00078,w:46,dc:"rgba(255,120,185,0.085)",lc:"rgba(255,125,182,0.14)",k:0},
-      {y:.66,a:.09,spd:-.00062,w:32,dc:"rgba(181,23,158,0.085)",lc:"rgba(214,36,110,0.075)",k:2.1},
-      {y:.48,a:.07,spd:.00095,w:10,dc:"rgba(255,175,215,0.09)",lc:"rgba(214,36,110,0.08)",k:4.2}
-    ];
-    for(const rb of ribCfg){
-      ctx.beginPath();
-      const yBase=H*rb.y+Math.sin(sp*1.4+rb.k)*H*.06;
-      const amp=H*rb.a*(1+beatEnergy*.22);
-      ctx.moveTo(0,yBase);
-      for(let x=0;x<=W+48;x+=48){
-        const y=yBase+Math.sin(x*.0042+t*rb.spd+rb.k+sp)*amp+Math.cos(x*.0021-t*rb.spd*.7-sp*.6)*(amp*.45);
-        ctx.lineTo(x,y);
-      }
-      ctx.lineWidth=rb.w;
-      ctx.strokeStyle=dark?rb.dc:rb.lc;
-      ctx.lineCap="round";ctx.stroke();
+    if(dark)ctx.globalCompositeOperation="screen";
+    const beamH=Math.hypot(W,H)*1.08;
+    const beatBoost=1+beatEnergy*.28;
+    for(const b of beams){
+      const bx=(b.x+Math.sin(t*b.spd+b.ph+sp*.45)*b.sw)*W;
+      const ang=b.ang+Math.sin(t*b.spd*.75+b.ph)*.055;
+      const bw=Math.max(220,W*b.w);
+      const spImg=dark?(b.alt?beamDarkB:beamDarkA):(b.alt?beamLightB:beamLightA);
+      ctx.save();
+      ctx.translate(bx,-H*.08);
+      ctx.rotate(ang);
+      ctx.globalAlpha=Math.min(.24,(dark?b.aD:b.aL)*beatBoost);
+      ctx.drawImage(spImg,-bw*.5,0,bw,beamH);
+      ctx.restore();
     }
     ctx.restore();
-    // Fast 4-bucket batched LED pixel matrix with subtle scroll drift
-    const step=W<600?30:26;
-    const yShift=-((sy*.16)%step);
-    const buckets=[[],[],[],[]];
-    for(let x=step/2;x<W;x+=step){
-      for(let y=step/2+yShift;y<H+step;y+=step){
-        if(y<0)continue;
-        let e=0;
-        for(let i=0;i<pts.length;i++){
-          const p=pts[i],dx=x-p.x,dy=y-p.y,d2=dx*dx+dy*dy;
-          if(d2<p.r2*p.r2)e+=(1-Math.sqrt(d2)*p.inv);
-        }
-        if(e>.16){
-          const bi=e>.95?3:e>.62?2:e>.36?1:0;
-          buckets[bi].push(x,y,1.1+Math.min(1.15,e*.85));
-        }
-      }
-    }
-    const alphas=dark?[.12,.22,.36,.52]:[.09,.16,.24,.34];
-    const boost=1+beatEnergy*.35;
-    for(let bi=0;bi<4;bi++){
-      const arr=buckets[bi];if(!arr.length)continue;
-      const a=Math.min(.68,alphas[bi]*boost);
-      ctx.fillStyle=dark?`rgba(255,158,204,${a.toFixed(2)})`:`rgba(214,36,110,${a.toFixed(2)})`;
-      ctx.beginPath();
-      for(let i=0;i<arr.length;i+=3){
-        const x=arr[i],y=arr[i+1],r=arr[i+2];
-        ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.283);
-      }
-      ctx.fill();
-    }
+
+    // 3. Reading-Calm Center Vignette (keeps text effortless & fatigue-free)
+    const vg=ctx.createRadialGradient(W*.5,H*.48,base*.06,W*.5,H*.48,base*.64);
+    vg.addColorStop(0,dark?"rgba(26,15,25,0.34)":"rgba(253,244,247,0.40)");
+    vg.addColorStop(1,"rgba(26,15,25,0)");
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
   }
   function loop(t){if(!running)return;render(t);raf=requestAnimationFrame(loop)}
   resize();
