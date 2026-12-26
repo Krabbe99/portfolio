@@ -426,6 +426,35 @@ button.more:hover::after{transform:translateX(4px)}
   .mascot{position:fixed;left:16px;bottom:16px;margin:0;z-index:45}
   .mc-btn{width:86px;height:92px}
 }
+
+/* 7. Showreel Featured Banner, Card Role/Tools Meta & CV Download Button */
+.btn.cv{display:inline-flex;align-items:center;gap:7px}
+.btn.cv svg{flex:none}
+.reel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;margin:0 0 30px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 36%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--panel)),var(--panel));overflow:hidden;box-shadow:0 18px 42px color-mix(in srgb,var(--ink) 14%,transparent)}
+.reel .cover{aspect-ratio:16/9;height:100%;min-height:240px;position:relative;overflow:hidden;background:#120813}
+.reel .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.reel:hover .cover img{transform:scale(1.04)}
+.reel .cover video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .32s ease;z-index:1;pointer-events:none}
+.reel.previewing .cover video.pv{opacity:1}
+.reel.previewing .play{opacity:.85;transform:translate(-50%,-50%) scale(.9)}
+.reel .rbody{padding:24px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rkick{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--acc) 15%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);color:var(--acc);font:700 11px/1 "SVN-Gilroy",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.rkick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:vRec 1.4s ease-in-out infinite}
+.reel h3{font:800 22px/1.2 "SVN-Gilroy",sans-serif;color:var(--ink);margin:0}
+.reel .rdesc{font-size:14px;line-height:1.6;color:var(--mute);margin:0}
+.reel .rtags{display:flex;flex-wrap:wrap;gap:6px}
+.reel .rtags span{font:600 11.5px "NANG Mont",sans-serif;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.reel .racts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.cmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 11px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--line) 85%,transparent);font-size:12px;line-height:1.4;color:var(--mute)}
+.cmeta b{font:700 11.5px "SVN-Gilroy",sans-serif;color:var(--ink)}
+.cmeta .ctools{color:var(--acc);font-weight:600}
+.card .cover .kbadge{position:absolute;bottom:12px;right:12px;z-index:2;font:700 10.5px "SVN-Gilroy",sans-serif;letter-spacing:.04em;background:rgba(20,10,20,.76);color:#f3dce8;border:1px solid rgba(255,255,255,.22);padding:3px 9px;border-radius:99px;backdrop-filter:blur(6px)}
+@media(max-width:860px){
+  .reel{grid-template-columns:1fr}
+  .reel .cover{min-height:0}
+  .reel .rbody{padding:18px 18px 20px}
+  .reel h3{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -449,7 +478,7 @@ button.more:hover::after{transform:translateX(4px)}
 <div class="pills"><span class="avail"><i></i><span id="avail"></span></span><span class="mtag">🎬 Quay dựng &amp; Thiết kế</span></div>
 <p class="role" id="role"></p>
 <p class="lead" id="lead"></p>
-<div class="btns"><a class="btn p" href="#work">Xem dự án</a><a class="btn" href="#contact">Liên hệ tôi</a></div>
+<div class="btns"><a class="btn p" href="#work">Xem dự án</a><a class="btn cv" href="assets/CV-Truong-Anh-Quan-Media-Designer.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Tải CV (PDF)</a><a class="btn" href="#contact">Liên hệ tôi</a></div>
 </div>
 <div class="hero-media">
 <div class="id-stage" id="avatar"></div>
@@ -460,7 +489,23 @@ button.more:hover::after{transform:translateX(4px)}
 </div>
 
 <section id="work"><div class="wrap">
-<h2>Dự án nổi bật</h2><p class="sub">Tổng hợp video, bộ ảnh thương mại và thiết kế đồ họa — chọn nhóm để lọc.</p>
+<h2>Dự án nổi bật</h2><p class="sub">Tổng hợp Showreel, video thương mại, bộ ảnh và thiết kế đồ họa — chọn nhóm để lọc.</p>
+<article class="reel card" id="showreel" data-pv="assets/videos/showreel_2026.mp4">
+<div class="cover has">
+<img src="assets/showreel_poster.webp" alt="Showreel Tổng Hợp 2026 – Trương Anh Quân" loading="eager">
+<span class="pv-dot" aria-hidden="true"><i></i>Preview</span>
+<span class="lbl">Showreel · 0:46</span>
+<span class="vstat">★ Nổi bật 2026</span>
+<button class="play" data-v="showreel" data-m="assets/videos/showreel_2026.mp4" data-p="assets/showreel_poster.webp" data-t="Showreel Tổng Hợp 2026 – Trương Anh Quân (Quân Cua)" aria-label="Phát Showreel Tổng Hợp 2026">▶</button>
+</div>
+<div class="rbody">
+<span class="rkick"><i></i>Xem nhanh năng lực trong 46 giây</span>
+<h3>Showreel Tổng Hợp 2026</h3>
+<p class="rdesc">Tóm gọn các khung hình &amp; nhịp dựng tiêu biểu nhất: TVC VS Racing, TalkShow &amp; Gameshow JinPro, Reels F&amp;B, chuỗi video viral đạt <strong>387.9K view</strong> (Danny Dzuy), booking Long Khoa Học, chụp ảnh KATINAT &amp; thiết kế đồ họa.</p>
+<div class="rtags"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Photoshop</span><span>Illustrator</span></div>
+<div class="racts"><button class="btn p" type="button" data-v="showreel" data-m="assets/videos/showreel_2026.mp4" data-p="assets/showreel_poster.webp" data-t="Showreel Tổng Hợp 2026 – Trương Anh Quân (Quân Cua)">▶ Phát Showreel ngay</button></div>
+</div>
+</article>
 <div class="tabs" id="tabs"></div>
 <div class="tabs subtabs" id="subtabs"></div>
 <p class="subdesc" id="subdesc" hidden></p>
@@ -575,10 +620,10 @@ button.more:hover::after{transform:translateX(4px)}
 const D = {
   name: ["Trương", "Anh Quân"],
   nick: "Quân Cua",
-  role: "Media Designer · Dựng video & Thiết kế đồ họa",
+  role: "Media Designer · Quay dựng Video, Chụp ảnh & Thiết kế đồ họa",
   lead: "Quay dựng video ngắn, TVC, talkshow và thiết kế ấn phẩm đa nền tảng — giữ nhịp hình ảnh bắt mắt, đúng tệp người xem và mang lại hiệu quả thực tế.",
   avail: "Đang nhận việc mới",
-  stats: [["35+","Dự án video, ảnh & thiết kế"],["387K+","Lượt xem video cao nhất"],["12+","Thương hiệu & kênh hợp tác"]],
+  stats: [["35+","Dự án video, ảnh & thiết kế"],["387.9K","Lượt xem cao nhất (Danny Dzuy)"],["12+","Thương hiệu & kênh hợp tác"]],
   pillars: [
     ["01 · Kể chuyện hình ảnh","Tư duy kịch bản & góc máy","Không chỉ bấm record mà dựng mạch kể có điểm nhấn từ 3 giây đầu để giữ chân người xem."],
     ["02 · Nhịp dựng & Âm nhạc","Bắt trọn vibe thương hiệu","Nhạy bén chọn nhạc, tiết tấu cắt ghép và màu sắc nhất quán cho từng ngành hàng F&B, gia dụng, dược phẩm."],
@@ -587,14 +632,14 @@ const D = {
   about: [
     "Tôi là Anh Quân, người làm media với tư duy hình ảnh hiện đại. Với tôi, quay dựng không chỉ là bấm record, mà là kể một câu chuyện qua ống kính để chạm đến cảm xúc người xem.",
     "Nhờ sự nhạy bén trong việc chọn âm nhạc và nhịp điệu cắt ghép, tôi truyền tải trọn vẹn vibe của sản phẩm đến khách hàng. Tôi luôn chủ động cập nhật xu hướng hình ảnh và công nghệ hậu kỳ mới nhất để mỗi sản phẩm mang hơi thở hiện đại và độc đáo.",
-    "Tôi học Truyền thông đa phương tiện tại Học viện Phụ nữ Việt Nam. Ngoài công việc, tôi thích chụp ảnh, làm video và khám phá các quán cà phê."
+    "Tôi theo học Truyền thông đa phương tiện tại Học viện Phụ nữ Việt Nam và chuyên sâu Thiết kế Truyền thông Đa phương tiện tại Arena Multimedia. Ngoài công việc, tôi thích chụp ảnh, làm video và khám phá các quán cà phê."
   ],
   skills: [
-    {g:"Dựng video",items:[["Adobe Premiere",90,"Chủ lực","Cắt dựng · Nhịp phim · TVC"],["CapCut",85,"Thành thạo","Reels · TikTok · Sub nhanh"],["DaVinci Resolve",75,"Khá tốt","Chỉnh màu · Color Grading"],["Adobe After Effects",70,"Ứng dụng tốt","Motion · Title · Hiệu ứng"]]},
-    {g:"Thiết kế",items:[["Adobe Illustrator",80,"Thành thạo","Vector · Bao bì · Dieline"],["Adobe Photoshop",85,"Thành thạo","Retouch · Key Visual · Poster"],["Adobe InDesign",70,"Ứng dụng tốt","Dàn trang · Tạp chí · Editorial"],["Canva",90,"Chủ lực","Social Post · Slide · Nhanh gọn"]]}
+    {g:"Dựng video & Hậu kỳ",items:[["Adobe Premiere Pro",90,"Chủ lực","Cắt dựng · Nhịp phim · TVC · Talkshow"],["CapCut",85,"Thành thạo","Reels · TikTok · Sub nhanh"],["DaVinci Resolve",75,"Khá tốt","Chỉnh màu · Color Grading"],["Adobe After Effects",70,"Ứng dụng tốt","Motion · Title · Hiệu ứng"]]},
+    {g:"Thiết kế đồ họa",items:[["Adobe Photoshop",88,"Chủ lực","Retouch · Key Visual · Poster"],["Adobe Illustrator",82,"Thành thạo","Vector · Bao bì · Dieline"],["Adobe InDesign",72,"Ứng dụng tốt","Dàn trang · Tạp chí · Editorial"],["Canva",75,"Hỗ trợ nhanh","Social Post · Slide nhanh"]]}
   ],
+  prod: ["Quay đa góc máy (Multi-cam)","Ánh sáng Studio & Tự nhiên","Góc máy cận cảnh F&B / Sản phẩm","Chụp ảnh thương mại & Lifestyle","Thu âm & Xử lý tiếng","Chỉnh màu Lightroom"],
   ai: ["ChatGPT","Gemini","Claude","Tạo phụ đề & lồng tiếng AI","Viết kịch bản / ý tưởng","Tạo ảnh và video minh họa"],
-  soft: ["Giải quyết vấn đề","Sáng tạo","Quản lý thời gian","Làm việc nhóm","Giao tiếp","Thích nghi","Tự tạo động lực"],
   cats: ["Tất cả","Thiết kế & Chụp ảnh","JinPro Network","Long Khoa Học & Xin Chào Việt Nam","Freelance"],
   subs: {
     "Thiết kế & Chụp ảnh":[
@@ -620,52 +665,51 @@ const D = {
     ]
   },
   projects: [
-    {"t": "HANOIPOLIAN – Board Game Cờ Tỉ Phú", "c": "Thiết kế đồ họa", "co": "Thiết kế & Chụp ảnh", "sub": "Thiết kế đồ họa", "d": "Thiết kế trọn bộ board game chủ đề Hà Nội: poster mockup, bàn cờ 40 ô địa danh ẩm thực, dieline hộp/túi, bộ thẻ địa điểm và tiền giấy minh họa.", "tags": ["Illustrator", "Photoshop", "Packaging"], "img": "assets/des_hanoipolian_1.webp", "pos": "center", "feat": 1, "g": ["#b5179e", "#f72585"], "gallery": [{"src": "assets/des_hanoipolian_1.webp", "cap": "Poster & Mockup tổng thể bộ board game HANOIPOLIAN – Khởi nghiệp Thủ đô"}, {"src": "assets/des_hanoipolian_2.webp", "cap": "Thiết kế bàn cờ với các địa danh & món ăn đặc trưng Hà Nội"}, {"src": "assets/des_hanoipolian_3.webp", "cap": "Bản triển khai dieline nắp hộp in ấn"}, {"src": "assets/des_hanoipolian_4.webp", "cap": "Hệ thống tiền giấy minh họa riêng cho bộ cờ"}]},
-    {"t": "VALORANT Esports Magazine – Vol.01", "c": "Thiết kế đồ họa", "co": "Thiết kế & Chụp ảnh", "sub": "Thiết kế đồ họa", "d": "Dàn trang tạp chí Esports 14 trang bằng InDesign: bìa ấn phẩm, mục lục, bố cục giới thiệu chế độ chơi, hệ thống Agents và bản đồ với typography mạnh.", "tags": ["InDesign", "Editorial", "Typography"], "img": "assets/des_valorant_1.webp", "pos": "center top", "feat": 1, "g": ["#d6246e", "#ff6fa5"], "gallery": [{"src": "assets/des_valorant_1.webp", "cap": "Trang bìa VALORANT Esports Magazine – Vol.01"}, {"src": "assets/des_valorant_2.webp", "cap": "Trang Mục lục (Table of Contents) với bố cục đường dẫn trực quan"}, {"src": "assets/des_valorant_3.webp", "cap": "Trang giới thiệu tổng quan game VALORANT"}, {"src": "assets/des_valorant_4.webp", "cap": "Trang mở chuyên mục Agents với tông đỏ thương hiệu"}, {"src": "assets/des_valorant_5.webp", "cap": "Trang phân nhóm Controllers · Duelists · Initiators · Sentinels"}]},
-    {"t": "KATINAT – Chiến dịch 8/3", "c": "Chụp ảnh", "co": "Thiết kế & Chụp ảnh", "sub": "Chụp ảnh thương mại", "d": "Bộ ảnh thương mại quảng bá ly hoa hồng phiên bản 8/3 của KATINAT: kết hợp ánh sáng tự nhiên, bố cục storefront và màu hồng ngọt đúng tinh thần chiến dịch.", "tags": ["Chụp ảnh", "F&B", "KATINAT"], "img": "assets/photo_katinat83_4.webp", "pos": "center", "feat": 1, "g": ["#d6246e", "#ff9bc4"], "gallery": [{"src": "assets/photo_katinat83_4.webp", "cap": "Concept đôi giữ bó hoa và ly KATINAT 8/3 trước cửa tiệm"}, {"src": "assets/photo_katinat83_2.webp", "cap": "Cận cảnh bó hoa hồng pastel và ly phiên bản đặc biệt 8/3"}, {"src": "assets/photo_katinat83_1.webp", "cap": "Khung hình lifestyle ngoài trời với điểm nhấn sản phẩm"}, {"src": "assets/photo_katinat83_3.webp", "cap": "Góc máy mặt tiền nhận diện thương hiệu KATINAT"}]},
-    {"t": "KATINAT – Bộ ảnh Ly Bắp Bi", "c": "Chụp ảnh", "co": "Thiết kế & Chụp ảnh", "sub": "Chụp ảnh thương mại", "d": "Bộ ảnh sản phẩm & lifestyle cho dòng ly Bắp Bi kèm bộ sticker của KATINAT — kết hợp góc chụp cận flatlay trên bàn gỗ và không gian xanh ngoài trời.", "tags": ["Chụp ảnh", "F&B", "KATINAT"], "img": "assets/photo_katinatbb_1.webp", "pos": "center", "g": ["#7a1c4f", "#e0489b"], "gallery": [{"src": "assets/photo_katinatbb_1.webp", "cap": "Cận cảnh tương tác dán bộ sticker Bắp Bi cùng ly KATINAT"}, {"src": "assets/photo_katinatbb_2.webp", "cap": "Góc chụp top-down flatlay toàn bộ set sticker, postcard và ly"}, {"src": "assets/photo_katinatbb_3.webp", "cap": "Khung hình lifestyle tông xanh mát ngoài công viên"}, {"src": "assets/photo_katinatbb_4.webp", "cap": "Tổng thể phụ kiện mũ, túi và ly Bắp Bi trong ánh sáng tự nhiên"}]},
-    {"t": "Brushie – 365 Days of Love", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "d": "Dựng hậu kỳ video booking hộp quà Brushie: mở hộp trực quan, cắt nhịp linh hoạt và nổi bật thiết kế sản phẩm.", "tags": ["Dựng hậu kỳ", "Booking"], "sub": "Booking Long Khoa Học", "feat": 1, "url": "https://www.tiktok.com/@longkhoahoc/video/7688666766641351956", "img": "assets/brushie.webp", "vid": "1UgrAsdrU2VhfUEMMvlW43KksFSD6RwWV", "g": ["#d6246e", "#ff6fa5"]},
-    {"t": "GoChek – Mic thu âm không dây", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "d": "Dựng video booking mic thu âm GoChek: so sánh trực tiếp lọc ồn AI, lồng ghép hiệu ứng hài hước và cận cảnh sản phẩm.", "tags": ["Dựng hậu kỳ", "Booking"], "sub": "Booking Long Khoa Học", "url": "https://www.tiktok.com/@longkhoahoc/video/7717493531350158612", "img": "assets/gochek.webp", "vid": "1uS8RpWVlqNjNMjAUBBzbngtrMzhZdwPH", "g": ["#d6246e", "#ff6fa5"]},
-    {"t": "Tủ lạnh Toshiba", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "d": "Video review tủ lạnh Toshiba tại điểm bán: dẫn dắt rõ ưu điểm công nghệ và trải nghiệm sử dụng thực tế.", "tags": ["Dựng hậu kỳ", "Review"], "sub": "Booking Long Khoa Học", "url": "https://www.tiktok.com/@longkhoahoc/video/7693424785304358164", "img": "assets/toshiba.webp", "vid": "1I9y2_L3ltSHLboYUMQGU4qqm13G1hfqS", "g": ["#d6246e", "#ff6fa5"]},
-    {"t": "Đèn bàn Wilit U2B", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "d": "Video giới thiệu đèn bàn học chống cận Wilit U2B: làm rõ màn hình LCD, cổ gập 360° và các chế độ ánh sáng.", "tags": ["Dựng hậu kỳ", "Booking"], "sub": "Booking Long Khoa Học", "url": "https://www.tiktok.com/@longkhoahoc/video/7677948482681949460", "img": "assets/wilit.webp", "vid": "12BVeqSykcDXFGoILloBi1FU5NzxrtDa8", "g": ["#d6246e", "#ff6fa5"]},
-    {"t": "Bố cục làn điệu giá hàng Quan", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "d": "Dựng video văn hoá cho kênh Hành trình di sản – Xin Chào Việt Nam, tôn lên vẻ đẹp hát văn truyền thống bằng tiết tấu mạch lạc.", "tags": ["Dựng hậu kỳ", "Xin Chào Việt Nam"], "sub": "Xin Chào Việt Nam & Hành trình di sản", "feat": 1, "url": "https://www.tiktok.com/@hanhtrinhdisan.xcvn/video/7699790628460252436", "img": "assets/xcvn.webp", "vid": "1IwxD8ZmPgT-lUS9XsBoDMeRCDLY41loc", "g": ["#d6246e", "#ff6fa5"]},
-    {"t": "Hướng dẫn nộp phạt trên cổng dịch vụ công", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "d": "Video hướng dẫn cho Phòng CSGT tỉnh Ninh Bình: truyền đạt quy trình nộp phạt trực tuyến ngắn gọn, dễ hiểu.", "tags": ["Dựng hậu kỳ", "Hướng dẫn"], "sub": "CSGT Ninh Bình", "img": "assets/csgt1.webp", "vid": "1V0FDaUoGt1sCGhSwlFsIkB8ATyx9UnmL", "g": ["#d6246e", "#ff6fa5"]},
-    {"t": "Ưu điểm GPLX online", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "d": "Video truyền thông cho Phòng CSGT tỉnh Ninh Bình giới thiệu lợi ích làm giấy phép lái xe trực tuyến.", "tags": ["Dựng hậu kỳ", "Truyền thông"], "sub": "CSGT Ninh Bình", "url": "https://www.facebook.com/share/v/197TH9Vpeb/", "img": "assets/csgt2.webp", "vid": "1TAy7tNHm8efQjfZFNPI7m1ypHF2Iatb-", "g": ["#d6246e", "#ff6fa5"]},
-    {"t": "TVC VS Racing", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "d": "TVC quảng bá đường đua Go-Kart đa tầng VS Racing & VS Pickleball với nhịp cắt tốc độ cao và âm thanh sôi động.", "tags": ["TVC", "Dựng hậu kỳ"], "sub": "VS Racing & VS Pickleball", "feat": 1, "url": "https://www.facebook.com/share/v/1FebZ1HMDu/", "img": "assets/vsracing.webp", "pos": "center", "vid": "1m3Fk-m1hlQyyI6KewGJeuPRbkQzus3OS", "g": ["#d6246e", "#ff6fa5"]},
-    {"t": "Pro-Sachi Omega 3-6-9 · Mỡ máu văn phòng", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video tình huống dân văn phòng ăn đồ hâm nóng, chỉ số Cholesterol tăng và giải pháp bổ sung viên uống dầu Sachi tự nhiên Pro-Sachi Omega 3-6-9.", "tags": ["Quay & dựng", "Dược phẩm", "PGL"], "sub": "PGL – Pro Cuộc Sống Xanh", "img": "assets/jp_pgl1.webp", "vid": "1KOk4PG5gihCQXQLW2DpbfBkg6HXGgoUF", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Pro-Sachi Omega 3-6-9 · Thức khuya & ánh sáng xanh", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video tình huống thức khuya dùng điện thoại, máy tính nhiều gây mệt mỏi, giới thiệu giải pháp bổ sung Omega 3-6-9 tự nhiên từ quả Sachi.", "tags": ["Quay & dựng", "Dược phẩm", "PGL"], "sub": "PGL – Pro Cuộc Sống Xanh", "img": "assets/jp_pgl2.webp", "vid": "1BAKY3MiORRVB8kIW-478S6GF843KO0-k", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Viên Xương Khớp · Đau mỏi dân văn phòng", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video quảng cáo Viên Xương Khớp Cuộc Sống Xanh hướng tới dân văn phòng ngồi lâu đau vai gáy, hỗ trợ giảm đau mỏi và vận động thoải mái.", "tags": ["Quay & dựng", "Dược phẩm", "PGL"], "sub": "PGL – Pro Cuộc Sống Xanh", "img": "assets/jp_pgl3.webp", "vid": "15QhhLisj0x_OK7hI-auyn26vXW5Y37_F", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Viên Xương Khớp · Ê nhức & vận động", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video tình huống ê nhức khó ngủ, bê vác và chạy bộ đau gối, làm nổi bật 3 thành phần (sụn vi cá mập, rễ móng quỷ, bột vẹm xanh) của Viên Xương Khớp Cuộc Sống Xanh.", "tags": ["Quay & dựng", "Dược phẩm", "PGL"], "sub": "PGL – Pro Cuộc Sống Xanh", "img": "assets/jp_pgl4.webp", "vid": "1pOUsY3KwnisWzSLvWarJFVB9Yc78Av7i", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "ProCumin-Collagen · Da & nội tiết", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video đánh vào nỗi lo da xuống cấp, nội tiết rối loạn kết hợp cảnh mở hộp và sử dụng ProCumin-Collagen (Collagen Peptide + Glutathione).", "tags": ["Quay & dựng", "Dược phẩm", "PGL"], "sub": "PGL – Pro Cuộc Sống Xanh", "img": "assets/jp_pgl5.webp", "vid": "1isEwSW2aItoPBjfsEA6ndRA4cXmS9yWn", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "ProCurcumin · Đau dạ dày & đầy bụng", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video tình huống đau dạ dày, ợ hơi, đầy bụng sau bữa ăn, hướng dẫn pha nhanh 1 muỗng ProCurcumin giúp làm dịu và bảo vệ dạ dày.", "tags": ["Quay & dựng", "Dược phẩm", "PGL"], "sub": "PGL – Pro Cuộc Sống Xanh", "img": "assets/jp_pgl6.webp", "vid": "14lPesWSuMSxRxEGyID3uSjFWHyP6iLx5", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Câu chuyện nghề – Diễn viên Jay", "c": "Quay & dựng", "co": "JinPro Network", "d": "Talkshow chân dung phong cách tài liệu tại studio nền tối: diễn viên người Mỹ Jay chia sẻ hành trình 6 năm làm nghề tại Việt Nam.", "tags": ["TalkShow", "Studio", "Quay & dựng"], "sub": "TalkShow & Show giải trí", "img": "assets/jp_ts_jay.webp", "pos": "center", "vid": "1y8RphEYeYsj4tBUBI2MDZdBHtk25cYy5", "g": ["#7a1c4f", "#e0489b"], "feat": 1},
-    {"t": "Câu chuyện nghề – Designer Hoàng Quân", "c": "Quay & dựng", "co": "JinPro Network", "d": "Talkshow phỏng vấn Graphic Designer Hoàng Quân (cựu sinh viên FPT): câu chuyện chọn Thiết kế đồ họa, làm portfolio sớm để vào nghề và áp lực sáng tạo.", "tags": ["TalkShow", "Studio", "Quay & dựng"], "sub": "TalkShow & Show giải trí", "img": "assets/jp_ts_quan.webp", "pos": "center", "vid": "1ZX5co9wKO-lUwoHXX1gx9y5OdY86VDN8", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Happy Show – Đấu Trường Dạ Dày (Tập 1)", "c": "Quay & dựng", "co": "JinPro Network", "d": "Gameshow giải trí ẩm thực đa góc máy tại Am Bistro (Châu Long): thử thách ăn thi pizza kèm bốc bao lì xì thưởng phạt, dựng tiết tấu nhanh và đồ họa vui nhộn.", "tags": ["Gameshow", "Đa góc máy", "Quay & dựng"], "sub": "TalkShow & Show giải trí", "img": "assets/jp_ts_happy.webp", "pos": "center", "vid": "1dIe3bgOxhNyx6hKt_P8oqudsMlOWPytW", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Kiểm chứng Quạt tháp EUTEK", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video kiểm chứng thực tế quạt EUTEK trong studio: đo trực tiếp nhiệt độ, kiểm tra lực gió, chế độ mát/sưởi và mức tiêu thụ điện với đồ họa trực quan, hài hước.", "tags": ["Kiểm chứng", "Gia dụng", "Quay & dựng"], "sub": "Review & Kiểm chứng", "img": "assets/jp_rev_quat.webp", "vid": "1sV4SnGVDcJxGYCvYuZ_VKkO-5Dpglm1A", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Review Quán Nướng Sơn Tùng", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video trải nghiệm ẩm thực ngoài hiện trường với mở đầu hài hước bằng guitar, quay cận thịt nướng trên bếp than và chấm điểm chân thực cùng 2 nhân vật.", "tags": ["Review", "Ẩm thực", "Quay & dựng"], "sub": "Review & Kiểm chứng", "img": "assets/jp_rev_nuong.webp", "vid": "15Nf4ibDNq60vmY16CCyatdeh-2jbqyKI", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Review Set nấu Tokbokki Onici", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video review set bánh gạo cay Tokbokki Bếp của Mẹ Onici tại studio: mở hộp kiểm tra thành phần, nấu thử, đánh giá hương vị và gợi ý mẹo chế biến ngon hơn.", "tags": ["Review", "Ẩm thực", "Quay & dựng"], "sub": "Review & Kiểm chứng", "img": "assets/jp_rev_tokbokki.webp", "vid": "1q5rMIjsLpwVlL_EKCv5TKDLDRVk3LOJ3", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Trey Review Vịt Sấy Dẻo", "c": "Quay & dựng", "co": "JinPro Network", "d": "Video khách mời nước ngoài (Trey) unbox, rưới sốt và thưởng thức Vịt Sấy Dẻo, kết hợp các góc quay macro cận món ăn và nhận xét vị đậm đà như thịt gác bếp.", "tags": ["Review", "Ẩm thực", "Quay & dựng"], "sub": "Review & Kiểm chứng", "img": "assets/jp_rev_vit.webp", "vid": "1UcHo-ne9CBYwClI1CaLlyF8deMgCLi_8", "g": ["#7a1c4f", "#e0489b"]},
-    {"t": "Vợ chồng xem lens", "c": "Dựng video", "co": "Freelance", "d": "Video tình huống viral nhất kênh Ở đây bán lens – Vivimoon (11.1K view, 1.5K tim), tối ưu hook mở đầu và tiết tấu thoại gọn.", "stat": "11.1K view", "tags": ["Dựng hậu kỳ", "Vivimoon"], "sub": "Ở đây bán lens (Vivimoon)", "img": "assets/vivi_vochong.webp", "vid": "1vZE3_1JQAusMvyRcizWOcPaNfDvkQNgP", "g": ["#b5179e", "#f72585"], "feat": 1},
-    {"t": "Thầy bói xem lens", "c": "Dựng video", "co": "Freelance", "d": "Video tình huống cho kênh Ở đây bán lens – Vivimoon (5.6K view, 650 tim).", "stat": "5.6K view", "tags": ["Dựng hậu kỳ", "Vivimoon"], "sub": "Ở đây bán lens (Vivimoon)", "img": "assets/vivi_thayboi.webp", "vid": "1DM-aMCreIe5au0scgEZrUC4hToZDjV7U", "g": ["#b5179e", "#f72585"]},
-    {"t": "Đấu trí", "c": "Dựng video", "co": "Freelance", "d": "Video tình huống cho kênh Ở đây bán lens – Vivimoon.", "tags": ["Dựng hậu kỳ", "Vivimoon"], "sub": "Ở đây bán lens (Vivimoon)", "img": "assets/vivi_dautri.webp", "vid": "1nGjTmb9e0E9Y1XTHwjR5qQKhJkSyO5eI", "g": ["#b5179e", "#f72585"]},
-    {"t": "Etesia", "c": "Quay & dựng", "co": "Freelance", "d": "Video review trải nghiệm nhà hàng Etēsia cho kênh Danny Dzuy.", "tags": ["Quay & dựng", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_etesia.webp", "vid": "11kBmzvTPhyioYXN6OXN9mjU_dCK0zIeI", "g": ["#b5179e", "#f72585"]},
-    {"t": "Góc khuất thịt công nghệ", "c": "Quay & dựng", "co": "Freelance", "d": "Video review ẩm thực và kiểm chứng chất lượng món bò bít tết cho kênh Danny Dzuy.", "tags": ["Quay & dựng", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_thit.webp", "pos": "center", "vid": "1kn24uK_lOvQb4SP4pbJX-hCEqW8_5eM4", "g": ["#b5179e", "#f72585"]},
-    {"t": "Review cơm", "c": "Quay & dựng", "co": "Freelance", "d": "Video review món cơm gà cho kênh Danny Dzuy.", "tags": ["Quay & dựng", "Review"], "sub": "Danny Dzuy", "img": "assets/danny_com.webp", "vid": "1by2M5Z6kGVvGSaHGqQTtn_UHOEMYpLC-", "g": ["#b5179e", "#f72585"]},
-    {"t": "Nước dùng hầm xương", "c": "Quay & dựng", "co": "Freelance", "d": "Video kể chuyện ẩm thực Ramen Mafia (chuyện gì xảy ra nếu hầm xương quá 8 tiếng) — đạt 25.8K view tự nhiên.", "stat": "25.8K view", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_nuocdung.webp", "vid": "1_TNirezb2tCxDTLQfoUdijeYulqutdnN", "g": ["#b5179e", "#f72585"], "feat": 1},
-    {"t": "Ớt chưng ramen", "c": "Quay & dựng", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (ớt chưng tự làm) — đạt 14.2K view.", "stat": "14.2K view", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_otchung.webp", "vid": "1sHQ05FBvCnzcuUgJ-b7ktNxwhKQKawSy", "g": ["#b5179e", "#f72585"]},
-    {"t": "Mỳ Meso", "c": "Quay & dựng", "co": "Freelance", "d": "Video ẩm thực Ramen Mafia (tương Miso Nhật Bản) — đạt 12.4K view.", "stat": "12.4K view", "tags": ["Quay & dựng", "F&B"], "sub": "Ramen Mafia", "img": "assets/ramen_meso.webp", "vid": "1QxWPikW_Tdt_SRM2dgLiBDsjO5AKbCNQ", "g": ["#b5179e", "#f72585"]},
-    {"t": "Bunny Cup Coffee – 15 Hàng Da", "c": "Quay & dựng", "co": "Freelance", "d": "Reels quảng bá không gian quán cà phê kết hợp di sản & hiện đại tại phố cổ Hà Nội, nổi bật cảnh rót espresso mát mắt.", "tags": ["Quay & dựng", "F&B", "Reels"], "sub": "Quay dựng FnB", "img": "assets/fnb_bunnycup.webp", "vid": "1Im4rgXhGryLNGVbWaWQhb_pyl7zxR3XS", "g": ["#b5179e", "#f72585"]},
-    {"t": "Sunrise Coffee – Không gian & Pha chế", "c": "Quay & dựng", "co": "Freelance", "d": "Video giới thiệu mặt tiền, góc ngồi ấm cúng và quy trình pha chế cà phê máy tại Sunrise Coffee.", "tags": ["Quay & dựng", "F&B", "Reels"], "sub": "Quay dựng FnB", "img": "assets/fnb_sunrise1.webp", "vid": "1Z8hNsHh8StGfKhscwcL72puouwZoXlzc", "g": ["#b5179e", "#f72585"]},
-    {"t": "Sunrise Coffee – Matcha & Espresso Pour", "c": "Quay & dựng", "co": "Freelance", "d": "Video cận cảnh pha chế lớp sữa, espresso và kem matcha chảy mượt theo nhịp nhạc, tối ưu hiệu ứng thèm uống cho F&B.", "tags": ["Quay & dựng", "F&B", "Reels"], "sub": "Quay dựng FnB", "img": "assets/fnb_sunrise2.webp", "vid": "1m6PzH91ytJHXGlhrZ_m5fCgyBM0eXZav", "g": ["#b5179e", "#f72585"]}
+    {"t": "Review Cơm Gà – Kênh Danny Dzuy", "c": "Quay & dựng", "co": "Freelance", "sub": "Danny Dzuy", "role": "Quay chính & Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Quay cận cảnh món cơm gà và dựng nhịp thoại gọn, nhấn hook 3 giây đầu giúp video đạt 387.9K lượt xem tự nhiên trên kênh TikTok Danny Dzuy.", "stat": "387.9K view", "tags": ["Viral 387.9K", "Ẩm thực", "TikTok"], "img": "assets/danny_com.webp", "vid": "1by2M5Z6kGVvGSaHGqQTtn_UHOEMYpLC-", "g": ["#b5179e", "#f72585"], "feat": 1},
+    {"t": "TVC VS Racing", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "VS Racing & VS Pickleball", "role": "Dựng hậu kỳ & Chỉnh màu", "tools": "Premiere Pro · After Effects · DaVinci", "d": "TVC quảng bá đường đua Go-Kart đa tầng VS Racing & VS Pickleball với nhịp cắt tốc độ cao và âm thanh sôi động.", "tags": ["TVC", "Thương mại", "Thể thao"], "feat": 1, "url": "https://www.facebook.com/share/v/1FebZ1HMDu/", "img": "assets/vsracing.webp", "pos": "center", "vid": "1m3Fk-m1hlQyyI6KewGJeuPRbkQzus3OS", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "Brushie – 365 Days of Love", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "Booking Long Khoa Học", "role": "Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Dựng hậu kỳ video booking hộp quà Brushie: mở hộp trực quan, cắt nhịp linh hoạt và nổi bật thiết kế sản phẩm.", "tags": ["Booking", "Review sản phẩm"], "feat": 1, "url": "https://www.tiktok.com/@longkhoahoc/video/7688666766641351956", "img": "assets/brushie.webp", "vid": "1UgrAsdrU2VhfUEMMvlW43KksFSD6RwWV", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "Câu chuyện nghề – Diễn viên Jay", "c": "Quay & dựng", "co": "JinPro Network", "sub": "TalkShow & Show giải trí", "role": "Quay Studio & Dựng hậu kỳ", "tools": "Premiere Pro · DaVinci Resolve", "d": "Talkshow chân dung phong cách tài liệu tại studio nền tối: diễn viên người Mỹ Jay chia sẻ hành trình 6 năm làm nghề tại Việt Nam.", "tags": ["TalkShow", "Studio", "Đa góc máy"], "img": "assets/jp_ts_jay.webp", "pos": "center", "vid": "1y8RphEYeYsj4tBUBI2MDZdBHtk25cYy5", "g": ["#7a1c4f", "#e0489b"], "feat": 1},
+    {"t": "KATINAT – Chiến dịch 8/3", "c": "Chụp ảnh", "co": "Thiết kế & Chụp ảnh", "sub": "Chụp ảnh thương mại", "kind": "Thương mại", "role": "Chụp ảnh & Retouch màu", "tools": "Lightroom · Photoshop", "d": "Bộ ảnh thương mại quảng bá ly hoa hồng phiên bản 8/3 của KATINAT: kết hợp ánh sáng tự nhiên, bố cục storefront và màu hồng ngọt đúng tinh thần chiến dịch.", "tags": ["F&B", "KATINAT", "Lifestyle"], "img": "assets/photo_katinat83_4.webp", "pos": "center", "feat": 1, "g": ["#d6246e", "#ff9bc4"], "gallery": [{"src": "assets/photo_katinat83_4.webp", "cap": "Concept đôi giữ bó hoa và ly KATINAT 8/3 trước cửa tiệm"}, {"src": "assets/photo_katinat83_2.webp", "cap": "Cận cảnh bó hoa hồng pastel và ly phiên bản đặc biệt 8/3"}, {"src": "assets/photo_katinat83_1.webp", "cap": "Khung hình lifestyle ngoài trời với điểm nhấn sản phẩm"}, {"src": "assets/photo_katinat83_3.webp", "cap": "Góc máy mặt tiền nhận diện thương hiệu KATINAT"}]},
+    {"t": "HANOIPOLIAN – Board Game Cờ Tỉ Phú", "c": "Thiết kế đồ họa", "co": "Thiết kế & Chụp ảnh", "sub": "Thiết kế đồ họa", "kind": "Đồ án thiết kế", "role": "Thiết kế nhận diện & Bao bì", "tools": "Illustrator · Photoshop", "d": "Đồ án thiết kế trọn bộ board game chủ đề ẩm thực Hà Nội: xây dựng concept nhận diện, bàn cờ 40 ô địa danh, dieline hộp/túi, bộ thẻ và tiền giấy minh họa.", "tags": ["Packaging", "Dieline", "Branding"], "img": "assets/des_hanoipolian_1.webp", "pos": "center", "feat": 1, "g": ["#b5179e", "#f72585"], "gallery": [{"src": "assets/des_hanoipolian_1.webp", "cap": "Poster & Mockup tổng thể bộ board game HANOIPOLIAN – Khởi nghiệp Thủ đô"}, {"src": "assets/des_hanoipolian_2.webp", "cap": "Thiết kế bàn cờ với các địa danh & món ăn đặc trưng Hà Nội"}, {"src": "assets/des_hanoipolian_3.webp", "cap": "Bản triển khai dieline nắp hộp in ấn"}, {"src": "assets/des_hanoipolian_4.webp", "cap": "Hệ thống tiền giấy minh họa riêng cho bộ cờ"}]},
+    {"t": "VALORANT Esports Magazine – Vol.01", "c": "Thiết kế đồ họa", "co": "Thiết kế & Chụp ảnh", "sub": "Thiết kế đồ họa", "kind": "Đồ án thiết kế", "role": "Dàn trang & Typography", "tools": "InDesign · Photoshop", "d": "Đồ án dàn trang tạp chí Esports 14 trang bằng InDesign: xây dựng lưới grid chuẩn in ấn, bìa ấn phẩm, mục lục và hệ thống chuyên mục Agents với typography mạnh.", "tags": ["Editorial", "Typography", "Layout"], "img": "assets/des_valorant_1.webp", "pos": "center top", "feat": 1, "g": ["#d6246e", "#ff6fa5"], "gallery": [{"src": "assets/des_valorant_1.webp", "cap": "Trang bìa VALORANT Esports Magazine – Vol.01"}, {"src": "assets/des_valorant_2.webp", "cap": "Trang Mục lục (Table of Contents) với bố cục đường dẫn trực quan"}, {"src": "assets/des_valorant_3.webp", "cap": "Trang giới thiệu tổng quan game VALORANT"}, {"src": "assets/des_valorant_4.webp", "cap": "Trang mở chuyên mục Agents với tông đỏ thương hiệu"}, {"src": "assets/des_valorant_5.webp", "cap": "Trang phân nhóm Controllers · Duelists · Initiators · Sentinels"}]},
+    {"t": "Nước dùng hầm xương – Ramen Mafia", "c": "Quay & dựng", "co": "Freelance", "sub": "Ramen Mafia", "role": "Quay cận món & Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Video kể chuyện ẩm thực Ramen Mafia (chuyện gì xảy ra nếu hầm xương quá 8 tiếng) — tối ưu góc quay bếp cận cảnh, đạt 25.8K view tự nhiên.", "stat": "25.8K view", "tags": ["F&B", "Storytelling", "TikTok"], "img": "assets/ramen_nuocdung.webp", "vid": "1_TNirezb2tCxDTLQfoUdijeYulqutdnN", "g": ["#b5179e", "#f72585"], "feat": 1},
+    {"t": "Bố cục làn điệu giá hàng Quan", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "Xin Chào Việt Nam & Hành trình di sản", "role": "Dựng hậu kỳ", "tools": "Premiere Pro · DaVinci Resolve", "d": "Dựng video văn hoá cho kênh Hành trình di sản – Xin Chào Việt Nam, tôn lên vẻ đẹp hát văn truyền thống bằng tiết tấu mạch lạc.", "tags": ["Văn hóa", "Xin Chào Việt Nam"], "feat": 1, "url": "https://www.tiktok.com/@hanhtrinhdisan.xcvn/video/7699790628460252436", "img": "assets/xcvn.webp", "vid": "1IwxD8ZmPgT-lUS9XsBoDMeRCDLY41loc", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "KATINAT – Bộ ảnh Ly Bắp Bi", "c": "Chụp ảnh", "co": "Thiết kế & Chụp ảnh", "sub": "Chụp ảnh thương mại", "kind": "Thương mại", "role": "Chụp ảnh & Retouch màu", "tools": "Lightroom · Photoshop", "d": "Bộ ảnh sản phẩm & lifestyle cho dòng ly Bắp Bi kèm bộ sticker của KATINAT — kết hợp góc chụp cận flatlay trên bàn gỗ và không gian xanh ngoài trời.", "tags": ["F&B", "KATINAT", "Flatlay"], "img": "assets/photo_katinatbb_1.webp", "pos": "center", "g": ["#7a1c4f", "#e0489b"], "gallery": [{"src": "assets/photo_katinatbb_1.webp", "cap": "Cận cảnh tương tác dán bộ sticker Bắp Bi cùng ly KATINAT"}, {"src": "assets/photo_katinatbb_2.webp", "cap": "Góc chụp top-down flatlay toàn bộ set sticker, postcard và ly"}, {"src": "assets/photo_katinatbb_3.webp", "cap": "Khung hình lifestyle tông xanh mát ngoài công viên"}, {"src": "assets/photo_katinatbb_4.webp", "cap": "Tổng thể phụ kiện mũ, túi và ly Bắp Bi trong ánh sáng tự nhiên"}]},
+    {"t": "GoChek – Mic thu âm không dây", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "Booking Long Khoa Học", "role": "Dựng hậu kỳ", "tools": "Premiere Pro · After Effects", "d": "Dựng video booking mic thu âm GoChek: so sánh trực tiếp lọc ồn AI, lồng ghép hiệu ứng hài hước và cận cảnh sản phẩm.", "tags": ["Booking", "Công nghệ"], "url": "https://www.tiktok.com/@longkhoahoc/video/7717493531350158612", "img": "assets/gochek.webp", "vid": "1uS8RpWVlqNjNMjAUBBzbngtrMzhZdwPH", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "Tủ lạnh Toshiba", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "Booking Long Khoa Học", "role": "Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Video review tủ lạnh Toshiba tại điểm bán: dẫn dắt rõ ưu điểm công nghệ và trải nghiệm sử dụng thực tế.", "tags": ["Booking", "Gia dụng"], "url": "https://www.tiktok.com/@longkhoahoc/video/7693424785304358164", "img": "assets/toshiba.webp", "vid": "1I9y2_L3ltSHLboYUMQGU4qqm13G1hfqS", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "Đèn bàn Wilit U2B", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "Booking Long Khoa Học", "role": "Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Video giới thiệu đèn bàn học chống cận Wilit U2B: làm rõ màn hình LCD, cổ gập 360° và các chế độ ánh sáng.", "tags": ["Booking", "Gia dụng"], "url": "https://www.tiktok.com/@longkhoahoc/video/7677948482681949460", "img": "assets/wilit.webp", "vid": "12BVeqSykcDXFGoILloBi1FU5NzxrtDa8", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "Hướng dẫn nộp phạt trên cổng dịch vụ công", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "CSGT Ninh Bình", "role": "Dựng hậu kỳ & Đồ họa chữ", "tools": "Premiere Pro · After Effects", "d": "Video hướng dẫn cho Phòng CSGT tỉnh Ninh Bình: truyền đạt quy trình nộp phạt trực tuyến ngắn gọn, dễ hiểu.", "tags": ["Hướng dẫn", "Truyền thông"], "img": "assets/csgt1.webp", "vid": "1V0FDaUoGt1sCGhSwlFsIkB8ATyx9UnmL", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "Ưu điểm GPLX online", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "CSGT Ninh Bình", "role": "Dựng hậu kỳ & Đồ họa chữ", "tools": "Premiere Pro · After Effects", "d": "Video truyền thông cho Phòng CSGT tỉnh Ninh Bình giới thiệu lợi ích làm giấy phép lái xe trực tuyến.", "tags": ["Truyền thông", "Chính luận"], "url": "https://www.facebook.com/share/v/197TH9Vpeb/", "img": "assets/csgt2.webp", "vid": "1TAy7tNHm8efQjfZFNPI7m1ypHF2Iatb-", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "Pro-Sachi Omega 3-6-9 · Mỡ máu văn phòng", "c": "Quay & dựng", "co": "JinPro Network", "sub": "PGL – Pro Cuộc Sống Xanh", "role": "Quay & Dựng trọn gói", "tools": "Premiere Pro · CapCut", "d": "Video tình huống dân văn phòng ăn đồ hâm nóng, chỉ số Cholesterol tăng và giải pháp bổ sung viên uống dầu Sachi tự nhiên Pro-Sachi Omega 3-6-9.", "tags": ["Dược phẩm", "PGL", "Quảng cáo"], "img": "assets/jp_pgl1.webp", "vid": "1KOk4PG5gihCQXQLW2DpbfBkg6HXGgoUF", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Pro-Sachi Omega 3-6-9 · Thức khuya & ánh sáng xanh", "c": "Quay & dựng", "co": "JinPro Network", "sub": "PGL – Pro Cuộc Sống Xanh", "role": "Quay & Dựng trọn gói", "tools": "Premiere Pro · CapCut", "d": "Video tình huống thức khuya dùng điện thoại, máy tính nhiều gây mệt mỏi, giới thiệu giải pháp bổ sung Omega 3-6-9 tự nhiên từ quả Sachi.", "tags": ["Dược phẩm", "PGL", "Quảng cáo"], "img": "assets/jp_pgl2.webp", "vid": "1BAKY3MiORRVB8kIW-478S6GF843KO0-k", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Viên Xương Khớp · Đau mỏi dân văn phòng", "c": "Quay & dựng", "co": "JinPro Network", "sub": "PGL – Pro Cuộc Sống Xanh", "role": "Quay & Dựng trọn gói", "tools": "Premiere Pro · CapCut", "d": "Video quảng cáo Viên Xương Khớp Cuộc Sống Xanh hướng tới dân văn phòng ngồi lâu đau vai gáy, hỗ trợ giảm đau mỏi và vận động thoải mái.", "tags": ["Dược phẩm", "PGL", "Quảng cáo"], "img": "assets/jp_pgl3.webp", "vid": "15QhhLisj0x_OK7hI-auyn26vXW5Y37_F", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Viên Xương Khớp · Ê nhức & vận động", "c": "Quay & dựng", "co": "JinPro Network", "sub": "PGL – Pro Cuộc Sống Xanh", "role": "Quay & Dựng trọn gói", "tools": "Premiere Pro · CapCut", "d": "Video tình huống ê nhức khó ngủ, bê vác và chạy bộ đau gối, làm nổi bật 3 thành phần (sụn vi cá mập, rễ móng quỷ, bột vẹm xanh) của Viên Xương Khớp Cuộc Sống Xanh.", "tags": ["Dược phẩm", "PGL", "Quảng cáo"], "img": "assets/jp_pgl4.webp", "vid": "1pOUsY3KwnisWzSLvWarJFVB9Yc78Av7i", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "ProCumin-Collagen · Da & nội tiết", "c": "Quay & dựng", "co": "JinPro Network", "sub": "PGL – Pro Cuộc Sống Xanh", "role": "Quay & Dựng trọn gói", "tools": "Premiere Pro · CapCut", "d": "Video đánh vào nỗi lo da xuống cấp, nội tiết rối loạn kết hợp cảnh mở hộp và sử dụng ProCumin-Collagen (Collagen Peptide + Glutathione).", "tags": ["Dược phẩm", "PGL", "Quảng cáo"], "img": "assets/jp_pgl5.webp", "vid": "1isEwSW2aItoPBjfsEA6ndRA4cXmS9yWn", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "ProCurcumin · Đau dạ dày & đầy bụng", "c": "Quay & dựng", "co": "JinPro Network", "sub": "PGL – Pro Cuộc Sống Xanh", "role": "Quay & Dựng trọn gói", "tools": "Premiere Pro · CapCut", "d": "Video tình huống đau dạ dày, ợ hơi, đầy bụng sau bữa ăn, hướng dẫn pha nhanh 1 muỗng ProCurcumin giúp làm dịu và bảo vệ dạ dày.", "tags": ["Dược phẩm", "PGL", "Quảng cáo"], "img": "assets/jp_pgl6.webp", "vid": "14lPesWSuMSxRxEGyID3uSjFWHyP6iLx5", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Câu chuyện nghề – Designer Hoàng Quân", "c": "Quay & dựng", "co": "JinPro Network", "sub": "TalkShow & Show giải trí", "role": "Quay Studio & Dựng hậu kỳ", "tools": "Premiere Pro · DaVinci Resolve", "d": "Talkshow phỏng vấn Graphic Designer Hoàng Quân (cựu sinh viên FPT): câu chuyện chọn Thiết kế đồ họa, làm portfolio sớm để vào nghề và áp lực sáng tạo.", "tags": ["TalkShow", "Studio", "Đa góc máy"], "img": "assets/jp_ts_quan.webp", "pos": "center", "vid": "1ZX5co9wKO-lUwoHXX1gx9y5OdY86VDN8", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Happy Show – Đấu Trường Dạ Dày (Tập 1)", "c": "Quay & dựng", "co": "JinPro Network", "sub": "TalkShow & Show giải trí", "role": "Quay đa góc máy & Dựng", "tools": "Premiere Pro · After Effects", "d": "Gameshow giải trí ẩm thực đa góc máy tại Am Bistro (Châu Long): thử thách ăn thi pizza kèm bốc bao lì xì thưởng phạt, dựng tiết tấu nhanh và đồ họa vui nhộn.", "tags": ["Gameshow", "Đa góc máy", "Giải trí"], "img": "assets/jp_ts_happy.webp", "pos": "center", "vid": "1dIe3bgOxhNyx6hKt_P8oqudsMlOWPytW", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Kiểm chứng Quạt tháp EUTEK", "c": "Quay & dựng", "co": "JinPro Network", "sub": "Review & Kiểm chứng", "role": "Quay Studio & Dựng hậu kỳ", "tools": "Premiere Pro · After Effects", "d": "Video kiểm chứng thực tế quạt EUTEK trong studio: đo trực tiếp nhiệt độ, kiểm tra lực gió, chế độ mát/sưởi và mức tiêu thụ điện với đồ họa trực quan, hài hước.", "tags": ["Kiểm chứng", "Gia dụng"], "img": "assets/jp_rev_quat.webp", "vid": "1sV4SnGVDcJxGYCvYuZ_VKkO-5Dpglm1A", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Review Quán Nướng Sơn Tùng", "c": "Quay & dựng", "co": "JinPro Network", "sub": "Review & Kiểm chứng", "role": "Quay hiện trường & Dựng", "tools": "Premiere Pro · CapCut", "d": "Video trải nghiệm ẩm thực ngoài hiện trường với mở đầu hài hước bằng guitar, quay cận thịt nướng trên bếp than và chấm điểm chân thực cùng 2 nhân vật.", "tags": ["Review", "Ẩm thực"], "img": "assets/jp_rev_nuong.webp", "vid": "15Nf4ibDNq60vmY16CCyatdeh-2jbqyKI", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Review Set nấu Tokbokki Onici", "c": "Quay & dựng", "co": "JinPro Network", "sub": "Review & Kiểm chứng", "role": "Quay Studio & Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Video review set bánh gạo cay Tokbokki Bếp của Mẹ Onici tại studio: mở hộp kiểm tra thành phần, nấu thử, đánh giá hương vị và gợi ý mẹo chế biến ngon hơn.", "tags": ["Review", "Ẩm thực"], "img": "assets/jp_rev_tokbokki.webp", "vid": "1q5rMIjsLpwVlL_EKCv5TKDLDRVk3LOJ3", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Trey Review Vịt Sấy Dẻo", "c": "Quay & dựng", "co": "JinPro Network", "sub": "Review & Kiểm chứng", "role": "Quay cận cảnh & Dựng", "tools": "Premiere Pro · CapCut", "d": "Video khách mời nước ngoài (Trey) unbox, rưới sốt và thưởng thức Vịt Sấy Dẻo, kết hợp các góc quay macro cận món ăn và nhận xét vị đậm đà như thịt gác bếp.", "tags": ["Review", "Ẩm thực"], "img": "assets/jp_rev_vit.webp", "vid": "1UcHo-ne9CBYwClI1CaLlyF8deMgCLi_8", "g": ["#7a1c4f", "#e0489b"]},
+    {"t": "Vợ chồng xem lens – Vivimoon", "c": "Dựng video", "co": "Freelance", "sub": "Ở đây bán lens (Vivimoon)", "role": "Dựng hậu kỳ & Motion Cutout", "tools": "Premiere Pro · CapCut", "d": "Video tình huống viral nhất kênh Ở đây bán lens – Vivimoon (11.1K view, 1.5K tim), tối ưu hook mở đầu, hiệu ứng cutout và tiết tấu thoại gọn.", "stat": "11.1K view", "tags": ["TikTok", "Vivimoon", "Tình huống"], "img": "assets/vivi_vochong.webp", "vid": "1vZE3_1JQAusMvyRcizWOcPaNfDvkQNgP", "g": ["#b5179e", "#f72585"]},
+    {"t": "Thầy bói xem lens – Vivimoon", "c": "Dựng video", "co": "Freelance", "sub": "Ở đây bán lens (Vivimoon)", "role": "Dựng hậu kỳ & Sound FX", "tools": "Premiere Pro · CapCut", "d": "Video tình huống hài hước cho kênh Ở đây bán lens – Vivimoon: cắt nhịp thoại gãy gọn kết hợp hiệu ứng âm thanh tạo điểm nhấn chuyển cảnh.", "tags": ["TikTok", "Vivimoon", "Tình huống"], "img": "assets/vivi_thayboi.webp", "vid": "1DM-aMCreIe5au0scgEZrUC4hToZDjV7U", "g": ["#b5179e", "#f72585"]},
+    {"t": "Đấu trí chọn lens – Vivimoon", "c": "Dựng video", "co": "Freelance", "sub": "Ở đây bán lens (Vivimoon)", "role": "Dựng hậu kỳ & Phụ đề động", "tools": "Premiere Pro · CapCut", "d": "Video tình huống đối đáp nhanh cho kênh Vivimoon, giữ nhịp cắt liên tục và nhấn biểu cảm nhân vật giúp tăng thời gian xem hết clip.", "tags": ["TikTok", "Vivimoon", "Tình huống"], "img": "assets/vivi_dautri.webp", "vid": "1nGjTmb9e0E9Y1XTHwjR5qQKhJkSyO5eI", "g": ["#b5179e", "#f72585"]},
+    {"t": "Trải nghiệm nhà hàng Etēsia – Danny Dzuy", "c": "Quay & dựng", "co": "Freelance", "sub": "Danny Dzuy", "role": "Quay chính & Dựng hậu kỳ", "tools": "Premiere Pro · DaVinci Resolve", "d": "Quay dựng video trải nghiệm fine-dining tại nhà hàng Etēsia cho kênh Danny Dzuy: xử lý ánh sáng tối nhà hàng, bắt trọn góc máy món ăn và chỉnh màu ấm sang.", "tags": ["Ẩm thực", "Fine Dining", "Review"], "img": "assets/danny_etesia.webp", "vid": "11kBmzvTPhyioYXN6OXN9mjU_dCK0zIeI", "g": ["#b5179e", "#f72585"]},
+    {"t": "Góc khuất thịt công nghệ – Danny Dzuy", "c": "Quay & dựng", "co": "Freelance", "sub": "Danny Dzuy", "role": "Quay chính & Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Quay và dựng video kiểm chứng chất lượng bò bít tết cho kênh Danny Dzuy: góc máy cận cảnh kết cấu thịt rõ nét kết hợp nhịp dẫn trực diện, dễ theo dõi.", "tags": ["Ẩm thực", "Kiểm chứng", "Review"], "img": "assets/danny_thit.webp", "pos": "center", "vid": "1kn24uK_lOvQb4SP4pbJX-hCEqW8_5eM4", "g": ["#b5179e", "#f72585"]},
+    {"t": "Ớt chưng tự làm – Ramen Mafia", "c": "Quay & dựng", "co": "Freelance", "sub": "Ramen Mafia", "role": "Quay cận món & Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Video ẩm thực Ramen Mafia xoay quanh món ớt chưng tự làm với góc quay cận sắc nét và tiết tấu bắt mắt — đạt 14.2K view tự nhiên.", "stat": "14.2K view", "tags": ["F&B", "Ramen Mafia", "TikTok"], "img": "assets/ramen_otchung.webp", "vid": "1sHQ05FBvCnzcuUgJ-b7ktNxwhKQKawSy", "g": ["#b5179e", "#f72585"]},
+    {"t": "Mỳ Miso Nhật Bản – Ramen Mafia", "c": "Quay & dựng", "co": "Freelance", "sub": "Ramen Mafia", "role": "Quay cận món & Dựng hậu kỳ", "tools": "Premiere Pro · CapCut", "d": "Video ẩm thực Ramen Mafia giới thiệu tương Miso Nhật Bản, nổi bật cảnh gắp mì & nước dùng đậm đà — đạt 12.4K view tự nhiên.", "stat": "12.4K view", "tags": ["F&B", "Ramen Mafia", "TikTok"], "img": "assets/ramen_meso.webp", "vid": "1QxWPikW_Tdt_SRM2dgLiBDsjO5AKbCNQ", "g": ["#b5179e", "#f72585"]},
+    {"t": "Bunny Cup Coffee – 15 Hàng Da", "c": "Quay & dựng", "co": "Freelance", "sub": "Quay dựng FnB", "role": "Quay & Dựng trọn gói", "tools": "Premiere Pro · DaVinci Resolve", "d": "Reels quảng bá không gian quán cà phê kết hợp di sản & hiện đại tại phố cổ Hà Nội, nổi bật cảnh rót espresso mát mắt.", "tags": ["F&B", "Reels", "Cà phê"], "img": "assets/fnb_bunnycup.webp", "vid": "1Im4rgXhGryLNGVbWaWQhb_pyl7zxR3XS", "g": ["#b5179e", "#f72585"]},
+    {"t": "Sunrise Coffee – Không gian & Pha chế", "c": "Quay & dựng", "co": "Freelance", "sub": "Quay dựng FnB", "role": "Quay & Dựng trọn gói", "tools": "Premiere Pro · DaVinci Resolve", "d": "Video giới thiệu mặt tiền, góc ngồi ấm cúng và quy trình pha chế cà phê máy tại Sunrise Coffee.", "tags": ["F&B", "Reels", "Cà phê"], "img": "assets/fnb_sunrise1.webp", "vid": "1Z8hNsHh8StGfKhscwcL72puouwZoXlzc", "g": ["#b5179e", "#f72585"]},
+    {"t": "Sunrise Coffee – Matcha & Espresso Pour", "c": "Quay & dựng", "co": "Freelance", "sub": "Quay dựng FnB", "role": "Quay cận cảnh & Dựng", "tools": "Premiere Pro · DaVinci Resolve", "d": "Video cận cảnh pha chế lớp sữa, espresso và kem matcha chảy mượt theo nhịp nhạc, tối ưu hiệu ứng thèm uống cho F&B.", "tags": ["F&B", "Reels", "Cinematography"], "img": "assets/fnb_sunrise2.webp", "vid": "1m6PzH91ytJHXGlhrZ_m5fCgyBM0eXZav", "g": ["#b5179e", "#f72585"]}
   ],
   exp: [
-    ["2026 – 2027","Editor · Long Khoa Học & Xin Chào Việt Nam","Dựng hậu kỳ các sản phẩm theo booking và dựng lại content quay cho công ty, đảm bảo đúng định hướng nội dung, nhịp điệu hình ảnh và tiến độ bàn giao."],
-    ["","Freelance Photo","Nhận các job chụp kỉ yếu tốt nghiệp, daily coffee và chân dung.",1],
-    ["2025 – 2026","Editor, Quay & Chụp · Freelance","Hợp tác với cá nhân, thương hiệu từ khâu quay, chụp đến cắt ghép và hậu kỳ video theo đúng định hướng được yêu cầu."],
-    ["2024 – 2025","Media Quay dựng · JinPro Network","Thực hiện quay phim, chụp ảnh, hậu kỳ và sản xuất các chiến dịch cho công ty."]
+    ["2026 – Hiện tại","Video Editor · Long Khoa Học & Xin Chào Việt Nam","Dựng hậu kỳ chuỗi video booking review sản phẩm (Brushie, GoChek, Toshiba, Wilit), video văn hóa kênh Hành trình di sản – XCVN, TVC VS Racing & VS Pickleball và nội dung truyền thông cho Phòng CSGT tỉnh Ninh Bình."],
+    ["2025 – 2026","Freelance Media · Quay, Chụp & Dựng trọn gói","Trực tiếp quay, chụp và dựng trọn gói cho các thương hiệu & kênh TikTok: Danny Dzuy (video nổi bật đạt 387.9K view), Ramen Mafia (25.8K view), Vivimoon (11.1K view), bộ ảnh thương mại KATINAT, Bunny Cup & Sunrise Coffee."],
+    ["2024 – 2025","Media Quay dựng · JinPro Network","Quay đa góc máy, set ánh sáng studio và dựng hậu kỳ 13+ sản phẩm gồm chuỗi 6 video tình huống dược phẩm PGL, TalkShow chân dung (Câu chuyện nghề), Gameshow ẩm thực (Happy Show) và series Review – Kiểm chứng."]
   ],
   edu: [
-    ["2025 – nay","Thiết kế truyền thông đa phương tiện · Arena Multimedia","Học chuyên sâu về kỹ thuật quay dựng, đồ họa và thiết kế hình ảnh.","AM"],
+    ["2025 – Hiện tại","Thiết kế truyền thông đa phương tiện · Arena Multimedia","Học chuyên sâu về kỹ thuật quay dựng, đồ họa và thiết kế hình ảnh.","AM"],
     ["2021 – 2026","Truyền thông đa phương tiện · Học viện Phụ nữ Việt Nam","Tập trung nghiên cứu tư duy sáng tạo nội dung và thực hành xây dựng kịch bản truyền thông đa phương tiện.","HV"]
   ],
   contactText: "Nếu bạn có vị trí phù hợp hoặc dự án cần hợp tác, hãy liên hệ với tôi qua các kênh dưới đây. Tôi sẽ phản hồi sớm nhất có thể.",
@@ -674,7 +718,7 @@ const D = {
 const PHOTO="assets/avatar.webp";
 /* ====== HẾT PHẦN CHỈNH ====== */
 const ad=(bg,c,t)=>`<i class="ic">${t}</i>`;
-const ICON={"Adobe Premiere":ad("#00005b","#9999ff","Pr"),"Adobe After Effects":ad("#00005b","#9999ff","Ae"),"Adobe Illustrator":ad("#330000","#ff9a00","Ai"),"Adobe Photoshop":ad("#001e36","#31a8ff","Ps"),"Adobe InDesign":ad("#49021f","#ff3366","Id"),"Canva":ad("linear-gradient(135deg,#00c4cc,#7d2ae8)","#fff","C"),"CapCut":`<i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 17M8 16.5 20 7"/></svg></i>`,"DaVinci Resolve":`<i class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="7" r="4"/><circle cx="7" cy="14.5" r="4"/><circle cx="15" cy="14.5" r="4"/></svg></i>`};
+const ICON={"Adobe Premiere Pro":ad("#00005b","#9999ff","Pr"),"Adobe Premiere":ad("#00005b","#9999ff","Pr"),"Adobe After Effects":ad("#00005b","#9999ff","Ae"),"Adobe Illustrator":ad("#330000","#ff9a00","Ai"),"Adobe Photoshop":ad("#001e36","#31a8ff","Ps"),"Adobe InDesign":ad("#49021f","#ff3366","Id"),"Canva":ad("linear-gradient(135deg,#00c4cc,#7d2ae8)","#fff","C"),"CapCut":`<i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 17M8 16.5 20 7"/></svg></i>`,"DaVinci Resolve":`<i class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="7" r="4"/><circle cx="7" cy="14.5" r="4"/><circle cx="15" cy="14.5" r="4"/></svg></i>`};
 const CI={"Email":`<i class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></i>`,"Điện thoại":`<i class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i>`,"Zalo":`<i class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 3.5V16H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></i>`,"Facebook":`<i class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h-2.5A3.5 3.5 0 0 0 9 7.5V10H6.5v3H9v7h3.5v-7H15l.5-3h-3V7.5c0-.3.2-.5.5-.5H15z"/></svg></i>`};
 const $=id=>document.getElementById(id);
 const full=D.name.join(" ");
@@ -701,7 +745,7 @@ $("skillList").innerHTML=D.skills.map(g=>`<div class="sgroup"><h3>${g.g}</h3>${g
     return `<i class="wb${on?' on':''}" style="--bh:${bh};--dur:${dur};--del:${del}" data-b="${bh}"></i>`;
   }).join("");
   return `<div class="skill"><div class="row"><span class="nm">${ICON[s[0]]||""}<span class="skill-info"><span class="skill-nm">${s[0]}</span><span class="skill-desc">${s[3]||""}</span></span></span><span class="slvl">${s[2]||""}</span></div><div class="wave" data-si="${si}" role="img" aria-label="${s[0]} — ${s[2]||''}">${bars}</div></div>`;
-}).join("")}</div>`).join("")+`<div class="sgroup"><h3>Ứng dụng AI</h3><div class="chips">${D.ai.map(x=>`<span>${x}</span>`).join("")}</div></div><div class="sgroup"><h3>Kỹ năng mềm</h3><div class="chips">${D.soft.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
+}).join("")}</div>`).join("")+`<div class="sgroup"><h3>Quay phim &amp; Chụp ảnh</h3><div class="chips">${D.prod.map(x=>`<span>${x}</span>`).join("")}</div></div><div class="sgroup"><h3>Ứng dụng AI</h3><div class="chips">${D.ai.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
 $("timeline").innerHTML=D.exp.map(e=>`<li${e[3]?' class="nodot"':''}>${e[0]?`<time>${e[0]}</time>`:''}<h3>${e[1]}</h3><p>${e[2]}</p></li>`).join("");
 $("edu").innerHTML=D.edu.map(e=>`<li><time>${e[0]}</time><h3 class="sch">${e[3]?`<i class="ic">${e[3]}</i>`:''}<span>${e[1]}</span></h3><p>${e[2]}</p></li>`).join("");
 $("contactText").textContent=D.contactText;
@@ -719,6 +763,7 @@ function draw(){
     const isG=Array.isArray(p.gallery)&&p.gallery.length>0;
     const mp4=p.vid&&p.img?"assets/videos/"+p.img.replace(/^assets\//,"").replace(/\.[^.]+$/,".mp4"):"";
     const badge=p.stat?`<span class="vstat">🔥 ${p.stat}</span>`:(isG?`<span class="vstat gcount"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg> ${p.gallery.length} ảnh</span>`:"");
+    const kbadge=p.kind?`<span class="kbadge">${p.kind}</span>`:"";
     const pvTag=!isG&&mp4?`<span class="pv-dot" aria-hidden="true"><i></i>Preview</span>`:"";
     const actBtn=isG
       ? `<button class="play gbtn" data-g="${p._i}" aria-label="Xem bộ ảnh ${p.t}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg></button>`
@@ -727,7 +772,8 @@ function draw(){
       ? `<button class="more" data-g="${p._i}">Xem bộ ảnh (${p.gallery.length})</button>`
       : (p.vid?`<button class="more" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}">Xem video</button>`:"");
     const imgPos=p.pos?` style="object-position:${p.pos}"`:"";
-    return `<article class="card pop"${!isG&&mp4?` data-pv="${mp4}" data-pos="${p.pos||''}"`:""} style="animation-delay:${Math.min(i,7)*42}ms"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy"${imgPos}>`:''}${pvTag}<span class="lbl">${p.c}</span>${badge}${actBtn}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${moreBtn}</div></article>`;
+    const metaHtml=(p.role||p.tools)?`<div class="cmeta">${p.role?`<span><b>Vai trò:</b> ${p.role}</span>`:""}${p.tools?`<span class="ctools">· ${p.tools}</span>`:""}</div>`:"";
+    return `<article class="card pop"${!isG&&mp4?` data-pv="${mp4}" data-pos="${p.pos||''}"`:""} style="animation-delay:${Math.min(i,7)*42}ms"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy"${imgPos}>`:''}${pvTag}<span class="lbl">${p.c}</span>${badge}${kbadge}${actBtn}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p>${metaHtml}<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${moreBtn}</div></article>`;
   }).join("");
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.c;sub="";draw()}});
@@ -764,7 +810,7 @@ addEventListener("keydown",e=>{
 });
 function embedOf(u,v){return{src:"https://drive.google.com/file/d/"+v+"/preview",cls:"dr"}}
 const CLAP_SVG=`<svg class="clap-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true"><g class="clap-top"><rect x="10" y="16" width="60" height="12" rx="3" fill="#2a1324" stroke="#ff8fc0" stroke-width="2"/><path d="M18 16l-5 12h8l5-12zm15 0l-5 12h8l5-12zm15 0l-5 12h8l5-12zm15 0l-5 12h7l4-10z" fill="#ff8fc0"/></g><rect x="10" y="28" width="60" height="38" rx="5" fill="#1d0d1a" stroke="#ff8fc0" stroke-width="2"/><polygon points="35,40 35,56 49,48" fill="#ff8fc0"/></svg>`;
-$("projects").addEventListener("click",e=>{
+$("work").addEventListener("click",e=>{
   const gb=e.target.closest("[data-g]");
   if(gb){
     const p=D.projects[Number(gb.dataset.g)];
@@ -783,9 +829,12 @@ $("projects").addEventListener("click",e=>{
   if(b.classList.contains("play")){b.classList.remove("burst");void b.offsetWidth;b.classList.add("burst")}
   pauseBgmForVideo();
   gItems=null;
-  const u=b.dataset.u,mp4=b.dataset.m,poster=b.dataset.p||"",em=embedOf(u,b.dataset.v),orig=u||"https://drive.google.com/file/d/"+b.dataset.v+"/view";
-  const altLink=`<a class="alt" href="${orig}" target="_blank" rel="noopener">${u?"Xem bản gốc trên "+(/tiktok/.test(u)?"TikTok":"Facebook"):"Xem bản gốc chất lượng cao trên Google Drive"} ↗</a>`;
-  $("vtag").textContent="NOW PLAYING";
+  const u=b.dataset.u||"",mp4=b.dataset.m||"",poster=b.dataset.p||"",isReel=b.dataset.v==="showreel";
+  const em=embedOf(u,b.dataset.v),orig=u||"https://drive.google.com/file/d/"+b.dataset.v+"/view";
+  const altLink=isReel
+    ? `<a class="alt" href="assets/CV-Truong-Anh-Quan-Media-Designer.pdf" download>Tải CV chi tiết (PDF · 1 trang A4) ↓</a>`
+    : `<a class="alt" href="${orig}" target="_blank" rel="noopener">${u?"Xem bản gốc trên "+(/tiktok/.test(u)?"TikTok":"Facebook"):"Xem bản gốc chất lượng cao trên Google Drive"} ↗</a>`;
+  $("vtag").textContent=isReel?"SHOWREEL 2026":"NOW PLAYING";
   $("vtitle").textContent=b.dataset.t;
   const vb=dlg.querySelector(".vbox");
   vb.classList.remove("ready");
@@ -798,6 +847,7 @@ $("projects").addEventListener("click",e=>{
     vEl.addEventListener("canplay",()=>{if(vEl.paused)vEl.play().catch(()=>{})},{once:true});
     vEl.addEventListener("error",()=>{
       clearTimeout(vTimer);
+      if(isReel){vb.classList.add("ready");return}
       vb.innerHTML=`<div class="vstage"><iframe class="${em.cls}" src="${em.src}" title="${b.dataset.t}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>${altLink}`;
       vb.classList.add("ready");
     },{once:true});
@@ -821,10 +871,10 @@ $("theme").addEventListener("click",()=>{
   if(themeMeta)themeMeta.content=dark?"#fdf4f7":"#1a0f19";
 });
 
-/* Background Music (Auto-Play @ 12% Gain) & Real-Time Beat-Synced Waveforms */
+/* Background Music (Auto-Play @ 4.5% Whisper-Soft Ambient Gain) & Real-Time Beat-Synced Waveforms */
 let beatEnergy=0,bgmActive=false;
 (()=>{
-  const TARGET_GAIN=0.12; // -45% quieter than previous 0.22 for cozy ambient listening
+  const TARGET_GAIN=0.045; // -27 dB whisper-soft ambient level (-8.5 dB quieter than 0.12)
   const mbtn=$("music"),mtxt=mbtn&&mbtn.querySelector(".mtxt"),meqBars=mbtn?[...mbtn.querySelectorAll(".meq i")]:[];
   const bbtn=$("beatToggle"),btxt=$("beatTxt"),mascotEl=$("mascot");
   const waveEls=[...document.querySelectorAll(".wave")];
@@ -1034,10 +1084,10 @@ watchRv();
   const statEls=[...document.querySelectorAll(".stat b")];
   const statIO=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting)return;
-    const el=e.target,raw=el.textContent.trim(),m=raw.match(/^(\d+)(.*)$/);
+    const el=e.target,raw=el.textContent.trim(),m=raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
     if(!m){statIO.unobserve(el);return}
-    const end=parseInt(m[1],10),suf=m[2],start=end>1000?end-24:0,dur=950,t0=performance.now();
-    const step=t=>{const p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,3);el.textContent=Math.round(start+(end-start)*ease)+suf;if(p<1)requestAnimationFrame(step);else el.textContent=raw};
+    const end=parseFloat(m[1]),dec=(m[1].split(".")[1]||"").length,suf=m[2],start=end>1000?end-24:0,dur=950,t0=performance.now();
+    const step=t=>{const p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,3),val=start+(end-start)*ease;el.textContent=(dec?val.toFixed(dec):Math.round(val))+suf;if(p<1)requestAnimationFrame(step);else el.textContent=raw};
     requestAnimationFrame(step);statIO.unobserve(el);
   }),{threshold:.3});
   statEls.forEach(el=>statIO.observe(el));
@@ -1052,7 +1102,7 @@ watchRv();
         c.style.setProperty("--my",(e.clientY-r.top)+"px");
       });
     };
-    bindSpot($("projects"),".card");
+    bindSpot($("work"),".card");
     bindSpot($("pillars"),".pillar");
 
     /* Desktop Hover Silent Video Preview */
@@ -1062,8 +1112,8 @@ watchRv();
       if(pvCard){pvCard.classList.remove("previewing");pvCard=null}
       if(pvVid){try{pvVid.pause();pvVid.removeAttribute("src");pvVid.load()}catch(_){}pvVid.remove();pvVid=null}
     };
-    const projBox=$("projects");
-    projBox.addEventListener("pointerover",e=>{
+    const workBox=$("work");
+    workBox.addEventListener("pointerover",e=>{
       const card=e.target.closest(".card[data-pv]");
       if(!card||card===pvCard)return;
       stopHoverPreview();
@@ -1081,12 +1131,12 @@ watchRv();
         const p=v.play();if(p&&p.catch)p.catch(()=>{});
       },220);
     });
-    projBox.addEventListener("pointerout",e=>{
+    workBox.addEventListener("pointerout",e=>{
       if(!pvCard)return;
       if(e.relatedTarget&&pvCard.contains(e.relatedTarget))return;
       stopHoverPreview();
     });
-    projBox.addEventListener("pointerleave",stopHoverPreview);
+    workBox.addEventListener("pointerleave",stopHoverPreview);
   }
 }
 
@@ -1097,10 +1147,10 @@ watchRv();
   if(!wrap||!btn||!head)return;
   const msgs=[
     "Chào bạn! Mình là Quân Cua 🦀",
-    "Rê chuột vào thẻ video để xem preview nha 🎬",
-    "Bấm 1 chạm là video tự phát liền luôn ⚡",
-    "Nhạc nền chill không bro? Sóng nhảy theo beat đó 🎵",
-    "Cần quay dựng hay thiết kế thì hú mình nhé ✨"
+    "Xem nhanh Showreel 46 giây ở đầu mục Dự án nha 🎬",
+    "Rê chuột vào thẻ video để xem trước không tiếng ⚡",
+    "Nhạc nền êm dịu, sóng Kỹ năng nhảy theo beat đấy 🎵",
+    "Tải CV PDF 1 trang hoặc liên hệ hợp tác ở cuối trang nhé ✨"
   ];
   let mi=0,sayT=0,waveT=0,tx=0,ty=0,cx=0,cy=0,raf=0,lastMove=0;
 
