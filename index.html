@@ -455,6 +455,31 @@ button.more:hover::after{transform:translateX(4px)}
   .reel .rbody{padding:18px 18px 20px}
   .reel h3{font-size:19px}
 }
+
+/* Portfolio review update */
+.project-summary{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vmodal{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.vbar{position:sticky;top:0;z-index:4}
+.vbox video{max-height:min(58vh,450px)}
+.vbox iframe{height:min(56vh,440px)}
+.gstage{min-height:220px;padding:14px 52px}
+.gstage img{max-height:min(54vh,420px)}
+.project-detail{padding:14px 22px 18px;background:#120813;border-top:1px solid rgba(255,155,196,.16);color:#f3dce8;font-size:14px;line-height:1.65}
+.project-detail p{margin:0}
+.project-detail p+p{margin-top:7px;color:#ff9bc4;font-size:12.5px;font-weight:600}
+.project-detail:empty{display:none}
+.reel-collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#0e0810}
+.reel-collage .rc-cell{position:relative;overflow:hidden;min-width:0;height:100%}
+.reel .cover .reel-collage img{position:static;width:100%;height:100%;object-fit:cover;object-position:center 26%;min-width:0;display:block}
+.reel-collage:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,8,18,.6),transparent 60%);pointer-events:none}
+@media(max-width:720px){
+  .vbox video{max-height:min(52vh,390px)}
+  .vbox iframe{height:min(50vh,370px)}
+  .gstage{padding:12px 44px;min-height:200px}
+  .gstage img{max-height:min(48vh,350px)}
+  .project-detail{padding:12px 16px 16px;font-size:13.5px}
+}
+@media(max-width:400px){.cv{font-size:14px}}
 </style>
 </head>
 <body>
@@ -492,7 +517,7 @@ button.more:hover::after{transform:translateX(4px)}
 <h2>Dự án nổi bật</h2><p class="sub">Tổng hợp Showreel, video thương mại, bộ ảnh và thiết kế đồ họa — chọn nhóm để lọc.</p>
 <article class="reel card" id="showreel" data-pv="assets/videos/showreel_2026.mp4?v=3">
 <div class="cover has">
-<img src="assets/showreel_poster.webp?v=3" alt="Showreel 2026 – Trương Anh Quân" loading="eager">
+<div class="reel-collage" aria-hidden="true"><span class="rc-cell"><img src="assets/vsracing.webp" alt=""></span><span class="rc-cell"><img src="assets/photo_katinat83_4.webp" alt=""></span><span class="rc-cell"><img src="assets/xcvn.webp" alt=""></span></div>
 <span class="pv-dot" aria-hidden="true"><i></i>Preview</span>
 <span class="lbl">Showreel · 0:38</span>
 <span class="vstat">★ 2026</span>
@@ -620,7 +645,7 @@ button.more:hover::after{transform:translateX(4px)}
 const D = {
   name: ["Trương", "Anh Quân"],
   nick: "Quân Cua",
-  role: "Media Designer · Quay dựng Video, Chụp ảnh & Thiết kế đồ họa",
+  role: "Quay dựng · Chụp ảnh · Thiết kế",
   lead: "Quay dựng video ngắn, TVC, talkshow và thiết kế ấn phẩm đa nền tảng — giữ nhịp hình ảnh bắt mắt, đúng tệp người xem và mang lại hiệu quả thực tế.",
   avail: "Đang nhận việc mới",
   stats: [["35+","Dự án video, ảnh & thiết kế"],["387.9K","Lượt xem cao nhất (Danny Dzuy)"],["12+","Thương hiệu & kênh hợp tác"]],
@@ -640,7 +665,7 @@ const D = {
   ],
   prod: ["Quay đa góc máy (Multi-cam)","Ánh sáng Studio & Tự nhiên","Góc máy cận cảnh F&B / Sản phẩm","Chụp ảnh thương mại & Lifestyle","Thu âm & Xử lý tiếng","Chỉnh màu Lightroom"],
   ai: ["ChatGPT","Gemini","Claude","Tạo phụ đề & lồng tiếng AI","Viết kịch bản / ý tưởng","Tạo ảnh và video minh họa"],
-  cats: ["Tất cả","Thiết kế & Chụp ảnh","Long Khoa Học & Xin Chào Việt Nam","JinPro Network","Freelance"],
+  cats: ["Nổi bật","Video","Chụp ảnh","Thiết kế"],
   subs: {
     "Thiết kế & Chụp ảnh":[
       {n:"Thiết kế đồ họa",d:"Các dự án thiết kế ấn phẩm, bao bì board game và dàn trang tạp chí bằng Illustrator, Photoshop & InDesign — bấm vào từng thẻ để lật xem bộ slide chi tiết."},
@@ -756,11 +781,11 @@ $("foot").textContent="© "+new Date().getFullYear()+" "+full;
 let cur=D.cats[0],sub="",stopHoverPreview=()=>{};
 function draw(){
   $("tabs").innerHTML=D.cats.map(c=>`<button class="tab" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
-  const subs=D.subs[cur]||[];if(!subs.some(x=>x.n===sub))sub="";
+  const subs=cur==="Video"?[...new Set(D.projects.filter(p=>p.vid).map(p=>p.co))].map(n=>({n,d:"Các dự án video thuộc nhóm "+n})):[];if(!subs.some(x=>x.n===sub))sub="";
   $("subtabs").innerHTML=subs.length?[{n:"Tất cả nhóm"},...subs].map(x=>`<button class="tab sm" aria-pressed="${x.n===sub||(!sub&&x.n==="Tất cả nhóm")}" data-s="${x.n==="Tất cả nhóm"?"":x.n}">${x.n}</button>`).join(""):"";
   const cd=subs.find(x=>x.n===sub),sd=$("subdesc");sd.innerHTML=cd?`${cd.d}${cd.ch?`<br><a class="chlink" href="${cd.ch}" target="_blank" rel="noopener">Xem kênh TikTok ${cd.chLabel||""} ↗</a>`:""}`:"";sd.hidden=!cd;if(cd){sd.style.animation="none";sd.offsetWidth;sd.style.animation=""}
   stopHoverPreview();
-  const list=D.projects.map((p,idx)=>({...p,_i:idx})).filter(p=>cur===D.cats[0]?p.feat:(p.co===cur&&(!sub||p.sub===sub)));
+  const list=D.projects.map((p,idx)=>({...p,_i:idx})).filter(p=>cur===D.cats[0]?p.feat:cur==="Video"?Boolean(p.vid)&&(!sub||p.co===sub):cur==="Chụp ảnh"?p.c==="Chụp ảnh":Boolean(p.gallery)&&p.c!=="Chụp ảnh");
   $("projects").innerHTML=list.map((p,i)=>{
     const isG=Array.isArray(p.gallery)&&p.gallery.length>0;
     const mp4=p.vid&&p.img?"assets/videos/"+p.img.replace(/^assets\//,"").replace(/\.[^.]+$/,".mp4"):"";
@@ -776,20 +801,27 @@ function draw(){
     const imgPos=p.pos?` style="object-position:${p.pos}"`:"";
     const yr=(p.co==="Long Khoa Học & Xin Chào Việt Nam"||p.sub==="Chụp ảnh thương mại")?"2026":((p.co==="JinPro Network"||p.co==="Freelance")?"2025":"");
     const metaHtml=(p.role||p.tools)?`<div class="cmeta">${p.role?`<span><b>Vai trò:</b> ${p.role}</span>`:""}${p.tools?`<span class="ctools">· ${p.tools}</span>`:""}</div>`:"";
-    return `<article class="card pop"${!isG&&mp4?` data-pv="${mp4}" data-pos="${p.pos||''}"`:""} style="animation-delay:${Math.min(i,7)*42}ms"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy"${imgPos}>`:''}${pvTag}<span class="lbl">${p.c}</span>${badge}${kbadge}${actBtn}</div><div class="body"><small class="co">${p.co}${yr?` · ${yr}`:""}</small><h3>${p.t}</h3><p>${p.d}</p>${metaHtml}<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${moreBtn}</div></article>`;
+    return `<article class="card pop"${!isG&&mp4?` data-pv="${mp4}" data-pos="${p.pos||''}"`:""} style="animation-delay:${Math.min(i,7)*42}ms"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy"${imgPos}>`:''}${pvTag}<span class="lbl">${p.c}</span>${badge}${kbadge}${actBtn}</div><div class="body"><small class="co">${p.co}${yr?` · ${yr}`:""}</small><h3>${p.t}</h3><p class="project-summary">${p.d}</p>${metaHtml}<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${moreBtn}</div></article>`;
   }).join("");
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.c;sub="";draw()}});
 $("subtabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){sub=b.dataset.s;draw()}});
 const _draw=draw;draw=function(){_draw();if(typeof watchRv==="function")watchRv($("projects"))};
 _draw();
-const dlg=document.createElement("dialog");dlg.className="vmodal";dlg.innerHTML='<div class="vbar"><div class="vbar-info"><span class="vdot" aria-hidden="true"></span><span class="vtag" id="vtag">NOW PLAYING</span><span class="vtitle" id="vtitle"></span></div><button class="x" aria-label="Đóng">×</button></div><div class="vbox"></div>';document.body.appendChild(dlg);
+const dlg=document.createElement("dialog");dlg.className="vmodal";dlg.innerHTML='<div class="vbar"><div class="vbar-info"><span class="vdot" aria-hidden="true"></span><span class="vtag" id="vtag">NOW PLAYING</span><span class="vtitle" id="vtitle"></span></div><button class="x" aria-label="Đóng">×</button></div><div class="vbox"></div><div class="project-detail"></div>';document.body.appendChild(dlg);
 let vTimer=0,gItems=null,gIdx=0,pauseBgmForVideo=()=>{},resumeBgmAfterVideo=()=>{};
+function showProjectDetail(p){
+ const el=dlg.querySelector(".project-detail");el.replaceChildren();el.hidden=!p;if(!p)return;
+ const desc=document.createElement("p");desc.textContent=p.d;el.append(desc);
+ const mt=[p.role,p.tools].filter(Boolean).join(" · ");
+ if(mt){const meta=document.createElement("p");meta.textContent=mt;el.append(meta)}
+}
 function cleanupModal(){
   clearTimeout(vTimer);gItems=null;
   const vb=dlg.querySelector(".vbox"),vEl=vb.querySelector("video");
   if(vEl){try{vEl.pause();vEl.removeAttribute("src");vEl.load()}catch(_){}}
   vb.classList.remove("ready");vb.innerHTML="";
+  showProjectDetail(null);dlg.scrollTop=0;
   resumeBgmAfterVideo();
 }
 function closeV(){cleanupModal();dlg.close()}
@@ -824,11 +856,13 @@ $("work").addEventListener("click",e=>{
     $("vtitle").textContent=p.t;
     dlg.querySelector(".vbox").classList.add("ready");
     renderGallery();
+    showProjectDetail(p);
     dlg.showModal();
     return;
   }
   const b=e.target.closest("[data-v]");if(!b)return;
   stopHoverPreview();
+  showProjectDetail(D.projects.find(p=>p.t===b.dataset.t));
   if(b.classList.contains("play")){b.classList.remove("burst");void b.offsetWidth;b.classList.add("burst")}
   pauseBgmForVideo();
   gItems=null;
@@ -883,7 +917,7 @@ let beatEnergy=0,bgmActive=false;
   const waveEls=[...document.querySelectorAll(".wave")];
   const waveBars=waveEls.map(w=>[...w.querySelectorAll(".wb.on")].map(el=>({el,base:parseFloat(el.dataset.b)||.55})));
   const bgm=new Audio("assets/audio/bgm.mp3");
-  bgm.loop=true;bgm.preload="metadata";bgm.volume=1;
+  bgm.loop=true;bgm.preload="none";bgm.volume=1;
   let audioCtx=null,analyser=null,gainNode=null,freqData=null;
   let musicOn=false,userMuted=false,pausedByVideo=false,waveRaf=0,fadeTimer=0,skillsVis=true;
 
@@ -1038,11 +1072,8 @@ let beatEnergy=0,bgmActive=false;
     unlocking=true;
     setMusic(true,false).finally(()=>{unlocking=false});
   }
-  // Arm genuine user-activation gestures (click / touchend / keydown) synchronously so nothing can race them
-  addEventListener("click",unlock,{capture:true,passive:true});
-  addEventListener("touchend",unlock,{capture:true,passive:true});
-  addEventListener("keydown",unlock,{capture:true,passive:true});
-  setMusic(true,true);
+  // Background audio starts only from an explicit music control.
+  syncUI(false,false);
 
   const toggle=()=>{
     cleanupUnlock();
