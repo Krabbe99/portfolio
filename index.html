@@ -403,28 +403,40 @@ button.more:hover::after{transform:translateX(4px)}
 .ct-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--acc) 22%,transparent) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 30% 60%,#000 10%,transparent 78%);mask-image:radial-gradient(ellipse 75% 80% at 30% 60%,#000 10%,transparent 78%);opacity:.42}
 
 .mascot{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;margin:0 0 14px;z-index:2;user-select:none}
-.mc-btn{position:relative;width:78px;height:84px;padding:0;border:0;background:none;cursor:pointer;display:block;transition:transform .22s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 10px 20px color-mix(in srgb,var(--ink) 18%,transparent))}
-.mc-btn:hover{transform:translateY(-4px) scale(1.05)}
+.mc-btn{position:relative;width:84px;height:92px;padding:0;border:0;background:none;cursor:pointer;display:block;transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s ease;filter:drop-shadow(0 10px 18px rgba(43,22,38,.18))}
+:root[data-theme="dark"] .mc-btn{filter:drop-shadow(0 0 1px rgba(255,155,196,.48)) drop-shadow(0 12px 22px rgba(214,36,110,.30))}
+.mc-btn:hover{transform:translateY(-5px) scale(1.06)}
+:root[data-theme="dark"] .mc-btn:hover{filter:drop-shadow(0 0 2px rgba(255,155,196,.72)) drop-shadow(0 16px 26px rgba(214,36,110,.42))}
 .mc-btn:active{transform:scale(.95)}
 .mc-svg{width:100%;height:100%;overflow:visible;display:block}
+#mcBody{transform-origin:72px 148px;animation:mcBreathe 3.8s ease-in-out infinite}
+@keyframes mcBreathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.016)}}
+.mc-brows{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.mc-btn:hover .mc-brows,.mascot.mc-wave .mc-brows{transform:translateY(-1.8px)}
+.mc-mouth-joy{display:none}
+.mascot.mc-wave .mc-mouth-idle{display:none}
+.mascot.mc-wave .mc-mouth-joy{display:inline}
 .mc-blink{transform-box:fill-box;transform-origin:center;animation:mcBlink 4.6s ease-in-out infinite}
 @keyframes mcBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-.mc-claw-l{transform-box:fill-box;transform-origin:90% 80%;transition:transform .2s ease}
-.mc-claw-r{transform-box:fill-box;transform-origin:10% 80%;transition:transform .2s ease}
-.mascot.mc-wave .mc-claw-l{animation:mcWaveL .55s ease-in-out 2}
-.mascot.mc-wave .mc-claw-r{animation:mcWaveR .55s ease-in-out 2}
-@keyframes mcWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
-@keyframes mcWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+.mc-claw-l{transform-origin:36px 41px;transition:transform .2s ease}
+.mc-claw-r{transform-origin:108px 41px;transition:transform .2s ease}
+.mascot.mc-wave .mc-claw-l{animation:mcWaveL .52s ease-in-out 2}
+.mascot.mc-wave .mc-claw-r{animation:mcWaveR .52s ease-in-out 2}
+@keyframes mcWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}
+@keyframes mcWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
+.mc-sparkles{opacity:0;transform-origin:72px 62px;pointer-events:none}
+.mascot.mc-wave .mc-sparkles{animation:mcSparklePop 1.05s cubic-bezier(.16,1,.3,1) both}
+@keyframes mcSparklePop{0%{opacity:0;transform:scale(.55)}25%{opacity:1;transform:scale(1.08)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.16) translateY(-6px)}}
 .mc-notes{opacity:0;transition:opacity .3s ease;pointer-events:none}
 .mascot.jamming .mc-notes{opacity:1}
 .mc-n1{animation:mcFloatNote 2.1s ease-in-out infinite}
 .mc-n2{animation:mcFloatNote 2.1s ease-in-out .9s infinite}
 @keyframes mcFloatNote{0%{opacity:0;transform:translateY(6px) scale(.8)}35%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1.1)}}
-.mc-bub{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:215px;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--panel);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--ink);font:600 12.5px/1.4 "NANG Mont",sans-serif;box-shadow:0 12px 28px color-mix(in srgb,var(--ink) 18%,transparent);opacity:0;transform:translateY(6px) scale(.94);pointer-events:none;transition:opacity .24s ease,transform .24s cubic-bezier(.16,1,.3,1)}
+.mc-bub{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:225px;padding:9px 13px;border-radius:15px 15px 15px 4px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--acc) 52%,var(--line));color:var(--ink);font:600 12.5px/1.45 "NANG Mont",sans-serif;box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 18%,transparent),0 0 18px color-mix(in srgb,var(--acc) 16%,transparent);opacity:0;transform:translateY(6px) scale(.94);pointer-events:none;transition:opacity .24s ease,transform .24s cubic-bezier(.16,1,.3,1)}
 .mascot.say .mc-bub{opacity:1;transform:none}
 @media(min-width:1180px){
-  .mascot{position:fixed;left:16px;bottom:16px;margin:0;z-index:45}
-  .mc-btn{width:86px;height:92px}
+  .mascot{position:fixed;left:16px;bottom:14px;margin:0;z-index:45}
+  .mc-btn{width:96px;height:105px}
 }
 
 /* 7. Showreel Featured Banner, Card Role/Tools Meta & CV Download Button */
@@ -568,62 +580,135 @@ button.more:hover::after{transform:translateX(4px)}
 <div class="mascot" id="mascot">
 <div class="mc-bub" id="mcBub" aria-live="polite">Chào bạn! Mình là Quân Cua 🦀</div>
 <button class="mc-btn" id="mcBtn" type="button" aria-label="Mascot Quân Cua đội mũ cua — bấm để tương tác">
-<svg class="mc-svg" viewBox="0 0 120 128" fill="none" aria-hidden="true">
+<svg class="mc-svg" viewBox="0 0 144 156" fill="none" aria-hidden="true">
 <defs>
-<linearGradient id="mcCrabG" x1="30" y1="16" x2="90" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff6ca8"/><stop offset="100%" stop-color="#d6246e"/></linearGradient>
-<linearGradient id="mcShirtG" x1="28" y1="88" x2="92" y2="122" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f7a8c2"/><stop offset="100%" stop-color="#e480a4"/></linearGradient>
+<radialGradient id="mcAuraG" cx="50%" cy="54%" r="48%"><stop offset="0%" stop-color="#ff7ab5" stop-opacity=".28"/><stop offset="68%" stop-color="#d6246e" stop-opacity=".07"/><stop offset="100%" stop-color="#d6246e" stop-opacity="0"/></radialGradient>
+<radialGradient id="mcSkinG" cx="44%" cy="35%" r="68%"><stop offset="0%" stop-color="#ffeadb"/><stop offset="58%" stop-color="#f8cfb5"/><stop offset="100%" stop-color="#e3a787"/></radialGradient>
+<linearGradient id="mcNeckG" x1="72" y1="103" x2="72" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d49576"/><stop offset="48%" stop-color="#f0bfa2"/><stop offset="100%" stop-color="#f7cfb5"/></linearGradient>
+<radialGradient id="mcBlushG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff6b9d" stop-opacity=".58"/><stop offset="100%" stop-color="#ff6b9d" stop-opacity="0"/></radialGradient>
+<linearGradient id="mcHairG" x1="40" y1="44" x2="104" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#422d3f"/><stop offset="45%" stop-color="#251828"/><stop offset="100%" stop-color="#150d18"/></linearGradient>
+<radialGradient id="mcCrabDomeG" cx="36%" cy="30%" r="72%"><stop offset="0%" stop-color="#ff99c8"/><stop offset="44%" stop-color="#f23b87"/><stop offset="86%" stop-color="#ba195d"/><stop offset="100%" stop-color="#8f1147"/></radialGradient>
+<linearGradient id="mcCrabBrimG" x1="30" y1="45" x2="114" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffc2dc"/><stop offset="50%" stop-color="#ff86ba"/><stop offset="100%" stop-color="#db4486"/></linearGradient>
+<radialGradient id="mcCrabClawG" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#ff9ac8"/><stop offset="50%" stop-color="#ee3682"/><stop offset="100%" stop-color="#9e144e"/></radialGradient>
+<linearGradient id="mcShirtG" x1="36" y1="110" x2="108" y2="149" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fcc1d5"/><stop offset="56%" stop-color="#ee91b4"/><stop offset="100%" stop-color="#d26c94"/></linearGradient>
+<linearGradient id="mcLensG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".36"/><stop offset="42%" stop-color="#ffd9eb" stop-opacity=".08"/><stop offset="100%" stop-color="#2b1626" stop-opacity=".12"/></linearGradient>
+<linearGradient id="mcIrisG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#190f1d"/><stop offset="58%" stop-color="#2e1b33"/><stop offset="100%" stop-color="#7c3b5e"/></linearGradient>
+<linearGradient id="mcSilverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#d8d4e2"/><stop offset="100%" stop-color="#8b849b"/></linearGradient>
 </defs>
-<ellipse cx="60" cy="122" rx="30" ry="5" fill="rgba(214,36,110,.26)"/>
+<circle cx="72" cy="86" r="56" fill="url(#mcAuraG)"/>
+<ellipse cx="72" cy="149" rx="35" ry="5" fill="rgba(214,36,110,.24)"/>
 <g id="mcBody">
-<path d="M27 118 C27 97, 39 87, 60 87 C81 87, 93 97, 93 118 C93 121, 89 123, 84 123 L36 123 C31 123, 27 121, 27 118 Z" fill="url(#mcShirtG)" stroke="#2b1626" stroke-width="2.4"/>
-<path d="M32 103 L37 118 M37 101 L41 118 M88 103 L83 118 M83 101 L79 118" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
-<path d="M47 88 Q60 98 73 88" fill="none" stroke="#3c3448" stroke-width="3.6" stroke-linecap="round"/>
-<circle cx="52" cy="94" r="1.7" fill="#fff"/><circle cx="56" cy="96" r="1.7" fill="#3c3448"/><circle cx="60" cy="96.8" r="1.9" fill="#fff"/><circle cx="64" cy="96" r="1.7" fill="#3c3448"/><circle cx="68" cy="94" r="1.7" fill="#fff"/>
-<rect x="53" y="79" width="14" height="12" rx="6" fill="#ecc0a2"/>
+<path d="M33 142 C33 121, 46 111, 72 111 C98 111, 111 121, 111 142 C111 146, 106 148, 100 148 L44 148 C38 148, 33 146, 33 142 Z" fill="url(#mcShirtG)" stroke="#2c1528" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M39 124 C45 116, 56 113, 72 113 C88 113, 99 116, 105 124" stroke="rgba(255,255,255,.32)" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M33.6 137.5 C35 142, 38 145.8, 43 147 L38 147.2 C34.5 146.6, 33.2 144.2, 33.6 137.5 Z" fill="#3f4759"/>
+<path d="M110.4 137.5 C109 142, 106 145.8, 101 147 L106 147.2 C109.5 146.6, 110.8 144.2, 110.4 137.5 Z" fill="#3f4759"/>
+<path d="M46 129 C48 138, 50 143.5, 51 146.5 M98 129 C96 138, 94 143.5, 93 146.5" stroke="rgba(165,58,104,.26)" stroke-width="1.9" stroke-linecap="round"/>
+<path d="M46 116 C40 122, 37 130, 36 139 M50.5 115 C44.5 121, 41.5 130, 40.5 140 M55 114.5 C49.5 120.5, 46.5 130, 45.5 141 M98 116 C104 122, 107 130, 108 139 M93.5 115 C99.5 121, 102.5 130, 103.5 140 M89 114.5 C94.5 120.5, 97.5 130, 98.5 141" stroke="rgba(255,255,255,.82)" stroke-width="2" stroke-linecap="round"/>
+<path d="M56 112.5 Q72 126 88 112.5" fill="#f7cfb5" stroke="#3f4759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 102 L64 116 Q72 121 80 116 L80 102 Z" fill="url(#mcNeckG)"/>
+<path d="M59 115.5 Q72 124.2 85 115.5" stroke="#53495c" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="61.5" cy="117.2" r="2.1" fill="#fff9fc" stroke="#4b4254" stroke-width=".7"/>
+<circle cx="65.5" cy="119.3" r="1.75" fill="url(#mcSilverG)" stroke="#393244" stroke-width=".7"/>
+<circle cx="69.8" cy="120.5" r="2.2" fill="#fff9fc" stroke="#4b4254" stroke-width=".7"/>
+<circle cx="74.2" cy="120.5" r="2.2" fill="#fff9fc" stroke="#4b4254" stroke-width=".7"/>
+<circle cx="78.5" cy="119.3" r="1.75" fill="url(#mcSilverG)" stroke="#393244" stroke-width=".7"/>
+<circle cx="82.5" cy="117.2" r="2.1" fill="#fff9fc" stroke="#4b4254" stroke-width=".7"/>
+<g transform="translate(80,127.5) rotate(-5)">
+<rect x="0" y="3" width="11" height="7.8" rx="1.6" fill="#2c1528"/>
+<rect x="0" y=".5" width="11" height="2.8" rx="1" fill="#ff8fc0" stroke="#2c1528" stroke-width=".9"/>
+<path d="M2.8 .8 L1.8 3.2 M6.2 .8 L5.2 3.2 M9.4 .8 L8.4 3.2" stroke="#2c1528" stroke-width="1"/>
+<polygon points="4.3,5.2 4.3,8.8 7.5,7" fill="#fff"/>
+</g>
 </g>
 <g id="mcHead">
-<g class="mc-notes"><text x="6" y="22" fill="#ff9bc4" font-size="14" font-weight="800" class="mc-n1">♪</text><text x="104" y="18" fill="#ff9bc4" font-size="12" font-weight="800" class="mc-n2">♫</text></g>
-<circle cx="31" cy="64" r="6.5" fill="#f3c5a6" stroke="#2b1626" stroke-width="2.2"/>
-<circle cx="89" cy="64" r="6.5" fill="#f3c5a6" stroke="#2b1626" stroke-width="2.2"/>
-<circle cx="91.5" cy="70" r="2.6" fill="none" stroke="#ffdfed" stroke-width="1.5"/>
-<ellipse cx="60" cy="62" rx="28" ry="26" fill="#f7cfb4" stroke="#2b1626" stroke-width="2.4"/>
-<ellipse cx="42" cy="69" rx="5" ry="2.8" fill="#ff8fc0" opacity=".38"/>
-<ellipse cx="78" cy="69" rx="5" ry="2.8" fill="#ff8fc0" opacity=".38"/>
-<path d="M32 54 C33 38, 46 35, 60 35 C74 35, 87 38, 88 54 C82 48, 76 47, 70 50.5 C64 46, 56 46, 50 50.5 C44 47, 38 48, 32 54 Z" fill="#1e1522"/>
+<g class="mc-notes"><text x="6" y="47" fill="#ff9bc4" font-size="14" font-weight="800" class="mc-n1">♪</text><text x="126" y="44" fill="#ff9bc4" font-size="12" font-weight="800" class="mc-n2">♫</text></g>
+<g class="mc-sparkles" fill="#ff9bc4"><path d="M13 56 L15.2 61.2 L20.5 63.5 L15.2 65.8 L13 71 L10.8 65.8 L5.5 63.5 L10.8 61.2 Z"/><path d="M131 53 L132.7 57.2 L137 59 L132.7 60.8 L131 65 L129.3 60.8 L125 59 L129.3 57.2 Z" fill="#ffd9eb"/><circle cx="22" cy="79" r="2" fill="#ffd9eb"/><circle cx="122" cy="76" r="1.8" fill="#ff8fc0"/></g>
+<g id="mcEars">
+<path d="M38 77 C31 76, 29 86, 35 91 C37 92.5, 39.5 92, 41 90" fill="#f1bfa1" stroke="#2c1528" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M36 81.5 C33.5 82.5, 33.5 86.5, 36 87.5" stroke="#cf9375" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M106 77 C113 76, 115 86, 109 91 C107 92.5, 104.5 92, 103 90" fill="#f1bfa1" stroke="#2c1528" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M108 81.5 C110.5 82.5, 110.5 86.5, 108 87.5" stroke="#cf9375" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="109" cy="87.5" r="1.4" fill="#fff" stroke="#4c3950" stroke-width=".8"/>
+<circle cx="109.8" cy="92.5" r="2.9" stroke="#3c2a42" stroke-width="2.6"/>
+<circle cx="109.8" cy="92.5" r="2.9" stroke="url(#mcSilverG)" stroke-width="1.5"/>
+</g>
+<path d="M38 72 C38 53, 51 47, 72 47 C93 47, 106 53, 106 72 C106 88.5, 99.5 101, 88.5 106.5 C80.5 110.5, 63.5 110.5, 55.5 106.5 C44.5 101, 38 88.5, 38 72 Z" fill="url(#mcSkinG)" stroke="#2c1528" stroke-width="2.2"/>
+<path d="M40 58 C54 62.5, 90 62.5, 104 58 L104 51 C92 48, 52 48, 40 51 Z" fill="rgba(166,78,108,.18)"/>
+<g id="mcFace">
+<ellipse cx="48.5" cy="91" rx="8.5" ry="4.6" fill="url(#mcBlushG)"/>
+<ellipse cx="95.5" cy="91" rx="8.5" ry="4.6" fill="url(#mcBlushG)"/>
+<path d="M70.5 87 Q72 88.8 73.5 87" stroke="#c88a6d" stroke-width="1.6" stroke-linecap="round"/>
+<g class="mc-brows"><path d="M49 65.5 Q56 62.6 63.2 64.6" stroke="#28182a" stroke-width="2.2" stroke-linecap="round"/><path d="M80.8 64.6 Q88 62.6 95 65.5" stroke="#28182a" stroke-width="2.2" stroke-linecap="round"/></g>
 <g class="mc-blink">
-<ellipse cx="48" cy="60.5" rx="4.4" ry="4.6" fill="#fff"/>
-<ellipse cx="72" cy="60.5" rx="4.4" ry="4.6" fill="#fff"/>
+<ellipse cx="57" cy="79.5" rx="5.7" ry="6" fill="#fff"/>
+<ellipse cx="87" cy="79.5" rx="5.7" ry="6" fill="#fff"/>
 <g id="mcEyes">
-<circle cx="48.5" cy="60.7" r="2.6" fill="#1c1120"/>
-<circle cx="72.5" cy="60.7" r="2.6" fill="#1c1120"/>
-<circle cx="49.5" cy="59.5" r="1" fill="#fff"/>
-<circle cx="73.5" cy="59.5" r="1" fill="#fff"/>
+<circle cx="57" cy="79.7" r="4" fill="url(#mcIrisG)"/>
+<circle cx="87" cy="79.7" r="4" fill="url(#mcIrisG)"/>
+<circle cx="57" cy="79.7" r="1.95" fill="#0d0710"/>
+<circle cx="87" cy="79.7" r="1.95" fill="#0d0710"/>
+<path d="M54.8 82 Q57 83.4 59.2 82 M84.8 82 Q87 83.4 89.2 82" stroke="#c46696" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+<circle cx="55.4" cy="77.7" r="1.5" fill="#fff"/>
+<circle cx="85.4" cy="77.7" r="1.5" fill="#fff"/>
+<circle cx="58.9" cy="81.5" r=".7" fill="#ffe1f0"/>
+<circle cx="88.9" cy="81.5" r=".7" fill="#ffe1f0"/>
 </g>
+<path d="M50.6 77.2 C52.8 73, 61.2 73, 63.4 77.2 M80.6 77.2 C82.8 73, 91.2 73, 93.4 77.2" stroke="#1e1122" stroke-width="2.2" stroke-linecap="round"/>
 </g>
-<rect x="36.5" y="52.5" width="21" height="15.5" rx="5" fill="rgba(255,255,255,.12)" stroke="#1a111d" stroke-width="2.6"/>
-<rect x="62.5" y="52.5" width="21" height="15.5" rx="5" fill="rgba(255,255,255,.12)" stroke="#1a111d" stroke-width="2.6"/>
-<path d="M57.5 59.5 Q60 58 62.5 59.5" stroke="#1a111d" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M33 58.5 L36.5 58.5 M83.5 58.5 L87 58.5" stroke="#1a111d" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M54.5 75 Q60 79.5 65.5 75" stroke="#6c393c" stroke-width="2.3" stroke-linecap="round" fill="none"/>
-<g id="mcHat" transform="translate(0,-3)">
+<path class="mc-mouth-idle" d="M65.5 96.8 Q72 101.6 78.8 96" stroke="#7d3b46" stroke-width="2.3" stroke-linecap="round"/>
+<g class="mc-mouth-joy"><path d="M63.5 95.2 Q72 97.4 80.5 95.2 C79.8 103.6, 64.2 103.6, 63.5 95.2 Z" fill="#8b2c49" stroke="#5c1e34" stroke-width="1.6" stroke-linejoin="round"/><path d="M67 100.4 Q72 98.2 77 100.4 Q72 103 67 100.4 Z" fill="#ff79a8"/></g>
+</g>
+<g id="mcHair">
+<path d="M37.5 76 C35.8 68, 36.8 59, 41.5 54 L45.2 59.5 C43.2 64.5, 42 70, 41 76.5 Z" fill="url(#mcHairG)"/>
+<path d="M106.5 76 C108.2 68, 107.2 59, 102.5 54 L98.8 59.5 C100.8 64.5, 102 70, 103 76.5 Z" fill="url(#mcHairG)"/>
+<path d="M40 55 C41.5 60, 44.5 62.5, 47.5 60.5 C46.5 58, 45.5 56, 44.5 54 Z M104 55 C102.5 60, 99.5 62, 96.5 60 C97.5 57.5, 98.5 55.8, 99.5 54 Z" fill="url(#mcHairG)"/>
+<path d="M38.5 58 C42 49, 55 46, 72 46 C89 46, 102 49, 105.5 58 C102.5 60, 99 58.5, 96.5 55.8 C94.5 58.2, 91 58.5, 88 55.5 C82.5 59.2, 76.5 58.5, 73 55 C67 58.8, 60.5 58.2, 56 54.8 C52.5 58.2, 47.5 58.8, 44.5 55.8 C42 58.5, 40 59.5, 38.5 58 Z" fill="url(#mcHairG)" stroke="#1a101d" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M51 53.5 Q56 52 60.5 53.5 M82 53.5 Q87 52 92 53.5" stroke="rgba(255,200,226,.24)" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+<g id="mcGlasses">
+<path d="M42 74.5 C42 71.2, 44.8 70, 49 70 L63 70 C66.5 70, 68.4 71.8, 68.4 75.2 L67.8 81.8 C67.2 87, 63.2 89.4, 55.8 89.4 C48.2 89.4, 43.2 87, 42.6 81.6 Z" fill="url(#mcLensG)" stroke="#1c1120" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M75.6 75.2 C75.6 71.8, 77.5 70, 81 70 L95 70 C99.2 70, 102 71.2, 102 74.5 L101.4 81.6 C100.8 87, 95.8 89.4, 88.2 89.4 C80.8 89.4, 76.8 87, 76.2 81.8 Z" fill="url(#mcLensG)" stroke="#1c1120" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M43.8 71.1 L66.6 71.1 M77.4 71.1 L100.2 71.1" stroke="#1c1120" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M46.5 75.2 L51 71.6 M47 80.8 L55 73.2 M80 75.2 L84.5 71.6 M80.5 80.8 L88.5 73.2" stroke="rgba(255,255,255,.46)" stroke-width="1.55" stroke-linecap="round"/>
+<path d="M68.2 75.6 Q72 73.6 75.8 75.6 M39.5 75 L42 74.8 M102 74.8 L104.5 75" stroke="#1c1120" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="44.8" cy="72.8" r="1" fill="#efe4f0"/>
+<circle cx="99.2" cy="72.8" r="1" fill="#efe4f0"/>
+</g>
+<g id="mcHat">
 <g class="mc-claw-l" id="mcClawL">
-<path d="M29 36 C19 32, 13 24, 17 17 C20 20, 23 21, 26 19 C26 24, 24 27, 29 30" fill="url(#mcCrabG)" stroke="#2b1626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M36 41 C27 40, 21.5 35.5, 19.5 29" stroke="#2c1528" stroke-width="9" stroke-linecap="round"/>
+<path d="M36 41 C27 40, 21.5 35.5, 19.5 29" stroke="#e42f7c" stroke-width="4.6" stroke-linecap="round"/>
+<path d="M23.5 32.5 C12.5 30.5, 6 21.5, 11.5 12 C14.5 16.2, 18.2 18.2, 22.2 16.6 C22 12.6, 25.5 9.8, 29.5 12.5 C33 16.5, 31.8 26, 26 31.8 Z" fill="url(#mcCrabClawG)" stroke="#2c1528" stroke-width="2.2" stroke-linejoin="round"/>
+<ellipse cx="14.8" cy="21.5" rx="2.3" ry="4.1" transform="rotate(-22 14.8 21.5)" fill="rgba(255,255,255,.45)"/>
 </g>
 <g class="mc-claw-r" id="mcClawR">
-<path d="M91 36 C101 32, 107 24, 103 17 C100 20, 97 21, 94 19 C94 24, 96 27, 91 30" fill="url(#mcCrabG)" stroke="#2b1626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M108 41 C117 40, 122.5 35.5, 124.5 29" stroke="#2c1528" stroke-width="9" stroke-linecap="round"/>
+<path d="M108 41 C117 40, 122.5 35.5, 124.5 29" stroke="#e42f7c" stroke-width="4.6" stroke-linecap="round"/>
+<path d="M120.5 32.5 C131.5 30.5, 138 21.5, 132.5 12 C129.5 16.2, 125.8 18.2, 121.8 16.6 C122 12.6, 118.5 9.8, 114.5 12.5 C111 16.5, 112.2 26, 118 31.8 Z" fill="url(#mcCrabClawG)" stroke="#2c1528" stroke-width="2.2" stroke-linejoin="round"/>
+<ellipse cx="129.2" cy="21.5" rx="2.3" ry="4.1" transform="rotate(22 129.2 21.5)" fill="rgba(255,255,255,.45)"/>
 </g>
-<path d="M46 25 L43 16 M74 25 L77 16" stroke="#d6246e" stroke-width="3.6" stroke-linecap="round"/>
-<circle cx="43" cy="14" r="5.5" fill="#fff" stroke="#2b1626" stroke-width="2.1"/>
-<circle cx="77" cy="14" r="5.5" fill="#fff" stroke="#2b1626" stroke-width="2.1"/>
+<path d="M55 25 L50.5 14 M89 25 L93.5 14" stroke="#2c1528" stroke-width="8.8" stroke-linecap="round"/>
+<path d="M55 25 L50.5 14 M89 25 L93.5 14" stroke="#e8327f" stroke-width="4.6" stroke-linecap="round"/>
+<path d="M54 22.5 L51 15.5 M88 22.5 L91 15.5" stroke="#ff9bc4" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
+<circle cx="50" cy="12" r="7.6" fill="#fff" stroke="#2c1528" stroke-width="2.2"/>
+<circle cx="94" cy="12" r="7.6" fill="#fff" stroke="#2c1528" stroke-width="2.2"/>
 <g id="mcHatEyes">
-<circle cx="43.5" cy="14" r="2.4" fill="#1a0f19"/>
-<circle cx="77.5" cy="14" r="2.4" fill="#1a0f19"/>
-<circle cx="44.3" cy="13" r=".9" fill="#fff"/>
-<circle cx="78.3" cy="13" r=".9" fill="#fff"/>
+<circle cx="50" cy="12" r="3.6" fill="#1a0f19"/>
+<circle cx="94" cy="12" r="3.6" fill="#1a0f19"/>
+<circle cx="48.6" cy="10.4" r="1.4" fill="#fff"/>
+<circle cx="92.6" cy="10.4" r="1.4" fill="#fff"/>
+<circle cx="51.5" cy="13.5" r=".65" fill="#ffcae1"/>
+<circle cx="95.5" cy="13.5" r=".65" fill="#ffcae1"/>
 </g>
-<path d="M29 44 C29 22, 91 22, 91 44 Z" fill="url(#mcCrabG)" stroke="#2b1626" stroke-width="2.4" stroke-linejoin="round"/>
-<ellipse cx="60" cy="31" rx="14" ry="4.5" fill="rgba(255,255,255,.2)"/>
-<rect x="27" y="40" width="66" height="8.5" rx="4.2" fill="#ff9bc4" stroke="#2b1626" stroke-width="2.2"/>
+<path d="M33 48 C33 18, 111 18, 111 48 Z" fill="url(#mcCrabDomeG)" stroke="#2c1528" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M48 31.5 C56 26.8, 69 25.8, 79 27.6" stroke="rgba(255,255,255,.46)" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="86.5" cy="29.8" r="1.8" fill="rgba(255,255,255,.44)"/>
+<ellipse cx="54" cy="40.5" rx="4.2" ry="2.1" fill="rgba(255,220,236,.44)"/>
+<ellipse cx="90" cy="40.5" rx="4.2" ry="2.1" fill="rgba(255,220,236,.44)"/>
+<path d="M67.8 39.2 Q72 42.6 76.2 39.2" stroke="#5c1234" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="30" y="44.5" width="84" height="11" rx="5.5" fill="url(#mcCrabBrimG)" stroke="#2c1528" stroke-width="2.2"/>
+<path d="M43 46.5 V53.5 M54.5 46.5 V53.5 M66 46.5 V53.5 M78 46.5 V53.5 M89.5 46.5 V53.5 M101 46.5 V53.5" stroke="rgba(168,21,84,.26)" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M38 47 H106" stroke="rgba(255,255,255,.42)" stroke-width="1.3" stroke-linecap="round"/>
 </g>
 </g>
 </svg>
@@ -1174,39 +1259,47 @@ watchRv();
   }
 }
 
-/* Interactive Cursor-Tracking & Beat-Bobbing Quân Cua Mascot */
+/* Interactive 2.5D Parallax & Beat-Bobbing Quân Cua Mascot */
 (()=>{
   const wrap=$("mascot"),btn=$("mcBtn"),bub=$("mcBub");
-  const head=$("mcHead"),eyes=$("mcEyes"),hatEyes=$("mcHatEyes"),clawL=$("mcClawL"),clawR=$("mcClawR");
+  const head=$("mcHead"),ears=$("mcEars"),face=$("mcFace"),eyes=$("mcEyes"),glasses=$("mcGlasses"),hat=$("mcHat"),hatEyes=$("mcHatEyes"),clawL=$("mcClawL"),clawR=$("mcClawR");
   if(!wrap||!btn||!head)return;
   const msgs=[
     "Chào bạn! Mình là Quân Cua 🦀",
     "Xem nhanh Showreel 2026 (38 giây) ở đầu mục Dự án nha 🎬",
     "Rê chuột vào thẻ video để xem trước không tiếng ⚡",
-    "Nhạc nền êm dịu, sóng Kỹ năng nhảy theo beat đấy 🎵",
+    "Bật nút Nhạc ở góc trên để xem sóng Kỹ năng nhảy theo beat 🎵",
     "Tải CV PDF 1 trang hoặc liên hệ hợp tác ở cuối trang nhé ✨"
   ];
-  let mi=0,sayT=0,waveT=0,tx=0,ty=0,cx=0,cy=0,raf=0,lastMove=0;
+  let mi=0,sayT=0,waveT=0,tx=0,ty=0,cx=0,cy=0,hx=0,hy=0,raf=0,lastMove=0;
 
   function tick(){
     const now=performance.now();
-    const bob=bgmActive?Math.sin(now*.009)*1.2+beatEnergy*4.8:Math.sin(now*.0022)*.8;
+    const bob=bgmActive?Math.sin(now*.009)*1.3+beatEnergy*5.2:Math.sin(now*.0024)*.85;
+    const hatBob=bgmActive?beatEnergy*1.9:Math.sin(now*.0024-.6)*.35;
     cx+=(tx-cx)*.14;
     cy+=(ty-cy)*.14;
-    const rot=(cx*9.5).toFixed(2);
-    const hx=(cx*3.2).toFixed(2),hy=(cy*2.4+bob).toFixed(2);
-    head.style.transform=`translate(${hx}px,${hy}px) rotate(${rot}deg)`;
-    head.style.transformOrigin="60px 80px";
-    if(eyes)eyes.style.transform=`translate(${(cx*2.6).toFixed(2)}px,${(cy*1.9).toFixed(2)}px)`;
-    if(hatEyes)hatEyes.style.transform=`translate(${(cx*2.3).toFixed(2)}px,${(cy*1.7).toFixed(2)}px)`;
+    hx+=(cx-hx)*.08;
+    hy+=(cy-hy)*.08;
+    head.style.transform=`translate(${(cx*2.4).toFixed(2)}px,${(cy*1.7+bob).toFixed(2)}px) rotate(${(cx*8.2).toFixed(2)}deg)`;
+    head.style.transformOrigin="72px 104px";
+    if(ears)ears.style.transform=`translate(${(-cx*1.3).toFixed(2)}px,${(-cy*.75).toFixed(2)}px)`;
+    if(face)face.style.transform=`translate(${(cx*2.2).toFixed(2)}px,${(cy*1.5).toFixed(2)}px)`;
+    if(eyes)eyes.style.transform=`translate(${(cx*1.45).toFixed(2)}px,${(cy*1.15).toFixed(2)}px)`;
+    if(glasses)glasses.style.transform=`translate(${(cx*2.6).toFixed(2)}px,${(cy*1.75).toFixed(2)}px)`;
+    if(hat){
+      hat.style.transform=`translate(${(hx*1.5).toFixed(2)}px,${(hy*.7+hatBob).toFixed(2)}px) rotate(${(hx*3.6).toFixed(2)}deg)`;
+      hat.style.transformOrigin="72px 54px";
+    }
+    if(hatEyes)hatEyes.style.transform=`translate(${(cx*2.4).toFixed(2)}px,${(cy*1.9).toFixed(2)}px)`;
     if(bgmActive&&clawL&&clawR&&!wrap.classList.contains("mc-wave")){
-      const cw=(beatEnergy*14).toFixed(1);
+      const cw=(beatEnergy*15).toFixed(1);
       clawL.style.transform=`rotate(-${cw}deg)`;
       clawR.style.transform=`rotate(${cw}deg)`;
     }else if(!wrap.classList.contains("mc-wave")&&clawL&&clawR){
       clawL.style.transform="";clawR.style.transform="";
     }
-    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||(now-lastMove<1800)||bgmActive;
+    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||Math.abs(cx-hx)>.005||Math.abs(cy-hy)>.005||(now-lastMove<1800)||bgmActive;
     if(moving){raf=requestAnimationFrame(tick)}else{raf=0}
   }
   function wake(){if(!raf)raf=requestAnimationFrame(tick)}
@@ -1214,7 +1307,7 @@ watchRv();
   addEventListener("pointermove",e=>{
     const r=btn.getBoundingClientRect();
     if(!r.width)return;
-    const mx=r.left+r.width/2,my=r.top+r.height*.46;
+    const mx=r.left+r.width/2,my=r.top+r.height*.48;
     const dx=(e.clientX-mx)/Math.max(260,innerWidth*.45);
     const dy=(e.clientY-my)/Math.max(220,innerHeight*.45);
     tx=Math.max(-1,Math.min(1,dx));
