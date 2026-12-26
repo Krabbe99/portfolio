@@ -411,8 +411,8 @@ button.more:hover::after{transform:translateX(4px)}
 @keyframes mcBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .mc-claw-l{transform-box:fill-box;transform-origin:90% 80%;transition:transform .2s ease}
 .mc-claw-r{transform-box:fill-box;transform-origin:10% 80%;transition:transform .2s ease}
-.mascot.wave .mc-claw-l{animation:mcWaveL .55s ease-in-out 2}
-.mascot.wave .mc-claw-r{animation:mcWaveR .55s ease-in-out 2}
+.mascot.mc-wave .mc-claw-l{animation:mcWaveL .55s ease-in-out 2}
+.mascot.mc-wave .mc-claw-r{animation:mcWaveR .55s ease-in-out 2}
 @keyframes mcWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
 @keyframes mcWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
 .mc-notes{opacity:0;transition:opacity .3s ease;pointer-events:none}
@@ -512,30 +512,30 @@ button.more:hover::after{transform:translateX(4px)}
 <rect x="53" y="79" width="14" height="12" rx="6" fill="#ecc0a2"/>
 </g>
 <g id="mcHead">
-<g class="mc-notes"><text x="14" y="20" fill="#ff8fc0" font-size="13" font-weight="800" class="mc-n1">♪</text><text x="98" y="16" fill="#ff8fc0" font-size="11" font-weight="800" class="mc-n2">♫</text></g>
+<g class="mc-notes"><text x="6" y="22" fill="#ff9bc4" font-size="14" font-weight="800" class="mc-n1">♪</text><text x="104" y="18" fill="#ff9bc4" font-size="12" font-weight="800" class="mc-n2">♫</text></g>
 <circle cx="31" cy="64" r="6.5" fill="#f3c5a6" stroke="#2b1626" stroke-width="2.2"/>
 <circle cx="89" cy="64" r="6.5" fill="#f3c5a6" stroke="#2b1626" stroke-width="2.2"/>
 <circle cx="91.5" cy="70" r="2.6" fill="none" stroke="#ffdfed" stroke-width="1.5"/>
 <ellipse cx="60" cy="62" rx="28" ry="26" fill="#f7cfb4" stroke="#2b1626" stroke-width="2.4"/>
 <ellipse cx="42" cy="69" rx="5" ry="2.8" fill="#ff8fc0" opacity=".38"/>
 <ellipse cx="78" cy="69" rx="5" ry="2.8" fill="#ff8fc0" opacity=".38"/>
-<path d="M33 52 C35 39, 48 36, 60 36 C72 36, 85 39, 87 52 C80 46, 72 45, 65 48 C58 44, 48 45, 33 52 Z" fill="#1e1522"/>
+<path d="M32 54 C33 38, 46 35, 60 35 C74 35, 87 38, 88 54 C82 48, 76 47, 70 50.5 C64 46, 56 46, 50 50.5 C44 47, 38 48, 32 54 Z" fill="#1e1522"/>
 <g class="mc-blink">
-<ellipse cx="48" cy="60" rx="4.4" ry="4.6" fill="#fff"/>
-<ellipse cx="72" cy="60" rx="4.4" ry="4.6" fill="#fff"/>
+<ellipse cx="48" cy="60.5" rx="4.4" ry="4.6" fill="#fff"/>
+<ellipse cx="72" cy="60.5" rx="4.4" ry="4.6" fill="#fff"/>
 <g id="mcEyes">
-<circle cx="48.5" cy="60.2" r="2.6" fill="#1c1120"/>
-<circle cx="72.5" cy="60.2" r="2.6" fill="#1c1120"/>
-<circle cx="49.5" cy="59" r="1" fill="#fff"/>
-<circle cx="73.5" cy="59" r="1" fill="#fff"/>
+<circle cx="48.5" cy="60.7" r="2.6" fill="#1c1120"/>
+<circle cx="72.5" cy="60.7" r="2.6" fill="#1c1120"/>
+<circle cx="49.5" cy="59.5" r="1" fill="#fff"/>
+<circle cx="73.5" cy="59.5" r="1" fill="#fff"/>
 </g>
 </g>
-<rect x="36.5" y="52" width="21" height="15.5" rx="5" fill="rgba(255,255,255,.12)" stroke="#1a111d" stroke-width="2.6"/>
-<rect x="62.5" y="52" width="21" height="15.5" rx="5" fill="rgba(255,255,255,.12)" stroke="#1a111d" stroke-width="2.6"/>
-<path d="M57.5 59 Q60 57.5 62.5 59" stroke="#1a111d" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M33 58 L36.5 58 M83.5 58 L87 58" stroke="#1a111d" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M54.5 74.5 Q60 79.2 65.5 74.5" stroke="#6c393c" stroke-width="2.3" stroke-linecap="round" fill="none"/>
-<g id="mcHat">
+<rect x="36.5" y="52.5" width="21" height="15.5" rx="5" fill="rgba(255,255,255,.12)" stroke="#1a111d" stroke-width="2.6"/>
+<rect x="62.5" y="52.5" width="21" height="15.5" rx="5" fill="rgba(255,255,255,.12)" stroke="#1a111d" stroke-width="2.6"/>
+<path d="M57.5 59.5 Q60 58 62.5 59.5" stroke="#1a111d" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M33 58.5 L36.5 58.5 M83.5 58.5 L87 58.5" stroke="#1a111d" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M54.5 75 Q60 79.5 65.5 75" stroke="#6c393c" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<g id="mcHat" transform="translate(0,-3)">
 <g class="mc-claw-l" id="mcClawL">
 <path d="M29 36 C19 32, 13 24, 17 17 C20 20, 23 21, 26 19 C26 24, 24 27, 29 30" fill="url(#mcCrabG)" stroke="#2b1626" stroke-width="2.2" stroke-linejoin="round"/>
 </g>
@@ -1115,11 +1115,11 @@ watchRv();
     head.style.transformOrigin="60px 80px";
     if(eyes)eyes.style.transform=`translate(${(cx*2.6).toFixed(2)}px,${(cy*1.9).toFixed(2)}px)`;
     if(hatEyes)hatEyes.style.transform=`translate(${(cx*2.3).toFixed(2)}px,${(cy*1.7).toFixed(2)}px)`;
-    if(bgmActive&&clawL&&clawR&&!wrap.classList.contains("wave")){
+    if(bgmActive&&clawL&&clawR&&!wrap.classList.contains("mc-wave")){
       const cw=(beatEnergy*14).toFixed(1);
       clawL.style.transform=`rotate(-${cw}deg)`;
       clawR.style.transform=`rotate(${cw}deg)`;
-    }else if(!wrap.classList.contains("wave")&&clawL&&clawR){
+    }else if(!wrap.classList.contains("mc-wave")&&clawL&&clawR){
       clawL.style.transform="";clawR.style.transform="";
     }
     const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||(now-lastMove<1800)||bgmActive;
@@ -1144,9 +1144,9 @@ watchRv();
   btn.addEventListener("click",()=>{
     if(bub)bub.textContent=msgs[mi++%msgs.length];
     wrap.classList.add("say");
-    wrap.classList.remove("wave");void wrap.offsetWidth;wrap.classList.add("wave");
+    wrap.classList.remove("mc-wave");void wrap.offsetWidth;wrap.classList.add("mc-wave");
     clearTimeout(sayT);sayT=setTimeout(()=>wrap.classList.remove("say"),3200);
-    clearTimeout(waveT);waveT=setTimeout(()=>wrap.classList.remove("wave"),1200);
+    clearTimeout(waveT);waveT=setTimeout(()=>wrap.classList.remove("mc-wave"),1200);
   });
 })();
 
