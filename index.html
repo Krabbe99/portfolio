@@ -430,18 +430,18 @@ button.more:hover::after{transform:translateX(4px)}
 /* 7. Showreel Featured Banner, Card Role/Tools Meta & CV Download Button */
 .btn.cv{display:inline-flex;align-items:center;gap:7px}
 .btn.cv svg{flex:none}
-.reel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;margin:0 0 28px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 36%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--panel)),var(--panel));overflow:hidden;box-shadow:0 18px 42px color-mix(in srgb,var(--ink) 14%,transparent)}
-.reel.card .cover.has{aspect-ratio:16/9;height:auto;align-self:stretch;min-height:0;padding:0;position:relative;overflow:hidden;background:#120813}
+.reel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;margin:0 0 28px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 36%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--panel)),var(--panel));overflow:hidden;box-shadow:0 18px 42px color-mix(in srgb,var(--ink) 14%,transparent)}
+.reel.card .cover.has{width:100%;height:100%;aspect-ratio:auto;min-height:290px;padding:0;position:relative;overflow:hidden;background:#120813}
 .reel.card .cover img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .reel:hover .cover img{transform:scale(1.04)}
 .reel.card .cover video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;opacity:0;transition:opacity .32s ease;z-index:1;pointer-events:none}
 .reel.previewing .cover video.pv{opacity:1}
 .reel.previewing .play{opacity:.85;transform:translate(-50%,-50%) scale(.9)}
-.reel .rbody{padding:24px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.reel .rbody{padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
 .rkick{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--acc) 15%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);color:var(--acc);font:700 11px/1 "SVN-Gilroy",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .rkick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:vRec 1.4s ease-in-out infinite}
-.reel h3{font:800 22px/1.2 "SVN-Gilroy",sans-serif;color:var(--ink);margin:0}
-.reel .rdesc{font-size:14px;line-height:1.6;color:var(--mute);margin:0}
+.reel h3{font:800 21px/1.2 "SVN-Gilroy",sans-serif;color:var(--ink);margin:0}
+.reel .rdesc{font-size:13.8px;line-height:1.58;color:var(--mute);margin:0}
 .reel .rtags{display:flex;flex-wrap:wrap;gap:6px}
 .reel .rtags span{font:600 11.5px "NANG Mont",sans-serif;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
 .reel .racts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
@@ -451,7 +451,7 @@ button.more:hover::after{transform:translateX(4px)}
 .card .cover .kbadge{position:absolute;bottom:12px;right:12px;z-index:2;font:700 10.5px "SVN-Gilroy",sans-serif;letter-spacing:.04em;background:rgba(20,10,20,.76);color:#f3dce8;border:1px solid rgba(255,255,255,.22);padding:3px 9px;border-radius:99px;backdrop-filter:blur(6px)}
 @media(max-width:860px){
   .reel{grid-template-columns:1fr}
-  .reel .cover{min-height:0}
+  .reel.card .cover.has{width:100%;height:auto;aspect-ratio:16/9;min-height:0}
   .reel .rbody{padding:18px 18px 20px}
   .reel h3{font-size:19px}
 }
