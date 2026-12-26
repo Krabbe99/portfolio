@@ -490,20 +490,20 @@ button.more:hover::after{transform:translateX(4px)}
 
 <section id="work"><div class="wrap">
 <h2>Dự án nổi bật</h2><p class="sub">Tổng hợp Showreel, video thương mại, bộ ảnh và thiết kế đồ họa — chọn nhóm để lọc.</p>
-<article class="reel card" id="showreel" data-pv="assets/videos/showreel_2026.mp4?v=2">
+<article class="reel card" id="showreel" data-pv="assets/videos/showreel_2026.mp4?v=3">
 <div class="cover has">
-<img src="assets/showreel_poster.webp" alt="Showreel Tổng Hợp 2025 – 2026 – Trương Anh Quân" loading="eager">
+<img src="assets/showreel_poster.webp?v=3" alt="Showreel 2026 – Trương Anh Quân" loading="eager">
 <span class="pv-dot" aria-hidden="true"><i></i>Preview</span>
-<span class="lbl">Showreel · 0:42</span>
-<span class="vstat">★ 2025 – 2026</span>
-<button class="play" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=2" data-p="assets/showreel_poster.webp" data-t="Showreel Tổng Hợp 2025 – 2026 – Trương Anh Quân (Quân Cua)" aria-label="Phát Showreel Tổng Hợp 2025 – 2026">▶</button>
+<span class="lbl">Showreel · 0:38</span>
+<span class="vstat">★ 2026</span>
+<button class="play" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=3" data-p="assets/showreel_poster.webp?v=3" data-t="Showreel 2026 – Trương Anh Quân (Quân Cua)" aria-label="Phát Showreel 2026">▶</button>
 </div>
 <div class="rbody">
-<span class="rkick"><i></i>Xem nhanh năng lực · 2025 – 2026</span>
-<h3>Showreel Tổng Hợp 2025 – 2026</h3>
-<p class="rdesc">Tóm gọn sản phẩm tiêu biểu qua 2 giai đoạn: <strong>2026</strong> (TVC VS Racing, booking Long Khoa Học, Hành trình di sản XCVN &amp; chụp ảnh KATINAT) và <strong>2025</strong> (TalkShow/Gameshow JinPro, video viral <strong>387.9K view</strong> Danny Dzuy, Reels F&amp;B &amp; Thiết kế).</p>
-<div class="rtags"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Photoshop</span><span>Illustrator</span></div>
-<div class="racts"><button class="btn p" type="button" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=2" data-p="assets/showreel_poster.webp" data-t="Showreel Tổng Hợp 2025 – 2026 – Trương Anh Quân (Quân Cua)">▶ Phát Showreel ngay</button></div>
+<span class="rkick"><i></i>Xem nhanh dự án năm 2026 · 38 giây</span>
+<h3>Showreel 2026</h3>
+<p class="rdesc">Tuyển chọn những khung hình &amp; nhịp dựng nổi bật nhất trong năm <strong>2026</strong>: TVC VS Racing &amp; VS Pickleball, chuỗi Booking Long Khoa Học (Brushie, GoChek, Toshiba, Wilit), Hành trình di sản – Xin Chào Việt Nam, truyền thông Phòng CSGT Ninh Bình và bộ ảnh thương mại KATINAT.</p>
+<div class="rtags"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Lightroom</span><span>Photoshop</span></div>
+<div class="racts"><button class="btn p" type="button" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=3" data-p="assets/showreel_poster.webp?v=3" data-t="Showreel 2026 – Trương Anh Quân (Quân Cua)">▶ Phát Showreel ngay</button></div>
 </div>
 </article>
 <div class="tabs" id="tabs"></div>
@@ -835,7 +835,7 @@ $("work").addEventListener("click",e=>{
   const altLink=isReel
     ? `<a class="alt" href="assets/CV-Truong-Anh-Quan-Media-Designer.pdf" download>Tải CV chi tiết (PDF · 1 trang A4) ↓</a>`
     : `<a class="alt" href="${orig}" target="_blank" rel="noopener">${u?"Xem bản gốc trên "+(/tiktok/.test(u)?"TikTok":"Facebook"):"Xem bản gốc chất lượng cao trên Google Drive"} ↗</a>`;
-  $("vtag").textContent=isReel?"SHOWREEL 2025–2026":"NOW PLAYING";
+  $("vtag").textContent=isReel?"SHOWREEL 2026":"NOW PLAYING";
   $("vtitle").textContent=b.dataset.t;
   const vb=dlg.querySelector(".vbox");
   vb.classList.remove("ready");
@@ -1148,7 +1148,7 @@ watchRv();
   if(!wrap||!btn||!head)return;
   const msgs=[
     "Chào bạn! Mình là Quân Cua 🦀",
-    "Xem nhanh Showreel 46 giây ở đầu mục Dự án nha 🎬",
+    "Xem nhanh Showreel 2026 (38 giây) ở đầu mục Dự án nha 🎬",
     "Rê chuột vào thẻ video để xem trước không tiếng ⚡",
     "Nhạc nền êm dịu, sóng Kỹ năng nhảy theo beat đấy 🎵",
     "Tải CV PDF 1 trang hoặc liên hệ hợp tác ở cuối trang nhé ✨"
