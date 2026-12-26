@@ -372,6 +372,60 @@ button.more:hover::after{transform:translateX(4px)}
 .skill:hover .wb.on{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 65%,transparent))}
 @keyframes waveIdle{0%,100%{transform:scaleY(calc(var(--bh,.55) * .68));opacity:.84}50%{transform:scaleY(calc(var(--bh,.55) * 1.05));opacity:1}}
 @media(max-width:720px){.mbtn{padding:0 11px;font-size:12.5px}.wave{gap:3px;height:30px}.skill-desc{font-size:12px}.skills-bar{margin-bottom:26px}}
+
+/* 6. Hover Video Preview, Scroll Timeline, Contact LED & Quân Cua Mascot */
+.mbtn.wait{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));animation:musicNudge 2.4s ease-in-out infinite}
+@keyframes musicNudge{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 35%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+.card .cover video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .32s ease;z-index:1;pointer-events:none}
+.card.previewing .cover video.pv{opacity:1}
+.card.previewing .play{opacity:.82;transform:translate(-50%,-50%) scale(.88)}
+.card .pv-dot{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(20,10,20,.78);border:1px solid rgba(255,143,192,.55);color:#ffcae1;font:700 10px "SVN-Gilroy",sans-serif;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px);opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.card .pv-dot i{width:6px;height:6px;border-radius:50%;background:#ff4d94;box-shadow:0 0 8px #ff4d94;animation:vRec 1.1s ease-in-out infinite}
+.card.previewing .pv-dot{opacity:1;transform:none}
+
+.tl{position:relative}
+.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--tlp,0%);background:linear-gradient(180deg,var(--acc),var(--acc2));box-shadow:0 0 12px color-mix(in srgb,var(--acc) 75%,transparent);border-radius:2px;pointer-events:none;transition:height .14s linear}
+.tl li.lit::before{background:var(--acc);border-color:var(--acc2);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 26%,transparent),0 0 14px color-mix(in srgb,var(--acc) 72%,transparent);transform:scale(1.12)}
+
+.pillar{position:relative;overflow:hidden}
+@media(hover:hover) and (pointer:fine){
+  .pillar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .28s ease;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc2) 18%,transparent),transparent 65%)}
+  .pillar:hover::before{opacity:1}
+}
+
+#contact{position:relative}
+#contact .ct{position:relative;z-index:1}
+.ct-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ct-led{position:absolute;inset:0;pointer-events:none}
+.ct-led::before,.ct-led::after{content:"";position:absolute;border-radius:50%;filter:blur(76px)}
+.ct-led::before{width:420px;height:420px;left:-120px;bottom:-180px;background:color-mix(in srgb,var(--acc) 22%,transparent);animation:glowFloatA 15s ease-in-out infinite alternate}
+.ct-led::after{width:380px;height:380px;right:-100px;top:-150px;background:color-mix(in srgb,var(--acc2) 18%,transparent);animation:glowFloatB 18s ease-in-out infinite alternate}
+.ct-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--acc) 22%,transparent) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 30% 60%,#000 10%,transparent 78%);mask-image:radial-gradient(ellipse 75% 80% at 30% 60%,#000 10%,transparent 78%);opacity:.42}
+
+.mascot{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;margin:0 0 14px;z-index:2;user-select:none}
+.mc-btn{position:relative;width:78px;height:84px;padding:0;border:0;background:none;cursor:pointer;display:block;transition:transform .22s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 10px 20px color-mix(in srgb,var(--ink) 18%,transparent))}
+.mc-btn:hover{transform:translateY(-4px) scale(1.05)}
+.mc-btn:active{transform:scale(.95)}
+.mc-svg{width:100%;height:100%;overflow:visible;display:block}
+.mc-blink{transform-box:fill-box;transform-origin:center;animation:mcBlink 4.6s ease-in-out infinite}
+@keyframes mcBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.mc-claw-l{transform-box:fill-box;transform-origin:90% 80%;transition:transform .2s ease}
+.mc-claw-r{transform-box:fill-box;transform-origin:10% 80%;transition:transform .2s ease}
+.mascot.wave .mc-claw-l{animation:mcWaveL .55s ease-in-out 2}
+.mascot.wave .mc-claw-r{animation:mcWaveR .55s ease-in-out 2}
+@keyframes mcWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes mcWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+.mc-notes{opacity:0;transition:opacity .3s ease;pointer-events:none}
+.mascot.jamming .mc-notes{opacity:1}
+.mc-n1{animation:mcFloatNote 2.1s ease-in-out infinite}
+.mc-n2{animation:mcFloatNote 2.1s ease-in-out .9s infinite}
+@keyframes mcFloatNote{0%{opacity:0;transform:translateY(6px) scale(.8)}35%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1.1)}}
+.mc-bub{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:215px;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--panel);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--ink);font:600 12.5px/1.4 "NANG Mont",sans-serif;box-shadow:0 12px 28px color-mix(in srgb,var(--ink) 18%,transparent);opacity:0;transform:translateY(6px) scale(.94);pointer-events:none;transition:opacity .24s ease,transform .24s cubic-bezier(.16,1,.3,1)}
+.mascot.say .mc-bub{opacity:1;transform:none}
+@media(min-width:1180px){
+  .mascot{position:fixed;left:16px;bottom:16px;margin:0;z-index:45}
+  .mc-btn{width:86px;height:92px}
+}
 </style>
 </head>
 <body>
@@ -438,9 +492,76 @@ button.more:hover::after{transform:translateX(4px)}
 <div class="skills" id="skillList"></div>
 </div></section>
 
-<section id="contact"><div class="wrap">
+<section id="contact">
+<div class="ct-bg" aria-hidden="true"><div class="ct-led"></div><div class="ct-dots"></div></div>
+<div class="wrap">
+<div class="mascot" id="mascot">
+<div class="mc-bub" id="mcBub" aria-live="polite">Chào bạn! Mình là Quân Cua 🦀</div>
+<button class="mc-btn" id="mcBtn" type="button" aria-label="Mascot Quân Cua đội mũ cua — bấm để tương tác">
+<svg class="mc-svg" viewBox="0 0 120 128" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="mcCrabG" x1="30" y1="16" x2="90" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff6ca8"/><stop offset="100%" stop-color="#d6246e"/></linearGradient>
+<linearGradient id="mcShirtG" x1="28" y1="88" x2="92" y2="122" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f7a8c2"/><stop offset="100%" stop-color="#e480a4"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="122" rx="30" ry="5" fill="rgba(214,36,110,.26)"/>
+<g id="mcBody">
+<path d="M27 118 C27 97, 39 87, 60 87 C81 87, 93 97, 93 118 C93 121, 89 123, 84 123 L36 123 C31 123, 27 121, 27 118 Z" fill="url(#mcShirtG)" stroke="#2b1626" stroke-width="2.4"/>
+<path d="M32 103 L37 118 M37 101 L41 118 M88 103 L83 118 M83 101 L79 118" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+<path d="M47 88 Q60 98 73 88" fill="none" stroke="#3c3448" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="52" cy="94" r="1.7" fill="#fff"/><circle cx="56" cy="96" r="1.7" fill="#3c3448"/><circle cx="60" cy="96.8" r="1.9" fill="#fff"/><circle cx="64" cy="96" r="1.7" fill="#3c3448"/><circle cx="68" cy="94" r="1.7" fill="#fff"/>
+<rect x="53" y="79" width="14" height="12" rx="6" fill="#ecc0a2"/>
+</g>
+<g id="mcHead">
+<g class="mc-notes"><text x="14" y="20" fill="#ff8fc0" font-size="13" font-weight="800" class="mc-n1">♪</text><text x="98" y="16" fill="#ff8fc0" font-size="11" font-weight="800" class="mc-n2">♫</text></g>
+<circle cx="31" cy="64" r="6.5" fill="#f3c5a6" stroke="#2b1626" stroke-width="2.2"/>
+<circle cx="89" cy="64" r="6.5" fill="#f3c5a6" stroke="#2b1626" stroke-width="2.2"/>
+<circle cx="91.5" cy="70" r="2.6" fill="none" stroke="#ffdfed" stroke-width="1.5"/>
+<ellipse cx="60" cy="62" rx="28" ry="26" fill="#f7cfb4" stroke="#2b1626" stroke-width="2.4"/>
+<ellipse cx="42" cy="69" rx="5" ry="2.8" fill="#ff8fc0" opacity=".38"/>
+<ellipse cx="78" cy="69" rx="5" ry="2.8" fill="#ff8fc0" opacity=".38"/>
+<path d="M33 52 C35 39, 48 36, 60 36 C72 36, 85 39, 87 52 C80 46, 72 45, 65 48 C58 44, 48 45, 33 52 Z" fill="#1e1522"/>
+<g class="mc-blink">
+<ellipse cx="48" cy="60" rx="4.4" ry="4.6" fill="#fff"/>
+<ellipse cx="72" cy="60" rx="4.4" ry="4.6" fill="#fff"/>
+<g id="mcEyes">
+<circle cx="48.5" cy="60.2" r="2.6" fill="#1c1120"/>
+<circle cx="72.5" cy="60.2" r="2.6" fill="#1c1120"/>
+<circle cx="49.5" cy="59" r="1" fill="#fff"/>
+<circle cx="73.5" cy="59" r="1" fill="#fff"/>
+</g>
+</g>
+<rect x="36.5" y="52" width="21" height="15.5" rx="5" fill="rgba(255,255,255,.12)" stroke="#1a111d" stroke-width="2.6"/>
+<rect x="62.5" y="52" width="21" height="15.5" rx="5" fill="rgba(255,255,255,.12)" stroke="#1a111d" stroke-width="2.6"/>
+<path d="M57.5 59 Q60 57.5 62.5 59" stroke="#1a111d" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M33 58 L36.5 58 M83.5 58 L87 58" stroke="#1a111d" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M54.5 74.5 Q60 79.2 65.5 74.5" stroke="#6c393c" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<g id="mcHat">
+<g class="mc-claw-l" id="mcClawL">
+<path d="M29 36 C19 32, 13 24, 17 17 C20 20, 23 21, 26 19 C26 24, 24 27, 29 30" fill="url(#mcCrabG)" stroke="#2b1626" stroke-width="2.2" stroke-linejoin="round"/>
+</g>
+<g class="mc-claw-r" id="mcClawR">
+<path d="M91 36 C101 32, 107 24, 103 17 C100 20, 97 21, 94 19 C94 24, 96 27, 91 30" fill="url(#mcCrabG)" stroke="#2b1626" stroke-width="2.2" stroke-linejoin="round"/>
+</g>
+<path d="M46 25 L43 16 M74 25 L77 16" stroke="#d6246e" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="43" cy="14" r="5.5" fill="#fff" stroke="#2b1626" stroke-width="2.1"/>
+<circle cx="77" cy="14" r="5.5" fill="#fff" stroke="#2b1626" stroke-width="2.1"/>
+<g id="mcHatEyes">
+<circle cx="43.5" cy="14" r="2.4" fill="#1a0f19"/>
+<circle cx="77.5" cy="14" r="2.4" fill="#1a0f19"/>
+<circle cx="44.3" cy="13" r=".9" fill="#fff"/>
+<circle cx="78.3" cy="13" r=".9" fill="#fff"/>
+</g>
+<path d="M29 44 C29 22, 91 22, 91 44 Z" fill="url(#mcCrabG)" stroke="#2b1626" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="60" cy="31" rx="14" ry="4.5" fill="rgba(255,255,255,.2)"/>
+<rect x="27" y="40" width="66" height="8.5" rx="4.2" fill="#ff9bc4" stroke="#2b1626" stroke-width="2.2"/>
+</g>
+</g>
+</svg>
+</button>
+</div>
 <div class="ct">
-<div><h2>Liên hệ công việc</h2>
+<div>
+<h2>Liên hệ công việc</h2>
 <p class="sub" id="contactText"></p></div>
 <div class="clist" id="links"></div>
 </div>
@@ -586,17 +707,19 @@ $("edu").innerHTML=D.edu.map(e=>`<li><time>${e[0]}</time><h3 class="sch">${e[3]?
 $("contactText").textContent=D.contactText;
 $("links").innerHTML=D.links.map(l=>`<a class="crow" href="${l[1]}"><span class="cl">${CI[l[0]]||""}<b>${l[0]}</b></span><span class="cv">${l[2]}</span><span class="ar" aria-hidden="true">↗</span></a>`).join("");
 $("foot").textContent="© "+new Date().getFullYear()+" "+full;
-let cur=D.cats[0],sub="";
+let cur=D.cats[0],sub="",stopHoverPreview=()=>{};
 function draw(){
   $("tabs").innerHTML=D.cats.map(c=>`<button class="tab" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
   const subs=D.subs[cur]||[];if(!subs.some(x=>x.n===sub))sub="";
   $("subtabs").innerHTML=subs.length?[{n:"Tất cả nhóm"},...subs].map(x=>`<button class="tab sm" aria-pressed="${x.n===sub||(!sub&&x.n==="Tất cả nhóm")}" data-s="${x.n==="Tất cả nhóm"?"":x.n}">${x.n}</button>`).join(""):"";
   const cd=subs.find(x=>x.n===sub),sd=$("subdesc");sd.innerHTML=cd?`${cd.d}${cd.ch?`<br><a class="chlink" href="${cd.ch}" target="_blank" rel="noopener">Xem kênh TikTok ${cd.chLabel||""} ↗</a>`:""}`:"";sd.hidden=!cd;if(cd){sd.style.animation="none";sd.offsetWidth;sd.style.animation=""}
+  stopHoverPreview();
   const list=D.projects.map((p,idx)=>({...p,_i:idx})).filter(p=>cur===D.cats[0]?p.feat:(p.co===cur&&(!sub||p.sub===sub)));
   $("projects").innerHTML=list.map((p,i)=>{
     const isG=Array.isArray(p.gallery)&&p.gallery.length>0;
     const mp4=p.vid&&p.img?"assets/videos/"+p.img.replace(/^assets\//,"").replace(/\.[^.]+$/,".mp4"):"";
     const badge=p.stat?`<span class="vstat">🔥 ${p.stat}</span>`:(isG?`<span class="vstat gcount"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg> ${p.gallery.length} ảnh</span>`:"");
+    const pvTag=!isG&&mp4?`<span class="pv-dot" aria-hidden="true"><i></i>Preview</span>`:"";
     const actBtn=isG
       ? `<button class="play gbtn" data-g="${p._i}" aria-label="Xem bộ ảnh ${p.t}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg></button>`
       : (p.vid?`<button class="play" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:"");
@@ -604,7 +727,7 @@ function draw(){
       ? `<button class="more" data-g="${p._i}">Xem bộ ảnh (${p.gallery.length})</button>`
       : (p.vid?`<button class="more" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}">Xem video</button>`:"");
     const imgPos=p.pos?` style="object-position:${p.pos}"`:"";
-    return `<article class="card pop" style="animation-delay:${Math.min(i,7)*42}ms"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy"${imgPos}>`:''}<span class="lbl">${p.c}</span>${badge}${actBtn}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${moreBtn}</div></article>`;
+    return `<article class="card pop"${!isG&&mp4?` data-pv="${mp4}" data-pos="${p.pos||''}"`:""} style="animation-delay:${Math.min(i,7)*42}ms"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy"${imgPos}>`:''}${pvTag}<span class="lbl">${p.c}</span>${badge}${actBtn}</div><div class="body"><small class="co">${p.co}</small><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${moreBtn}</div></article>`;
   }).join("");
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.c;sub="";draw()}});
@@ -656,6 +779,7 @@ $("projects").addEventListener("click",e=>{
     return;
   }
   const b=e.target.closest("[data-v]");if(!b)return;
+  stopHoverPreview();
   if(b.classList.contains("play")){b.classList.remove("burst");void b.offsetWidth;b.classList.add("burst")}
   pauseBgmForVideo();
   gItems=null;
@@ -697,12 +821,12 @@ $("theme").addEventListener("click",()=>{
   if(themeMeta)themeMeta.content=dark?"#fdf4f7":"#1a0f19";
 });
 
-/* Background Music (Auto-Play @ 22% Gain) & Real-Time Beat-Synced Waveforms */
-let beatEnergy=0;
+/* Background Music (Auto-Play @ 12% Gain) & Real-Time Beat-Synced Waveforms */
+let beatEnergy=0,bgmActive=false;
 (()=>{
-  const TARGET_GAIN=0.22; // ~40% of previous 0.55 level
+  const TARGET_GAIN=0.12; // -45% quieter than previous 0.22 for cozy ambient listening
   const mbtn=$("music"),mtxt=mbtn&&mbtn.querySelector(".mtxt"),meqBars=mbtn?[...mbtn.querySelectorAll(".meq i")]:[];
-  const bbtn=$("beatToggle"),btxt=$("beatTxt");
+  const bbtn=$("beatToggle"),btxt=$("beatTxt"),mascotEl=$("mascot");
   const waveEls=[...document.querySelectorAll(".wave")];
   const waveBars=waveEls.map(w=>[...w.querySelectorAll(".wb.on")].map(el=>({el,base:parseFloat(el.dataset.b)||.55})));
   const bgm=new Audio("assets/audio/bgm.mp3");
@@ -739,9 +863,11 @@ let beatEnergy=0;
   }
 
   function syncUI(on,live){
+    bgmActive=on;
     if(mbtn){
       mbtn.classList.toggle("on",on);
       mbtn.classList.toggle("live",Boolean(on&&live));
+      if(on||userMuted)mbtn.classList.remove("wait");
       mbtn.setAttribute("aria-pressed",String(on));
       mbtn.setAttribute("aria-label",on?"Tắt nhạc nền":"Bật nhạc nền");
     }
@@ -751,6 +877,7 @@ let beatEnergy=0;
       bbtn.setAttribute("aria-pressed",String(on));
     }
     if(btxt)btxt.textContent=on?"Đang đồng bộ theo beat nhạc":"Bật nhạc để sóng nhảy theo beat";
+    if(mascotEl)mascotEl.classList.toggle("jamming",on);
     waveEls.forEach(w=>w.classList.toggle("live",Boolean(on&&live)));
     if(!on){
       beatEnergy=0;
@@ -828,6 +955,7 @@ let beatEnergy=0;
       }catch(_){
         musicOn=false;
         syncUI(false,false);
+        if(isAuto&&!userMuted&&mbtn)mbtn.classList.add("wait");
         return false;
       }
     }else{
@@ -847,8 +975,7 @@ let beatEnergy=0;
 
   function cleanupUnlock(){
     removeEventListener("click",unlock,true);
-    removeEventListener("pointerdown",unlock,true);
-    removeEventListener("touchstart",unlock,true);
+    removeEventListener("touchend",unlock,true);
     removeEventListener("keydown",unlock,true);
   }
   function unlock(e){
@@ -858,9 +985,9 @@ let beatEnergy=0;
     unlocking=true;
     setMusic(true,false).finally(()=>{unlocking=false});
   }
+  // Arm genuine user-activation gestures (click / touchend / keydown) synchronously so nothing can race them
   addEventListener("click",unlock,{capture:true,passive:true});
-  addEventListener("pointerdown",unlock,{capture:true,passive:true});
-  addEventListener("touchstart",unlock,{capture:true,passive:true});
+  addEventListener("touchend",unlock,{capture:true,passive:true});
   addEventListener("keydown",unlock,{capture:true,passive:true});
   setMusic(true,true);
 
@@ -878,6 +1005,7 @@ let beatEnergy=0;
 const prog=$("prog"),hdr=document.querySelector("header.nav"),btt=$("btt");
 const navLinks=[...document.querySelectorAll("header.nav nav a")];
 const secs=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const tlLists=[...document.querySelectorAll(".tl")];
 const onScroll=()=>{
   const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   prog.style.width=(h>0?Math.min(100,y/h*100):0)+"%";
@@ -886,6 +1014,15 @@ const onScroll=()=>{
   let active="";
   for(const sec of secs){if(sec.getBoundingClientRect().top<=140)active="#"+sec.id}
   navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===active));
+  const lineY=innerHeight*.66;
+  for(const ul of tlLists){
+    const r=ul.getBoundingClientRect();
+    const pct=r.height>0?Math.max(0,Math.min(100,((lineY-r.top)/r.height)*100)):0;
+    ul.style.setProperty("--tlp",pct.toFixed(1)+"%");
+    ul.querySelectorAll("li:not(.nodot)").forEach(li=>{
+      li.classList.toggle("lit",li.getBoundingClientRect().top<=lineY-8);
+    });
+  }
 };
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 btt.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
@@ -904,15 +1041,114 @@ watchRv();
     requestAnimationFrame(step);statIO.unobserve(el);
   }),{threshold:.3});
   statEls.forEach(el=>statIO.observe(el));
+
   if(matchMedia("(hover:hover) and (pointer:fine)").matches){
-    $("projects").addEventListener("pointermove",e=>{
-      const c=e.target.closest(".card");if(!c)return;
-      const r=c.getBoundingClientRect();
-      c.style.setProperty("--mx",(e.clientX-r.left)+"px");
-      c.style.setProperty("--my",(e.clientY-r.top)+"px");
+    const bindSpot=(box,sel)=>{
+      if(!box)return;
+      box.addEventListener("pointermove",e=>{
+        const c=e.target.closest(sel);if(!c)return;
+        const r=c.getBoundingClientRect();
+        c.style.setProperty("--mx",(e.clientX-r.left)+"px");
+        c.style.setProperty("--my",(e.clientY-r.top)+"px");
+      });
+    };
+    bindSpot($("projects"),".card");
+    bindSpot($("pillars"),".pillar");
+
+    /* Desktop Hover Silent Video Preview */
+    let pvTimer=0,pvCard=null,pvVid=null;
+    stopHoverPreview=()=>{
+      clearTimeout(pvTimer);pvTimer=0;
+      if(pvCard){pvCard.classList.remove("previewing");pvCard=null}
+      if(pvVid){try{pvVid.pause();pvVid.removeAttribute("src");pvVid.load()}catch(_){}pvVid.remove();pvVid=null}
+    };
+    const projBox=$("projects");
+    projBox.addEventListener("pointerover",e=>{
+      const card=e.target.closest(".card[data-pv]");
+      if(!card||card===pvCard)return;
+      stopHoverPreview();
+      pvCard=card;
+      pvTimer=setTimeout(()=>{
+        if(pvCard!==card||dlg.open)return;
+        const cov=card.querySelector(".cover");if(!cov)return;
+        const v=document.createElement("video");
+        v.className="pv";v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";
+        if(card.dataset.pos)v.style.objectPosition=card.dataset.pos;
+        v.src=card.dataset.pv;
+        v.addEventListener("playing",()=>{if(pvCard===card)card.classList.add("previewing")},{once:true});
+        cov.appendChild(v);
+        pvVid=v;
+        const p=v.play();if(p&&p.catch)p.catch(()=>{});
+      },220);
     });
+    projBox.addEventListener("pointerout",e=>{
+      if(!pvCard)return;
+      if(e.relatedTarget&&pvCard.contains(e.relatedTarget))return;
+      stopHoverPreview();
+    });
+    projBox.addEventListener("pointerleave",stopHoverPreview);
   }
 }
+
+/* Interactive Cursor-Tracking & Beat-Bobbing Quân Cua Mascot */
+(()=>{
+  const wrap=$("mascot"),btn=$("mcBtn"),bub=$("mcBub");
+  const head=$("mcHead"),eyes=$("mcEyes"),hatEyes=$("mcHatEyes"),clawL=$("mcClawL"),clawR=$("mcClawR");
+  if(!wrap||!btn||!head)return;
+  const msgs=[
+    "Chào bạn! Mình là Quân Cua 🦀",
+    "Rê chuột vào thẻ video để xem preview nha 🎬",
+    "Bấm 1 chạm là video tự phát liền luôn ⚡",
+    "Nhạc nền chill không bro? Sóng nhảy theo beat đó 🎵",
+    "Cần quay dựng hay thiết kế thì hú mình nhé ✨"
+  ];
+  let mi=0,sayT=0,waveT=0,tx=0,ty=0,cx=0,cy=0,raf=0,lastMove=0;
+
+  function tick(){
+    const now=performance.now();
+    const bob=bgmActive?Math.sin(now*.009)*1.2+beatEnergy*4.8:Math.sin(now*.0022)*.8;
+    cx+=(tx-cx)*.14;
+    cy+=(ty-cy)*.14;
+    const rot=(cx*9.5).toFixed(2);
+    const hx=(cx*3.2).toFixed(2),hy=(cy*2.4+bob).toFixed(2);
+    head.style.transform=`translate(${hx}px,${hy}px) rotate(${rot}deg)`;
+    head.style.transformOrigin="60px 80px";
+    if(eyes)eyes.style.transform=`translate(${(cx*2.6).toFixed(2)}px,${(cy*1.9).toFixed(2)}px)`;
+    if(hatEyes)hatEyes.style.transform=`translate(${(cx*2.3).toFixed(2)}px,${(cy*1.7).toFixed(2)}px)`;
+    if(bgmActive&&clawL&&clawR&&!wrap.classList.contains("wave")){
+      const cw=(beatEnergy*14).toFixed(1);
+      clawL.style.transform=`rotate(-${cw}deg)`;
+      clawR.style.transform=`rotate(${cw}deg)`;
+    }else if(!wrap.classList.contains("wave")&&clawL&&clawR){
+      clawL.style.transform="";clawR.style.transform="";
+    }
+    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||(now-lastMove<1800)||bgmActive;
+    if(moving){raf=requestAnimationFrame(tick)}else{raf=0}
+  }
+  function wake(){if(!raf)raf=requestAnimationFrame(tick)}
+
+  addEventListener("pointermove",e=>{
+    const r=btn.getBoundingClientRect();
+    if(!r.width)return;
+    const mx=r.left+r.width/2,my=r.top+r.height*.46;
+    const dx=(e.clientX-mx)/Math.max(260,innerWidth*.45);
+    const dy=(e.clientY-my)/Math.max(220,innerHeight*.45);
+    tx=Math.max(-1,Math.min(1,dx));
+    ty=Math.max(-1,Math.min(1,dy));
+    lastMove=performance.now();
+    wake();
+  },{passive:true});
+
+  new MutationObserver(()=>{if(wrap.classList.contains("jamming"))wake()}).observe(wrap,{attributes:true,attributeFilter:["class"]});
+
+  btn.addEventListener("click",()=>{
+    if(bub)bub.textContent=msgs[mi++%msgs.length];
+    wrap.classList.add("say");
+    wrap.classList.remove("wave");void wrap.offsetWidth;wrap.classList.add("wave");
+    clearTimeout(sayT);sayT=setTimeout(()=>wrap.classList.remove("say"),3200);
+    clearTimeout(waveT);waveT=setTimeout(()=>wrap.classList.remove("wave"),1200);
+  });
+})();
 
 /* Hero Visual LED Canvas Engine */
 (()=>{
