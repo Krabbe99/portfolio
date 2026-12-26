@@ -36,8 +36,8 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0f19;--panel:#261624;--ink:#fbeef4;--mute:#c9a8ba;--line:#45293f;--acc:#ff8fc0;--acc2:#ff9bc4;--accink:#1a0f19}}
 :root[data-theme="dark"]{--bg:#1a0f19;--panel:#261624;--ink:#fbeef4;--mute:#c9a8ba;--line:#45293f;--acc:#ff8fc0;--acc2:#ff9bc4;--accink:#1a0f19}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "NANG Mont",system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);background:var(--bg);transition:background-color .25s ease}
+body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.65 "NANG Mont",system-ui,sans-serif}
 h1,h2,h3{font-family:"SVN-Gilroy","NANG Mont",sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
@@ -492,9 +492,28 @@ button.more:hover::after{transform:translateX(4px)}
   .project-detail{padding:12px 16px 16px;font-size:13.5px}
 }
 @media(max-width:400px){.cv{font-size:14px}}
+
+/* 8. Full-Page Visual LED Stage & Frosted Glass Surfaces */
+.page-led-stage{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.page-led{position:absolute;inset:0;width:100%;height:100%;display:block}
+.page-led-dots{position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--acc) 22%,transparent) 1px,transparent 1px);background-size:26px 26px;opacity:.32}
+:root[data-theme="light"] .page-led-dots{opacity:.22}
+header.nav{background:color-mix(in srgb,var(--bg) 76%,transparent)}
+section{border-top-color:color-mix(in srgb,var(--acc) 18%,var(--line))}
+#about,#skills{background:color-mix(in srgb,var(--panel) 30%,transparent)}
+:root[data-theme="light"] #about,:root[data-theme="light"] #skills{background:color-mix(in srgb,var(--panel) 44%,transparent)}
+.card{background:color-mix(in srgb,var(--panel) 84%,transparent)}
+.reel{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 13%,color-mix(in srgb,var(--panel) 84%,transparent)),color-mix(in srgb,var(--panel) 86%,transparent));backdrop-filter:blur(10px)}
+.sgroup,.pillar,.subdesc{background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(8px)}
+.tab,.beat-pill,.avail{background:color-mix(in srgb,var(--panel) 82%,transparent)}
+.tab[aria-pressed="true"]{background:var(--ink)}
+.tab.sm[aria-pressed="true"]{background:var(--acc)}
+.id-card{background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(12px)}
+footer{border-top:1px solid color-mix(in srgb,var(--acc) 14%,var(--line));background:color-mix(in srgb,var(--bg) 45%,transparent)}
 </style>
 </head>
 <body>
+<div class="page-led-stage" aria-hidden="true"><canvas id="pageLed" class="page-led"></canvas><div class="page-led-dots"></div></div>
 <header class="nav"><div class="wrap">
 <a class="logo" href="#top" id="logo"></a>
 <nav><a href="#work">Dự án</a><a href="#about">Về tôi</a><a href="#exp">Kinh nghiệm</a><a href="#skills">Kỹ năng</a><a href="#contact">Liên hệ</a></nav>
@@ -506,8 +525,6 @@ button.more:hover::after{transform:translateX(4px)}
 
 <main id="top">
 <div class="hero-shell">
-<canvas id="heroLed" class="hero-led" aria-hidden="true"></canvas>
-<div class="hero-dots" aria-hidden="true"></div>
 <div class="wrap hero">
 <div class="hero-grid">
 <div class="hero-copy">
@@ -575,7 +592,6 @@ button.more:hover::after{transform:translateX(4px)}
 </div></section>
 
 <section id="contact">
-<div class="ct-bg" aria-hidden="true"><div class="ct-led"></div><div class="ct-dots"></div></div>
 <div class="wrap">
 <div class="mascot" id="mascot">
 <div class="mc-bub" id="mcBub" aria-live="polite">Chào bạn! Mình là Quân Cua 🦀</div>
@@ -1327,86 +1343,103 @@ watchRv();
   });
 })();
 
-/* Hero Visual LED Canvas Engine */
+/* Full-Page Visual LED Canvas Engine (Scroll-Reactive & Beat-Reactive) */
 (()=>{
-  const cv=$("heroLed");if(!cv)return;
+  const cv=$("pageLed");if(!cv)return;
   const ctx=cv.getContext("2d");if(!ctx)return;
-  const reduced=false;
-  let W=0,H=0,raf=0,visible=true;
+  let W=0,H=0,raf=0,running=!document.hidden,sy=scrollY;
   const orbs=[
-    {cx:.78,cy:.24,rx:.24,ry:.22,sx:.00055,sy:.00043,ph:0,r:.42,cLight:"rgba(255,130,185,0.44)",cDark:"rgba(255,95,165,0.30)"},
-    {cx:.22,cy:.78,rx:.26,ry:.22,sx:.00046,sy:.00060,ph:1.9,r:.40,cLight:"rgba(214,36,110,0.24)",cDark:"rgba(181,23,158,0.28)"},
-    {cx:.54,cy:.48,rx:.32,ry:.28,sx:.00068,sy:.00051,ph:3.7,r:.34,cLight:"rgba(255,168,208,0.40)",cDark:"rgba(255,143,192,0.22)"},
-    {cx:.84,cy:.74,rx:.22,ry:.24,sx:.00052,sy:.00066,ph:5.1,r:.30,cLight:"rgba(247,37,133,0.18)",cDark:"rgba(214,36,110,0.24)"}
+    {cx:.80,cy:.22,rx:.24,ry:.22,sx:.00050,sy:.00040,ph:0,r:.46,pr:.09,cLight:"rgba(255,126,184,0.36)",cDark:"rgba(255,95,165,0.30)"},
+    {cx:.18,cy:.78,rx:.26,ry:.22,sx:.00042,sy:.00056,ph:1.9,r:.44,pr:-.07,cLight:"rgba(214,36,110,0.20)",cDark:"rgba(181,23,158,0.28)"},
+    {cx:.54,cy:.48,rx:.32,ry:.26,sx:.00062,sy:.00048,ph:3.7,r:.38,pr:.06,cLight:"rgba(255,168,208,0.34)",cDark:"rgba(255,143,192,0.22)"},
+    {cx:.84,cy:.76,rx:.22,ry:.24,sx:.00048,sy:.00062,ph:5.1,r:.34,pr:-.08,cLight:"rgba(247,37,133,0.16)",cDark:"rgba(214,36,110,0.25)"}
   ];
   function resize(){
-    const rect=cv.parentElement.getBoundingClientRect();
     const dpr=Math.min(devicePixelRatio||1,1.5);
-    W=Math.max(1,Math.floor(rect.width));H=Math.max(1,Math.floor(rect.height));
+    W=Math.max(1,Math.floor(innerWidth));H=Math.max(1,Math.floor(innerHeight));
     cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    if(reduced)render(0);
   }
   function isDark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
   function render(t){
     ctx.clearRect(0,0,W,H);
-    const dark=isDark(),base=Math.max(W,H),pulse=1+beatEnergy*.14;
+    sy+=(scrollY-sy)*.1;
+    const dark=isDark(),base=Math.max(W,H),pulse=1+beatEnergy*.16,sp=sy*.0012;
     const pts=[];
-    // Flowing pink LED orbs
+    // Flowing pink/magenta LED orbs with smooth scroll parallax
     for(const o of orbs){
-      const x=(o.cx+Math.sin(t*o.sx+o.ph)*o.rx)*W;
-      const y=(o.cy+Math.cos(t*o.sy+o.ph*1.3)*o.ry)*H;
+      const x=(o.cx+Math.sin(t*o.sx+o.ph+sp*o.pr*6)*o.rx)*W;
+      const y=(o.cy+Math.cos(t*o.sy+o.ph*1.3+sp*o.pr*8)*o.ry)*H;
       const rad=base*o.r*pulse;
-      pts.push({x,y,rad});
+      pts.push({x,y,r2:rad*.74,inv:1/(rad*.74)});
       const g=ctx.createRadialGradient(x,y,0,x,y,rad);
       g.addColorStop(0,dark?o.cDark:o.cLight);
-      g.addColorStop(0.55,dark?"rgba(214,36,110,0.08)":"rgba(255,155,196,0.12)");
+      g.addColorStop(0.55,dark?"rgba(214,36,110,0.09)":"rgba(255,155,196,0.11)");
       g.addColorStop(1,"rgba(255,155,196,0)");
       ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     }
-    // Sweeping visual LED light ribbons
+    // Sweeping concert-stage Visual LED ribbons
     ctx.save();
-    for(let k=0;k<2;k++){
+    const ribCfg=[
+      {y:.28,a:.10,spd:.00078,w:46,dc:"rgba(255,120,185,0.085)",lc:"rgba(255,125,182,0.14)",k:0},
+      {y:.66,a:.09,spd:-.00062,w:32,dc:"rgba(181,23,158,0.085)",lc:"rgba(214,36,110,0.075)",k:2.1},
+      {y:.48,a:.07,spd:.00095,w:10,dc:"rgba(255,175,215,0.09)",lc:"rgba(214,36,110,0.08)",k:4.2}
+    ];
+    for(const rb of ribCfg){
       ctx.beginPath();
-      const yBase=H*(k===0?.34:.72),amp=H*(k===0?.11:.09)*(1+beatEnergy*.18),spd=k===0?.00085:-.00068;
+      const yBase=H*rb.y+Math.sin(sp*1.4+rb.k)*H*.06;
+      const amp=H*rb.a*(1+beatEnergy*.22);
       ctx.moveTo(0,yBase);
-      for(let x=0;x<=W;x+=48){
-        const y=yBase+Math.sin(x*.0045+t*spd+k*2.1)*amp+Math.cos(x*.0022-t*spd*.7)*(amp*.45);
+      for(let x=0;x<=W+48;x+=48){
+        const y=yBase+Math.sin(x*.0042+t*rb.spd+rb.k+sp)*amp+Math.cos(x*.0021-t*rb.spd*.7-sp*.6)*(amp*.45);
         ctx.lineTo(x,y);
       }
-      ctx.lineWidth=k===0?42:28;
-      ctx.strokeStyle=dark?(k===0?"rgba(255,120,185,0.08)":"rgba(181,23,158,0.07)"):(k===0?"rgba(255,125,182,0.16)":"rgba(214,36,110,0.08)");
+      ctx.lineWidth=rb.w;
+      ctx.strokeStyle=dark?rb.dc:rb.lc;
       ctx.lineCap="round";ctx.stroke();
     }
     ctx.restore();
-    // Subtle LED pixel matrix that lights up as pink waves pass over
-    const step=W<600?28:26;
+    // Fast 4-bucket batched LED pixel matrix with subtle scroll drift
+    const step=W<600?30:26;
+    const yShift=-((sy*.16)%step);
+    const buckets=[[],[],[],[]];
     for(let x=step/2;x<W;x+=step){
-      for(let y=step/2;y<H;y+=step){
+      for(let y=step/2+yShift;y<H+step;y+=step){
+        if(y<0)continue;
         let e=0;
         for(let i=0;i<pts.length;i++){
-          const dx=x-pts[i].x,dy=y-pts[i].y,r2=pts[i].rad*.72;
-          const d2=dx*dx+dy*dy;
-          if(d2<r2*r2)e+=(1-Math.sqrt(d2)/r2);
+          const p=pts[i],dx=x-p.x,dy=y-p.y,d2=dx*dx+dy*dy;
+          if(d2<p.r2*p.r2)e+=(1-Math.sqrt(d2)*p.inv);
         }
-        if(e>.18){
-          const a=Math.min(.62,e*((dark?.34:.28)+beatEnergy*.16));
-          ctx.fillStyle=dark?`rgba(255,160,205,${a.toFixed(2)})`:`rgba(214,36,110,${a.toFixed(2)})`;
-          ctx.beginPath();ctx.arc(x,y,1.1+Math.min(1.1,e*.9),0,6.283);ctx.fill();
+        if(e>.16){
+          const bi=e>.95?3:e>.62?2:e>.36?1:0;
+          buckets[bi].push(x,y,1.1+Math.min(1.15,e*.85));
         }
       }
     }
+    const alphas=dark?[.12,.22,.36,.52]:[.09,.16,.24,.34];
+    const boost=1+beatEnergy*.35;
+    for(let bi=0;bi<4;bi++){
+      const arr=buckets[bi];if(!arr.length)continue;
+      const a=Math.min(.68,alphas[bi]*boost);
+      ctx.fillStyle=dark?`rgba(255,158,204,${a.toFixed(2)})`:`rgba(214,36,110,${a.toFixed(2)})`;
+      ctx.beginPath();
+      for(let i=0;i<arr.length;i+=3){
+        const x=arr[i],y=arr[i+1],r=arr[i+2];
+        ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.283);
+      }
+      ctx.fill();
+    }
   }
-  function loop(t){if(!visible)return;render(t);raf=requestAnimationFrame(loop)}
+  function loop(t){if(!running)return;render(t);raf=requestAnimationFrame(loop)}
   resize();
   addEventListener("resize",resize,{passive:true});
-  const obs=new IntersectionObserver(es=>{
-    visible=es[0].isIntersecting;
-    if(visible&&!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+  document.addEventListener("visibilitychange",()=>{
+    running=!document.hidden;
+    if(running){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
     else cancelAnimationFrame(raf);
-  },{threshold:0});
-  obs.observe(cv.parentElement);
-  if(!reduced)raf=requestAnimationFrame(loop);else render(0);
+  });
+  if(running)raf=requestAnimationFrame(loop);
 })();
 </script>
 </body>
