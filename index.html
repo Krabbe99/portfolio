@@ -1731,13 +1731,13 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
     // Swirl + Wind Flow Field tailored to Van Gogh's Starry Night / Starry Day spirals
     vec2 flowField(vec2 p, float asp, float nightMix){
       // Base sweeping sky wind current (left -> right undulating S-wave)
-      vec2 f=vec2(0.72, sin(p.x*6.2831*1.15 + p.y*2.4)*0.32);
+      vec2 f=vec2(0.95, sin(p.x*6.2831*1.15 + p.y*2.4)*0.42);
 
       // 1. Grand Central Spiral Vortex (iconic Starry Night blue-white curl)
       vec2 c1=mix(vec2(0.41,0.48), vec2(0.48,0.47), nightMix);
       vec2 d1=p-c1; d1.x*=asp;
       float r1=length(d1)+0.001;
-      float w1=exp(-(r1*r1)/0.048)*1.75;
+      float w1=exp(-(r1*r1)/0.056)*2.45;
       vec2 t1=vec2(-d1.y, d1.x)/r1;
       t1.x/=asp;
       f+=t1*w1;
@@ -1746,7 +1746,7 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       vec2 c2=mix(vec2(0.58,0.63), vec2(0.69,0.58), nightMix);
       vec2 d2=p-c2; d2.x*=asp;
       float r2=length(d2)+0.001;
-      float w2=exp(-(r2*r2)/0.026)*1.45;
+      float w2=exp(-(r2*r2)/0.032)*2.05;
       vec2 t2=vec2(d2.y, -d2.x)/r2;
       t2.x/=asp;
       f+=t2*w2;
@@ -1755,7 +1755,7 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       vec2 c3=mix(vec2(0.63,0.22), vec2(0.89,0.24), nightMix);
       vec2 d3=p-c3; d3.x*=asp;
       float r3=length(d3)+0.001;
-      float w3=exp(-(r3*r3)/0.032)*1.35;
+      float w3=exp(-(r3*r3)/0.038)*1.85;
       vec2 t3=vec2(-d3.y, d3.x)/r3;
       t3.x/=asp;
       f+=t3*w3;
@@ -1764,7 +1764,7 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       vec2 c4=vec2(0.14,0.20);
       vec2 d4=p-c4; d4.x*=asp;
       float r4=length(d4)+0.001;
-      float w4=exp(-(r4*r4)/0.020)*1.15;
+      float w4=exp(-(r4*r4)/0.025)*1.55;
       vec2 t4=vec2(-d4.y, d4.x)/r4;
       t4.x/=asp;
       f+=t4*w4;
@@ -1773,7 +1773,7 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       vec2 c5=vec2(0.88,0.46);
       vec2 d5=p-c5; d5.x*=asp;
       float r5=length(d5)+0.001;
-      float w5=exp(-(r5*r5)/0.024)*1.05;
+      float w5=exp(-(r5*r5)/0.028)*1.45;
       vec2 t5=vec2(d5.y, -d5.x)/r5;
       t5.x/=asp;
       f+=t5*w5;
@@ -1788,8 +1788,8 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       float w=abs(2.0*p0-1.0);
       // Organic micro-ripple along paint ridges
       vec2 rip=vec2(
-        sin(uv.y*16.0 - uTime*1.35)*0.0018,
-        cos(uv.x*14.0 + uTime*1.15)*0.0018
+        sin(uv.y*16.0 - uTime*1.85)*0.0032,
+        cos(uv.x*14.0 + uTime*1.55)*0.0032
       );
       vec2 uv0=clamp(uv - f*(p0-0.5)*strength + rip, 0.003, 0.997);
       vec2 uv1=clamp(uv - f*(p1-0.5)*strength - rip, 0.003, 0.997);
@@ -1801,9 +1801,9 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       vec2 uvD=coverUv(vUv, uDayAspect.x/uDayAspect.y, vpAsp);
       vec2 uvN=coverUv(vUv, uNightAspect.x/uNightAspect.y, vpAsp);
 
-      float speed=0.22 + uBeat*0.08;
+      float speed=0.34 + uBeat*0.12;
       float tFlow=uTime*speed;
-      float strength=0.072 + uBeat*0.018;
+      float strength=0.125 + uBeat*0.025;
 
       vec2 fD=flowField(uvD, vpAsp, 0.0);
       vec2 fN=flowField(uvN, vpAsp, 1.0);
