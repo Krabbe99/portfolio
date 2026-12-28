@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>Portfolio – Trương Anh Quân</title>
 <meta name="claude:search" content="Trang portfolio của Trương Anh Quân, media designer chuyên dựng video và thiết kế đồ họa, dùng để gửi nhà tuyển dụng và khách hàng. Có phần giới thiệu, công cụ, dự án lọc theo nhóm, kinh nghiệm và liên hệ. Giao diện sáng/tối, xem tốt trên điện thoại. Giống một trang CV online hoặc personal website.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071626">
+<meta name="theme-color" content="#eaf6fb">
 <meta name="description" content="Portfolio của Trương Anh Quân — Media Designer chuyên quay dựng video và thiết kế đồ họa. Tổng hợp các dự án tại Long Khoa Học, Xin Chào Việt Nam, Vivimoon, Ramen Mafia, Danny Dzuy.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071626'/%3E%3Cpath d='M17 26c-6-4-7-12-2-15 2 3 5 5 9 4 0 3-2 6-5 7M47 26c6-4 7-12 2-15-2 3-5 5-9 4 0 3 2 6 5 7' fill='none' stroke='%23ff9276' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='38' rx='17' ry='13' fill='%23e63b48'/%3E%3Cellipse cx='32' cy='36' rx='14' ry='9.5' fill='%23ff8a6b' opacity='.38'/%3E%3Ccircle cx='25' cy='34' r='3' fill='%23071626'/%3E%3Ccircle cx='39' cy='34' r='3' fill='%23071626'/%3E%3Ccircle cx='26' cy='33' r='1' fill='%237beaf5'/%3E%3Ccircle cx='40' cy='33' r='1' fill='%237beaf5'/%3E%3Cpath d='M26 42c3 3 9 3 12 0' fill='none' stroke='%23071626' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M15 38l-6 4M16 44l-5 6M49 38l6 4M48 44l5 6' fill='none' stroke='%23ff9276' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -33,11 +33,11 @@
 @font-face{font-family:"NANG Mont";src:url("assets/fonts/NANGMont-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root{--bg:#eaf6fb;--panel:#fff;--ink:#0c2235;--mute:#466882;--line:#c4dfec;--acc:#0a7e9e;--acc2:#38d9e8;--coral:#e85d3f;--accink:#fff;--sand-top:#e8d7c0;--sand-deep:#d7c1a5;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071626;--panel:#0d2236;--ink:#eef7ff;--mute:#9ec0d8;--line:#1d3c56;--acc:#38d9e8;--acc2:#7beaf5;--coral:#ff7d5c;--accink:#061522;--sand-top:#172e42;--sand-deep:#0b1a29}}
 :root[data-theme="dark"]{--bg:#071626;--panel:#0d2236;--ink:#eef7ff;--mute:#9ec0d8;--line:#1d3c56;--acc:#38d9e8;--acc2:#7beaf5;--coral:#ff7d5c;--accink:#061522;--sand-top:#172e42;--sand-deep:#0b1a29}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);background:var(--bg);transition:background-color .25s ease}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);background:var(--bg);transition:background-color .65s ease}
 body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.65 "NANG Mont",system-ui,sans-serif}
+button,input,select,textarea{font-family:inherit}
 h1,h2,h3{font-family:"SVN-Gilroy","NANG Mont",sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
@@ -47,7 +47,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .logo{font:800 20px "SVN-Gilroy",sans-serif;text-decoration:none}
 .nav nav{display:flex;gap:18px;font-size:14px;font-weight:500;overflow-x:auto}
 .nav nav a{text-decoration:none;color:var(--mute);white-space:nowrap}.nav nav a:hover{color:var(--ink)}
-#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;width:36px;height:36px;cursor:pointer;font-size:16px;flex:none}
+#theme{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:0;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);color:var(--ink);border-radius:99px;width:36px;height:36px;cursor:pointer;overflow:hidden;flex:none}
 .hero{padding:72px 20px 56px}
 .avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:500}
 .pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.avail i{width:9px;height:9px;border-radius:50%;background:#1fa971;animation:pulse 2s infinite}
@@ -57,7 +57,8 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .hero .role{font:500 clamp(18px,3vw,26px)/1.3 "SVN-Gilroy",sans-serif;margin:0 0 16px}
 .hero p.lead{max-width:56ch;color:var(--mute);font-size:18px;margin:0 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font:600 15.5px/1.25 "NANG Mont",system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:transform .15s}
+.btn svg{flex:none;display:block}
 .btn:hover{transform:translateY(-2px)}
 .btn.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;margin-top:56px;border-top:1px solid var(--line)}
@@ -109,7 +110,8 @@ footer{padding:32px 0;color:var(--mute);font-size:14px;text-align:center}
 .card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .card .cover .lbl{position:absolute;left:12px;bottom:12px;font:600 12px "NANG Mont",sans-serif;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:99px;color:#fff}
 .cover:not(.has) .lbl{position:static;background:none;padding:0;font:800 26px "SVN-Gilroy",sans-serif}
-.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:var(--accink);font-size:22px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;padding:0;border-radius:50%;border:0;background:var(--acc);color:var(--accink);display:inline-flex;align-items:center;justify-content:center;line-height:1;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.play svg{display:block;flex:none}
 .card .co{color:var(--acc);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:pointer;font:600 14px "NANG Mont",sans-serif;color:var(--acc)}
 .vmodal{border:0;border-radius:16px;padding:0;background:#000;width:min(94vw,900px);max-height:92vh;overflow:hidden}
@@ -124,7 +126,7 @@ button.more{align-self:flex-start;background:none;border:0;padding:0;cursor:poin
 .chlink{display:inline-block;margin:6px 0 0;color:var(--acc);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.chlink:hover{text-decoration:underline}
 
 /* Visual polish */
-body,header.nav,section,.sgroup,.card,.tab{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+body,header.nav,section,.sgroup,.card,.tab{transition:background-color .55s ease,color .45s ease,border-color .45s ease}
 #prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));pointer-events:none;transition:width .08s linear}
 .hero-shell{position:relative;overflow:hidden}
 .hero-shell::before,.hero-shell::after{content:"";position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none;z-index:0}
@@ -139,21 +141,21 @@ body,header.nav,section,.sgroup,.card,.tab{transition:background-color .25s ease
 #about,#skills{background:color-mix(in srgb,var(--panel) 52%,var(--bg))}
 .photo{box-shadow:12px 12px 0 color-mix(in srgb,var(--acc) 18%,transparent),0 18px 36px color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .3s ease,box-shadow .3s ease}
 .photo:hover{transform:translateY(-4px);box-shadow:16px 16px 0 color-mix(in srgb,var(--acc) 26%,transparent),0 24px 44px color-mix(in srgb,var(--ink) 14%,transparent)}
-.sgroup{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background-color .25s ease}
+.sgroup{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background-color .45s ease}
 .sgroup:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line));box-shadow:0 12px 28px color-mix(in srgb,var(--acc) 10%,transparent)}
 .tab:hover{border-color:var(--acc);color:var(--acc)}
 .tab[aria-pressed="true"]:hover{color:var(--bg)}
 .tab.sm[aria-pressed="true"]:hover{color:var(--accink)}
-#theme{transition:transform .2s ease,border-color .2s ease}
-#theme:hover{border-color:var(--acc);transform:rotate(18deg)}
-.card{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease,background-color .25s ease}
+#theme{transition:border-color .25s ease,background-color .45s ease,box-shadow .25s ease}
+#theme:hover{border-color:var(--acc);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 28%,transparent)}
+.card{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease,background-color .45s ease}
 .card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 18px 38px color-mix(in srgb,var(--acc) 14%,transparent)}
 .card .cover img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .card:hover .cover img{transform:scale(1.05)}
 .card .cover.has::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,transparent 32%,transparent 58%,rgba(0,0,0,.58) 100%);pointer-events:none;z-index:1}
 .card .cover .lbl{z-index:2;backdrop-filter:blur(6px)}
 .card .cover .vstat{position:absolute;top:12px;right:12px;z-index:2;font:600 12px "NANG Mont",sans-serif;background:rgba(26,15,25,.72);color:#ffdfed;border:1px solid rgba(255,155,196,.42);padding:3px 10px;border-radius:99px;backdrop-filter:blur(6px)}
-.play{z-index:2;padding-left:3px;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .2s ease}
+.play{z-index:2;padding:0;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .2s ease}
 .card:hover .play,.play:hover{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 28%,transparent),0 8px 24px rgba(0,0,0,.4)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -320,7 +322,7 @@ button.more:hover::after{transform:translateX(4px)}
 .pillar small{display:block;font:800 11px "SVN-Gilroy",sans-serif;letter-spacing:.1em;color:var(--acc);text-transform:uppercase;margin-bottom:4px}
 .pillar strong{display:block;font:700 16px "SVN-Gilroy","NANG Mont",sans-serif;color:var(--ink);margin-bottom:4px}
 .pillar p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
-.play.gbtn{padding-left:0;font-size:20px;background:rgba(26,15,25,.78);color:#ffcae1;border:1.5px solid rgba(255,155,196,.65);backdrop-filter:blur(6px)}
+.play.gbtn{padding:0;font-size:20px;background:rgba(26,15,25,.78);color:#ffcae1;border:1.5px solid rgba(255,155,196,.65);backdrop-filter:blur(6px)}
 .card:hover .play.gbtn,.play.gbtn:hover{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 .gstage{position:relative;background:#0a050c;display:flex;align-items:center;justify-content:center;min-height:320px;padding:18px 54px}
 .gstage img{display:block;max-width:100%;max-height:min(68vh,540px);width:auto;height:auto;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.55);animation:gFade .28s ease both}
@@ -542,44 +544,66 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 :root[data-theme="dark"] .mc-btn{filter:drop-shadow(0 0 1px rgba(56,217,232,.46)) drop-shadow(0 12px 22px rgba(10,126,158,.34))}
 :root[data-theme="dark"] .mc-btn:hover{filter:drop-shadow(0 0 2px rgba(123,234,245,.72)) drop-shadow(0 16px 26px rgba(56,217,232,.40))}
 
-/* Above-Sea Hero Sky, Sun, Drifting Clouds, Beach Island & Horizon Waves */
+/* Theme Toggle Rotating Sun/Moon Orb & Full-Page Circular Rise/Set Wipe */
+.th-orb{position:relative;width:20px;height:20px;display:block;transition:transform .95s cubic-bezier(.34,.08,.22,1)}
+.th-orb svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s ease,transform .95s cubic-bezier(.34,.08,.22,1)}
+.th-sun{color:#e68a1e;opacity:1;transform:scale(1) rotate(0deg)}
+.th-moon{color:#7beaf5;opacity:0;transform:scale(.45) rotate(-90deg)}
+:root[data-theme="dark"] .th-orb{transform:rotate(180deg)}
+:root[data-theme="dark"] .th-sun{opacity:0;transform:scale(.45) rotate(90deg)}
+:root[data-theme="dark"] .th-moon{opacity:1;transform:scale(1) rotate(-180deg)}
+
+.theme-wipe{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;will-change:clip-path,opacity}
+.theme-wipe.to-dark{background:radial-gradient(circle at 18% 68%,rgba(123,234,245,.28) 0%,rgba(28,46,77,.62) 26%,rgba(7,22,38,.78) 65%,rgba(4,12,24,.82) 100%);animation:celWipe 1.05s cubic-bezier(.22,.68,.18,1) forwards}
+.theme-wipe.to-light{background:radial-gradient(circle at 18% 68%,rgba(255,232,168,.54) 0%,rgba(255,196,136,.36) 28%,rgba(191,230,250,.56) 65%,rgba(234,246,251,.62) 100%);animation:celWipe 1.05s cubic-bezier(.22,.68,.18,1) forwards}
+@keyframes celWipe{
+  0%{clip-path:circle(0% at 14% 72%);opacity:.95}
+  58%{clip-path:circle(135% at 42% 48%);opacity:.72}
+  100%{clip-path:circle(165% at 50% 45%);opacity:0}
+}
+
+/* Above-Sea Hero Sky, Real-Time Sun & Moon Orbit, Drifting Clouds, Beach Island & Horizon Waves */
 .hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#8fd3f4 0%,#bfe6fa 42%,#e8f5fb 70%,#fde7d2 90%,#fccba9 100%)}
-:root[data-theme="dark"] .hero-shell{background:linear-gradient(180deg,#061124 0%,#0c1f3a 36%,#1a2e4d 64%,#3d324a 84%,#7a4648 96%,#9c584c 100%)}
-.hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.15)}
-.hero-shell .stat span{color:#294b66}
+.hero-sky-night{position:absolute;inset:0;background:linear-gradient(180deg,#061124 0%,#0c1f3a 36%,#1a2e4d 64%,#3d324a 84%,#7a4648 96%,#9c584c 100%);opacity:0;transition:opacity .85s ease;pointer-events:none;z-index:0}
+:root[data-theme="dark"] .hero-sky-night{opacity:1}
+.hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.15);transition:border-color .55s ease}
+.hero-shell .stat span{color:#294b66;transition:color .55s ease}
 :root[data-theme="dark"] .hero-shell .stats,:root[data-theme="dark"] .hero-shell .stat{border-color:rgba(255,222,200,.20)}
 :root[data-theme="dark"] .hero-shell .stat span{color:rgba(232,244,255,.86)}
 .hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.hero-stars{position:absolute;left:0;top:0;width:100%;height:54%;opacity:0;pointer-events:none}
-:root[data-theme="dark"] .hero-stars{opacity:.88}
+.hero-stars{position:absolute;left:0;top:0;width:100%;height:54%;opacity:0;transition:opacity .95s ease;pointer-events:none;z-index:1}
+:root[data-theme="dark"] .hero-stars{opacity:.90}
 
-/* Realistic Glowing Sun Disc + Atmospheric Corona */
-.hero-sun-wrap{position:absolute;left:56%;top:26px;width:120px;height:120px;transform:translateX(-50%);pointer-events:none;z-index:0}
-.hero-sun-corona{position:absolute;inset:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,196,.72) 0%,rgba(255,204,122,.36) 28%,rgba(255,156,96,.12) 56%,transparent 74%);animation:sunPulse 7s ease-in-out infinite alternate}
-.hero-sun-disc{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffef5 0%,#ffefad 42%,#ffbe6b 84%,#ff9b4a 100%);box-shadow:0 0 28px rgba(255,222,138,.88),0 0 72px rgba(255,176,94,.52)}
-:root[data-theme="dark"] .hero-sun-wrap{top:42px;left:57%}
-:root[data-theme="dark"] .hero-sun-corona{background:radial-gradient(circle,rgba(255,196,124,.58) 0%,rgba(255,126,84,.28) 34%,rgba(255,86,78,.10) 58%,transparent 74%)}
-:root[data-theme="dark"] .hero-sun-disc{width:76px;height:76px;margin:-38px 0 0 -38px;background:radial-gradient(circle at 42% 38%,#fff2cc 0%,#ffc478 38%,#ff8252 78%,#e84d46 100%);box-shadow:0 0 34px rgba(255,134,82,.78),0 0 88px rgba(255,92,72,.42)}
+/* Real-Time Orbiting Sun & Moon Celestial Bodies */
+.cel-body{position:absolute;left:0;top:0;width:82px;height:82px;margin:-41px 0 0 -41px;pointer-events:none;z-index:1;will-change:transform,opacity}
+.cel-corona{position:absolute;inset:-92px;border-radius:50%;animation:sunPulse 7s ease-in-out infinite alternate}
+.cel-sun .cel-corona{background:radial-gradient(circle,rgba(255,244,196,.74) 0%,rgba(255,204,122,.36) 28%,rgba(255,156,96,.12) 56%,transparent 74%)}
+.cel-sun-disc{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffef5 0%,#ffefad 42%,#ffbe6b 84%,#ff9b4a 100%);box-shadow:0 0 28px rgba(255,222,138,.88),0 0 72px rgba(255,176,94,.52)}
+.cel-sun.sunset .cel-sun-disc{background:radial-gradient(circle at 42% 38%,#fff2cc 0%,#ffc478 38%,#ff8252 78%,#e84d46 100%);box-shadow:0 0 34px rgba(255,134,82,.82),0 0 88px rgba(255,92,72,.44)}
+.cel-moon .cel-corona{background:radial-gradient(circle,rgba(216,244,255,.52) 0%,rgba(123,218,245,.24) 32%,rgba(72,156,214,.09) 56%,transparent 74%)}
+.cel-moon-disc{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#ffffff 0%,#e8f4fc 48%,#bdd6ea 86%,#96b6d2 100%);box-shadow:0 0 26px rgba(206,240,255,.78),0 0 68px rgba(108,210,245,.40);overflow:hidden}
+.cel-moon-disc svg{width:100%;height:100%;display:block;opacity:.42}
 @keyframes sunPulse{from{transform:scale(.96);opacity:.88}to{transform:scale(1.08);opacity:1}}
 
 /* Multi-Layer Drifting Volumetric Clouds */
-.sky-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cloud{position:absolute;left:0;will-change:transform;opacity:.84;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08))}
-:root[data-theme="dark"] .cloud{opacity:.42;filter:drop-shadow(0 8px 18px rgba(6,14,28,.28))}
+.sky-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.cloud{position:absolute;left:0;will-change:transform;opacity:.84;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08));transition:opacity .8s ease}
+:root[data-theme="dark"] .cloud{opacity:.40;filter:drop-shadow(0 8px 18px rgba(6,14,28,.28))}
+.cloud path{transition:fill .8s ease}
 .cloud .c-hi{fill:#ffffff}.cloud .c-mid{fill:#e8f4fc}.cloud .c-sh{fill:#c7e0f2}
-:root[data-theme="dark"] .cloud .c-hi{fill:#ffc8a4}
-:root[data-theme="dark"] .cloud .c-mid{fill:#b57376}
-:root[data-theme="dark"] .cloud .c-sh{fill:#433554}
+:root[data-theme="dark"] .cloud .c-hi{fill:#d2e2f2}
+:root[data-theme="dark"] .cloud .c-mid{fill:#6a7b98}
+:root[data-theme="dark"] .cloud .c-sh{fill:#26324c}
 .cl-1{top:18px;width:230px;animation:cloudFly 64s linear -12s infinite}
 .cl-2{top:72px;width:180px;opacity:.68;animation:cloudFly 82s linear -44s infinite}
 .cl-3{top:138px;width:260px;opacity:.62;animation:cloudFly 96s linear -68s infinite}
 .cl-4{top:42px;width:148px;opacity:.55;animation:cloudFly 54s linear -28s infinite}
-:root[data-theme="dark"] .cl-2{opacity:.34}:root[data-theme="dark"] .cl-3{opacity:.30}:root[data-theme="dark"] .cl-4{opacity:.28}
+:root[data-theme="dark"] .cl-2{opacity:.32}:root[data-theme="dark"] .cl-3{opacity:.28}:root[data-theme="dark"] .cl-4{opacity:.26}
 @keyframes cloudFly{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 280px))}}
 
 /* Gliding Coastal Seabirds */
-.hero-birds{position:absolute;left:64%;top:96px;width:130px;height:48px;opacity:.48;color:#2b4a66;animation:birdDrift 20s ease-in-out infinite alternate}
-:root[data-theme="dark"] .hero-birds{color:#ffd0b0;opacity:.55}
+.hero-birds{position:absolute;left:64%;top:96px;width:130px;height:48px;opacity:.48;color:#2b4a66;z-index:2;animation:birdDrift 20s ease-in-out infinite alternate;transition:color .8s ease,opacity .8s ease}
+:root[data-theme="dark"] .hero-birds{color:#b6d4ec;opacity:.46}
 @keyframes birdDrift{from{transform:translate(0,0)}to{transform:translate(-34px,-10px)}}
 
 /* Overhanging Top-Left Tropical Palm Corner */
@@ -589,6 +613,8 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 
 .hero h1 span{background:linear-gradient(120deg,#087496,#e85d3f);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-theme="dark"] .hero h1 span{background:linear-gradient(120deg,#ffc092,#ff6d52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy .role,.hero-copy p.lead{text-shadow:0 1px 12px rgba(234,246,251,.55)}
+:root[data-theme="dark"] .hero-copy .role,:root[data-theme="dark"] .hero-copy p.lead{text-shadow:0 2px 16px rgba(6,17,36,.76)}
 .wrap.hero{position:relative;z-index:3;padding:22px 20px 6px}
 .hero h1{font-size:clamp(38px,5.8vw,72px);margin:0 0 12px}
 .hero .pills{margin-bottom:12px}
@@ -600,8 +626,8 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 
 /* Scenic Ocean Horizon Band: Sandy Island + Coconut Palms + Scuttling Crabs + 3-Layer Waves */
 .hero-horizon{position:relative;z-index:2;width:100%;height:152px;margin-top:4px;overflow:visible;pointer-events:none}
-.hero-sun-glint{position:absolute;left:56%;bottom:28px;width:240px;height:74px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 45%,rgba(255,214,138,.42) 0%,rgba(255,148,96,.18) 48%,transparent 76%);z-index:2;animation:sunGlint 4.2s ease-in-out infinite alternate}
-:root[data-theme="dark"] .hero-sun-glint{background:radial-gradient(ellipse at 50% 45%,rgba(255,168,108,.34) 0%,rgba(255,104,76,.14) 50%,transparent 76%)}
+.hero-sun-glint{position:absolute;left:56%;bottom:28px;width:240px;height:74px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 45%,rgba(255,214,138,.44) 0%,rgba(255,148,96,.18) 48%,transparent 76%);z-index:2;animation:sunGlint 4.2s ease-in-out infinite alternate;transition:background .8s ease}
+:root[data-theme="dark"] .hero-sun-glint{background:radial-gradient(ellipse at 50% 45%,rgba(196,240,255,.36) 0%,rgba(72,196,232,.16) 50%,transparent 76%)}
 @keyframes sunGlint{from{transform:translateX(-50%) scaleX(.92);opacity:.72}to{transform:translateX(-50%) scaleX(1.08);opacity:1}}
 
 .hero-island{position:absolute;left:max(-8px,calc(50% - 570px));bottom:24px;width:420px;height:164px;z-index:2;display:block;overflow:visible;filter:drop-shadow(0 6px 14px rgba(10,34,54,.18))}
@@ -658,6 +684,7 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 .wave-l1{z-index:1;opacity:.56;animation:waveSlide 24s linear infinite;bottom:14px}
 .wave-l2{z-index:3;opacity:.78;animation:waveSlideRev 17s linear infinite;bottom:5px}
 .wave-l3{z-index:4;opacity:1;animation:waveSlide 12s linear infinite;bottom:-1px}
+.w-back,.w-mid,.w-front{transition:fill .75s ease}.w-crest{transition:stroke .75s ease}
 .w-back{fill:#85cbe6}.w-mid{fill:#a4dcf2}.w-front{fill:#c2eaf8}.w-crest{stroke:rgba(255,255,255,.78)}
 :root[data-theme="dark"] .w-back{fill:#185a7a}
 :root[data-theme="dark"] .w-mid{fill:#125272}
@@ -667,8 +694,6 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 @keyframes waveSlideRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
 @media(max-width:860px){
-  .hero-sun-wrap{left:auto;right:26px;top:18px;transform:none}
-  :root[data-theme="dark"] .hero-sun-wrap{left:auto;right:24px;top:22px}
   .hero-palm-corner{width:165px;height:120px;opacity:.34}
   .hero-island{left:-12px;width:320px;height:126px;bottom:20px}
   .hero-horizon{height:142px}
@@ -677,9 +702,8 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
   .wrap.hero{padding:30px 24px 10px}
   .hero h1{font-size:clamp(38px,11.5vw,60px)}
   .hero-palm-corner{width:136px;height:102px;opacity:.30}
-  .hero-sun-wrap{width:84px;height:84px;right:18px;top:16px}
-  .hero-sun-disc{width:50px;height:50px;margin:-25px 0 0 -25px}
-  :root[data-theme="dark"] .hero-sun-disc{width:54px;height:54px;margin:-27px 0 0 -27px}
+  .cel-sun-disc{width:50px;height:50px;margin:-25px 0 0 -25px}
+  .cel-moon-disc{width:46px;height:46px;margin:-23px 0 0 -23px}
   .hero-horizon{height:124px}
   .hero-island{left:-10px;width:264px;height:104px;bottom:16px}
   .hero-waves{height:64px}
@@ -717,18 +741,20 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </head>
 <body>
 <div class="page-led-stage" aria-hidden="true"><canvas id="oceanCanvas" class="page-led"></canvas></div>
+<div id="themeWipe" class="theme-wipe" aria-hidden="true"></div>
 <header class="nav"><div class="wrap">
 <a class="logo" href="#top" id="logo"></a>
 <nav><a href="#work">Dự án</a><a href="#about">Về tôi</a><a href="#exp">Kinh nghiệm</a><a href="#skills">Kỹ năng</a><a href="#contact">Liên hệ</a></nav>
 <div class="nav-acts">
 <button id="music" class="mbtn" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật / tắt nhạc nền"><span class="meq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mtxt">Nhạc</span></button>
-<button id="theme" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">◐</button>
+<button id="theme" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện Sáng / Tối (Mặt trời &amp; Mặt trăng mọc lặn)"><span class="th-orb" aria-hidden="true"><svg class="th-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.3M12 19.2v2.3M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="th-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.8A8.2 8.2 0 1 1 9.2 3.8a6.5 6.5 0 0 0 11 11z" fill="currentColor"/></svg></span></button>
 </div>
 </div><div id="prog" aria-hidden="true"></div></header>
 
 <main id="top">
 <div class="hero-shell">
 <div class="hero-sky" aria-hidden="true">
+<div class="hero-sky-night"></div>
 <svg class="hero-stars" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMin slice" fill="none">
 <circle cx="74" cy="48" r="1.3" fill="#e6f5ff" opacity=".72"/><circle cx="168" cy="112" r=".9" fill="#b4ecfa" opacity=".48"/>
 <circle cx="242" cy="34" r="1.5" fill="#fff6eb" opacity=".78"/><circle cx="318" cy="148" r="1" fill="#d8f2ff" opacity=".42"/>
@@ -740,7 +766,8 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <circle cx="122" cy="196" r=".8" fill="#d8f2ff" opacity=".32"/><circle cx="612" cy="188" r=".85" fill="#ffe8d4" opacity=".35"/>
 <circle cx="988" cy="166" r=".9" fill="#b4ecfa" opacity=".36"/><circle cx="1162" cy="154" r=".8" fill="#fff3e6" opacity=".34"/>
 </svg>
-<div class="hero-sun-wrap"><div class="hero-sun-corona"></div><div class="hero-sun-disc"></div></div>
+<div class="cel-body cel-sun" id="celSun"><div class="cel-corona"></div><div class="cel-sun-disc"></div></div>
+<div class="cel-body cel-moon" id="celMoon"><div class="cel-corona"></div><div class="cel-moon-disc"><svg viewBox="0 0 64 64" fill="none"><circle cx="22" cy="22" r="7.5" fill="#7c9eb8"/><circle cx="41" cy="19" r="5" fill="#7c9eb8"/><circle cx="35" cy="37" r="9" fill="#6f90ab"/><circle cx="18" cy="42" r="4.5" fill="#7c9eb8"/><circle cx="48" cy="43" r="3.6" fill="#7c9eb8"/></svg></div></div>
 <div class="sky-clouds">
 <svg class="cloud cl-1" viewBox="0 0 240 86" fill="none"><path class="c-sh" d="M22 72 H214 C226 72 234 64 234 54 C234 45 227 38 218 37 C216 20 201 8 182 8 C168 8 156 15 150 26 C144 19 134 15 123 15 C105 15 90 27 86 43 C82 39 76 36 68 36 C55 36 44 45 42 57 C30 57 22 63 22 72 Z"/><path class="c-mid" d="M28 66 H210 C221 66 228 59 228 50 C228 42 221 36 213 35 C211 20 197 9 180 9 C167 9 156 16 150 26 C144 20 135 16 125 16 C108 16 94 27 90 42 C86 38 80 35 72 35 C60 35 50 43 48 54 C36 54 28 59 28 66 Z"/><path class="c-hi" d="M52 54 C56 42 66 36 77 37 C84 23 102 15 123 16 C135 16 144 21 150 28 C156 16 168 10 181 10 C197 10 210 20 212 35 C220 37 226 42 226 49 C208 44 190 46 174 44 C150 40 124 44 100 46 C80 48 64 52 52 54 Z" opacity=".78"/></svg>
 <svg class="cloud cl-2" viewBox="0 0 210 74" fill="none"><path class="c-sh" d="M18 62 H190 C200 62 206 56 206 48 C206 41 200 35 192 34 C190 20 177 10 161 10 C149 10 139 16 134 25 C128 19 119 16 109 16 C94 16 82 26 78 39 C68 37 56 43 52 51 C34 50 18 55 18 62 Z"/><path class="c-mid" d="M24 57 H186 C195 57 201 51 201 44 C201 38 195 33 188 32 C186 20 174 11 159 11 C148 11 138 17 134 25 C128 20 120 17 110 17 C96 17 85 26 81 38 C71 36 60 41 56 49 C38 48 24 52 24 57 Z"/><path class="c-hi" d="M60 47 C65 38 74 34 83 36 C88 23 100 17 112 17 C122 17 129 21 134 26 C140 16 149 11 160 11 C174 11 185 20 187 32 C194 34 199 38 199 43 C172 39 138 41 104 43 C84 44 70 46 60 47 Z" opacity=".74"/></svg>
@@ -861,14 +888,14 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <span class="pv-dot" aria-hidden="true"><i></i>Preview</span>
 <span class="lbl">Showreel · 0:38</span>
 <span class="vstat">★ 2026</span>
-<button class="play" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=3" data-p="assets/showreel_poster.webp?v=3" data-t="Showreel 2026 – Trương Anh Quân (Quân Cua)" aria-label="Phát Showreel 2026">▶</button>
+<button class="play" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=3" data-p="assets/showreel_poster.webp?v=3" data-t="Showreel 2026 – Trương Anh Quân (Quân Cua)" aria-label="Phát Showreel 2026"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M8.8 5.4v13.2L19.2 12z"/></svg></button>
 </div>
 <div class="rbody">
 <span class="rkick"><i></i>Xem nhanh dự án năm 2026 · 38 giây</span>
 <h3>Showreel 2026</h3>
 <p class="rdesc">Tuyển chọn những khung hình &amp; nhịp dựng nổi bật nhất trong năm <strong>2026</strong>: TVC VS Racing &amp; VS Pickleball, chuỗi Booking Long Khoa Học (Brushie, GoChek, Toshiba, Wilit), Hành trình di sản – Xin Chào Việt Nam, truyền thông Phòng CSGT Ninh Bình và bộ ảnh thương mại KATINAT.</p>
 <div class="rtags"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Lightroom</span><span>Photoshop</span></div>
-<div class="racts"><button class="btn p" type="button" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=3" data-p="assets/showreel_poster.webp?v=3" data-t="Showreel 2026 – Trương Anh Quân (Quân Cua)">▶ Phát Showreel ngay</button></div>
+<div class="racts"><button class="btn p" type="button" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=3" data-p="assets/showreel_poster.webp?v=3" data-t="Showreel 2026 – Trương Anh Quân (Quân Cua)"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z"/></svg>Phát Showreel ngay</button></div>
 </div>
 </article>
 <div class="tabs" id="tabs"></div>
@@ -1258,7 +1285,7 @@ function draw(){
     const pvTag=!isG&&mp4?`<span class="pv-dot" aria-hidden="true"><i></i>Preview</span>`:"";
     const actBtn=isG
       ? `<button class="play gbtn" data-g="${p._i}" aria-label="Xem bộ ảnh ${p.t}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg></button>`
-      : (p.vid?`<button class="play" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}" aria-label="Xem video ${p.t}">▶</button>`:"");
+      : (p.vid?`<button class="play" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}" aria-label="Xem video ${p.t}"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M8.8 5.4v13.2L19.2 12z"/></svg></button>`:"");
     const moreBtn=isG
       ? `<button class="more" data-g="${p._i}">Xem bộ ảnh (${p.gallery.length})</button>`
       : (p.vid?`<button class="more" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}">Xem video</button>`:"");
@@ -1366,11 +1393,98 @@ $("work").addEventListener("click",e=>{
 });
 const root=document.documentElement;
 const themeMeta=document.querySelector('meta[name="theme-color"]');
-$("theme").addEventListener("click",()=>{
-  const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
-  root.dataset.theme=dark?"light":"dark";
-  if(themeMeta)themeMeta.content=dark?"#eaf6fb":"#071626";
-});
+(()=>{
+  const heroEl=document.querySelector(".hero-shell");
+  const sunEl=$("celSun"),moonEl=$("celMoon"),glintEl=document.querySelector(".hero-sun-glint"),wipeEl=$("themeWipe");
+  const isDarkTheme=()=>root.dataset.theme==="dark";
+  let wheelDeg=0,animFrom=0,animTo=0,animT0=0,animDur=1120,animRaf=0,animating=false;
+
+  function realTimeArcDeg(){
+    const now=new Date();
+    const h=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+    const p=(h>=6&&h<18)?(h-6)/12:((h+6)%24)/12;
+    return -52+p*104; // -52° East rising -> 0° Zenith -> +52° West setting
+  }
+
+  function placeBody(el,deg,cx,cy,rx,ry){
+    if(!el)return 0;
+    const rad=deg*Math.PI/180;
+    const x=cx+Math.sin(rad)*rx;
+    const y=cy-Math.cos(rad)*ry;
+    const elev=Math.cos(rad); // 1 at zenith, 0 at horizon, -1 below ocean
+    const op=Math.max(0,Math.min(1,(elev+.12)/.34));
+    const sc=.86+Math.max(0,elev)*.16;
+    el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
+    el.style.opacity=op.toFixed(3);
+    return {x,elev,op};
+  }
+
+  function renderOrbit(deg){
+    if(!heroEl)return;
+    const w=heroEl.clientWidth||innerWidth,h=heroEl.clientHeight||680;
+    const mob=w<=720;
+    const cx=mob?w*.56:w*.56;
+    const cy=h-(mob?84:104);
+    const rx=mob?w*.44:Math.min(w*.40,480);
+    const ry=Math.max(mob?210:250,h-(mob?146:168));
+    const sunInfo=placeBody(sunEl,deg,cx,cy,rx,ry);
+    const moonInfo=placeBody(moonEl,deg+180,cx,cy,rx,ry);
+    if(sunEl)sunEl.classList.toggle("sunset",sunInfo.elev<.62);
+    if(glintEl){
+      const active=sunInfo.op>=moonInfo.op?sunInfo:moonInfo;
+      const gx=Math.max(w*.14,Math.min(w*.86,active.x));
+      glintEl.style.left=gx.toFixed(1)+"px";
+      glintEl.style.opacity=(.35+active.op*.65).toFixed(2);
+    }
+  }
+
+  function easeInOut(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+  function stepOrbit(ts){
+    const u=Math.min(1,(ts-animT0)/animDur);
+    wheelDeg=animFrom+(animTo-animFrom)*easeInOut(u);
+    renderOrbit(wheelDeg);
+    if(u<1){animRaf=requestAnimationFrame(stepOrbit)}
+    else{animating=false;animRaf=0}
+  }
+
+  // Initialize exact real-time position for current theme (Light Mode default -> Sun up)
+  wheelDeg=realTimeArcDeg()+(isDarkTheme()?180:0);
+  renderOrbit(wheelDeg);
+  requestAnimationFrame(()=>renderOrbit(wheelDeg));
+  addEventListener("load",()=>renderOrbit(wheelDeg),{once:true});
+  addEventListener("resize",()=>renderOrbit(wheelDeg),{passive:true});
+  // Live real-time tick every second so Sun/Moon continuously rise & set by local clock
+  setInterval(()=>{
+    if(animating||document.hidden)return;
+    const base=realTimeArcDeg()+(isDarkTheme()?180:0);
+    const turns=Math.round((wheelDeg-base)/360);
+    wheelDeg=base+turns*360;
+    renderOrbit(wheelDeg);
+  },1000);
+
+  $("theme").addEventListener("click",()=>{
+    const toDark=!isDarkTheme();
+    root.dataset.theme=toDark?"dark":"light";
+    if(themeMeta)themeMeta.content=toDark?"#071626":"#eaf6fb";
+    // Trigger full-page circular rise/set horizon wipe
+    if(wipeEl){
+      wipeEl.classList.remove("to-dark","to-light");
+      void wipeEl.offsetWidth;
+      wipeEl.classList.add(toDark?"to-dark":"to-light");
+    }
+    // Sweep circular orbit clockwise (+180°): outgoing body sets West (right), incoming rises East (left)
+    const targetBase=realTimeArcDeg()+(toDark?180:0);
+    let nextDeg=targetBase;
+    while(nextDeg<=wheelDeg+60)nextDeg+=360;
+    while(nextDeg-wheelDeg>300)nextDeg-=360;
+    animFrom=wheelDeg;
+    animTo=nextDeg;
+    animT0=performance.now();
+    animating=true;
+    cancelAnimationFrame(animRaf);
+    animRaf=requestAnimationFrame(stepOrbit);
+  });
+})();
 
 /* Background Music (Auto-Play @ 4.5% Whisper-Soft Ambient Gain) & Real-Time Beat-Synced Waveforms */
 let beatEnergy=0,bgmActive=false;
@@ -1739,11 +1853,15 @@ watchRv();
   const darkBot=[[9,54,82],[4,26,48],[2,11,24],[1,4,11],[1,3,7]];
   const lightTop=[[194,234,248],[166,217,238],[140,196,222],[118,174,205],[106,160,194]];
   const lightBot=[[170,222,242],[144,202,228],[120,179,210],[104,160,194],[94,148,182]];
-  function sampleRGB(stops,d){
+  function sampleRGBArr(stops,d){
     const s=Math.max(0,Math.min(1,d))*(stops.length-1);
     const i=Math.min(stops.length-2,Math.floor(s)),f=s-i;
     const a=stops[i],b=stops[i+1];
-    return `rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`;
+    return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];
+  }
+  function mixRGB(lStops,dStops,d,m){
+    const l=sampleRGBArr(lStops,d),dk=sampleRGBArr(dStops,d);
+    return `rgb(${Math.round(l[0]+(dk[0]-l[0])*m)},${Math.round(l[1]+(dk[1]-l[1])*m)},${Math.round(l[2]+(dk[2]-l[2])*m)})`;
   }
   function zoneVis(depth,dMin,dMax){
     if(depth<dMin-.1||depth>dMax+.1)return 0;
@@ -2103,9 +2221,9 @@ watchRv();
     cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
-  function isDark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+  function isDark(){return root.dataset.theme==="dark"}
 
-  let lastT=0;
+  let lastT=0,darkMix=isDark()?1:0;
   function render(t){
     const dt=lastT?Math.min(.05,(t-lastT)*.001):.016;
     lastT=t;
@@ -2116,11 +2234,14 @@ watchRv();
     if(waterTop>0)sy=scrollY; else sy+=(scrollY-sy)*.16;
     const depth=waterTop>0?0:Math.max(0,Math.min(1,(sy-heroH)/Math.max(1,maxS-heroH)));
     const dark=isDark(),base=Math.max(W,H);
+    const targetDark=dark?1:0;
+    darkMix+=(targetDark-darkMix)*Math.min(1,dt*4.5);
+    if(Math.abs(targetDark-darkMix)<.002)darkMix=targetDark;
     updateDepthGauge(depth,waterTop);
 
-    // 1. 5-Zone Depth-Reactive Ocean Backdrop (exact .w-front match at waterTop)
-    const topCol=sampleRGB(dark?darkTop:lightTop,depth);
-    const botCol=sampleRGB(dark?darkBot:lightBot,depth);
+    // 1. 5-Zone Depth-Reactive Ocean Backdrop (exact .w-front match at waterTop, smooth Day/Night lerp)
+    const topCol=mixRGB(lightTop,darkTop,depth,darkMix);
+    const botCol=mixRGB(lightBot,darkBot,depth,darkMix);
     ctx.fillStyle=topCol;
     ctx.fillRect(0,0,W,Math.ceil(waterTop));
     const bg=ctx.createLinearGradient(0,waterTop,0,Math.max(waterTop+1,H));
