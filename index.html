@@ -404,41 +404,103 @@ button.more:hover::after{transform:translateX(4px)}
 .ct-led::after{width:380px;height:380px;right:-100px;top:-150px;background:color-mix(in srgb,var(--acc2) 18%,transparent);animation:glowFloatB 18s ease-in-out infinite alternate}
 .ct-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--acc) 22%,transparent) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 30% 60%,#000 10%,transparent 78%);mask-image:radial-gradient(ellipse 75% 80% at 30% 60%,#000 10%,transparent 78%);opacity:.42}
 
-.mascot{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;margin:0 0 14px;z-index:2;user-select:none}
-.mc-btn{position:relative;width:84px;height:92px;padding:0;border:0;background:none;cursor:pointer;display:block;transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s ease;filter:drop-shadow(0 10px 18px rgba(43,22,38,.18))}
-:root[data-theme="dark"] .mc-btn{filter:drop-shadow(0 0 1px rgba(255,155,196,.48)) drop-shadow(0 12px 22px rgba(214,36,110,.30))}
-.mc-btn:hover{transform:translateY(-5px) scale(1.06)}
-:root[data-theme="dark"] .mc-btn:hover{filter:drop-shadow(0 0 2px rgba(255,155,196,.72)) drop-shadow(0 16px 26px rgba(214,36,110,.42))}
-.mc-btn:active{transform:scale(.95)}
+.mascot{position:relative;display:inline-flex;flex-direction:column;align-items:flex-end;margin:0 0 14px;z-index:3;user-select:none;touch-action:none;--dx:0px;--dy:0px;--ay:0px;--tilt:0deg}
+.mc-btn{position:relative;width:112px;height:114px;padding:0;border:0;background:none;cursor:grab;display:block;transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease;filter:drop-shadow(0 10px 18px rgba(12,34,53,.20))}
+.mascot.dragging .mc-btn{cursor:grabbing;transition:filter .2s ease}
+.mc-btn:hover{transform:translateY(-4px) scale(1.05)}
+.mc-btn:active{transform:scale(.96)}
 .mc-svg{width:100%;height:100%;overflow:visible;display:block}
-#mcBody{transform-origin:72px 148px;animation:mcBreathe 3.8s ease-in-out infinite}
+#mcRig{transform-origin:92px 104px;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.mascot.mode-swim #mcRig{animation:mcFloatSwim 3.4s ease-in-out infinite}
+.mascot.mode-sub #mcRig{animation:mcSubCruise 4.2s ease-in-out infinite}
+.mascot.dragging #mcRig{animation:none;transform:rotate(var(--tilt,0deg)) scale(1.04)}
+@keyframes mcFloatSwim{0%,100%{transform:translateY(0px) rotate(-1.8deg)}50%{transform:translateY(-5.5px) rotate(2.2deg)}}
+@keyframes mcSubCruise{0%,100%{transform:translateY(0px) rotate(-1.2deg)}50%{transform:translateY(-4.5px) rotate(1.4deg)}}
+
+/* Character breathing, expressions & blink */
+#mcBody{transform-origin:72px 133px;animation:mcBreathe 3.8s ease-in-out infinite;transition:transform .58s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+.mascot.mode-sub #mcBody{transform:translateY(10px) scale(.86)}
 @keyframes mcBreathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.016)}}
 .mc-brows{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
-.mc-btn:hover .mc-brows,.mascot.mc-wave .mc-brows{transform:translateY(-1.8px)}
-.mc-mouth-joy{display:none}
-.mascot.mc-wave .mc-mouth-idle{display:none}
-.mascot.mc-wave .mc-mouth-joy{display:inline}
-.mc-blink{transform-box:fill-box;transform-origin:center;animation:mcBlink 4.6s ease-in-out infinite}
+.mc-btn:hover .mc-brows,.mascot.mc-wave .mc-brows,.mascot.mc-cheer .mc-brows{transform:translateY(-2px)}
+.mc-mouth-joy,.mc-mouth-o{display:none}
+.mascot.mc-wave .mc-mouth-idle,.mascot.mc-cheer .mc-mouth-idle,.mascot.dragging .mc-mouth-idle{display:none}
+.mascot.mc-wave .mc-mouth-joy,.mascot.mc-cheer .mc-mouth-joy{display:inline}
+.mascot.dragging .mc-mouth-joy{display:none}
+.mascot.dragging .mc-mouth-o{display:inline}
+.mc-blink{transform-box:fill-box;transform-origin:center;animation:mcBlink 4.6s ease-in-out infinite;transition:transform .25s ease}
+.mascot.mc-sleep .mc-blink{animation:none;transform:scaleY(.12)}
 @keyframes mcBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .mc-claw-l{transform-origin:36px 41px;transition:transform .2s ease}
 .mc-claw-r{transform-origin:108px 41px;transition:transform .2s ease}
-.mascot.mc-wave .mc-claw-l{animation:mcWaveL .52s ease-in-out 2}
-.mascot.mc-wave .mc-claw-r{animation:mcWaveR .52s ease-in-out 2}
-@keyframes mcWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}
-@keyframes mcWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
-.mc-sparkles{opacity:0;transform-origin:72px 62px;pointer-events:none}
-.mascot.mc-wave .mc-sparkles{animation:mcSparklePop 1.05s cubic-bezier(.16,1,.3,1) both}
+.mascot.mc-wave .mc-claw-l,.mascot.mc-cheer .mc-claw-l{animation:mcWaveL .52s ease-in-out 2}
+.mascot.mc-wave .mc-claw-r,.mascot.mc-cheer .mc-claw-r{animation:mcWaveR .52s ease-in-out 2}
+@keyframes mcWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes mcWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+.mc-sparkles{opacity:0;transform-origin:72px 61px;pointer-events:none}
+.mascot.mc-wave .mc-sparkles,.mascot.mc-cheer .mc-sparkles{animation:mcSparklePop 1.05s cubic-bezier(.16,1,.3,1) both}
 @keyframes mcSparklePop{0%{opacity:0;transform:scale(.55)}25%{opacity:1;transform:scale(1.08)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.16) translateY(-6px)}}
 .mc-notes{opacity:0;transition:opacity .3s ease;pointer-events:none}
 .mascot.jamming .mc-notes{opacity:1}
 .mc-n1{animation:mcFloatNote 2.1s ease-in-out infinite}
 .mc-n2{animation:mcFloatNote 2.1s ease-in-out .9s infinite}
 @keyframes mcFloatNote{0%{opacity:0;transform:translateY(6px) scale(.8)}35%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1.1)}}
-.mc-bub{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:225px;padding:9px 13px;border-radius:15px 15px 15px 4px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--acc) 52%,var(--line));color:var(--ink);font:600 12.5px/1.45 "NANG Mont",sans-serif;box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 18%,transparent),0 0 18px color-mix(in srgb,var(--acc) 16%,transparent);opacity:0;transform:translateY(6px) scale(.94);pointer-events:none;transition:opacity .24s ease,transform .24s cubic-bezier(.16,1,.3,1)}
+
+/* Sleepy Idle Zzz */
+.mc-zzz{opacity:0;pointer-events:none;transition:opacity .4s ease}
+.mascot.mc-sleep .mc-zzz{opacity:1}
+.mc-z1{animation:mcZFloat 2.4s ease-in-out infinite}
+.mc-z2{animation:mcZFloat 2.4s ease-in-out .75s infinite}
+.mc-z3{animation:mcZFloat 2.4s ease-in-out 1.5s infinite}
+@keyframes mcZFloat{0%{opacity:0;transform:translate(0,6px) scale(.7)}35%{opacity:1}100%{opacity:0;transform:translate(10px,-16px) scale(1.12)}}
+
+/* Mode 1: Surface Swimming Lifebuoy Ring & Water Ripples */
+.mc-swim-part{transform-origin:92px 136px;transition:transform .62s cubic-bezier(.34,1.35,.5,1),opacity .45s ease}
+.mascot.mode-sub .mc-swim-part{opacity:0;transform:translateY(-16px) scale(1.22);pointer-events:none}
+.mc-rip1{transform-box:fill-box;transform-origin:center;animation:mcRipple 2.8s ease-out infinite}
+.mc-rip2{transform-box:fill-box;transform-origin:center;animation:mcRipple 2.8s ease-out 1.4s infinite}
+@keyframes mcRipple{0%{transform:scale(.82);opacity:.72}100%{transform:scale(1.28);opacity:0}}
+
+/* Mode 2: Underwater Mini Crab Submarine + Spinning Propeller + Headlight Beam */
+.mc-sub-part{transform-origin:92px 128px;opacity:0;transform:translateY(34px) scale(.72);transition:transform .68s cubic-bezier(.22,1.28,.42,1),opacity .46s ease;pointer-events:none}
+.mascot.mode-sub .mc-sub-part{opacity:1;transform:translateY(0) scale(1)}
+.mc-sub-dome{transform-origin:92px 118px;opacity:0;transform:scale(.62) translateY(-18px);transition:transform .64s cubic-bezier(.22,1.25,.42,1) .08s,opacity .42s ease .06s}
+.mascot.mode-sub .mc-sub-dome{opacity:1;transform:scale(1) translateY(0)}
+.mc-prop{transform-origin:164px 126px;animation:mcPropSpin .24s linear infinite}
+@keyframes mcPropSpin{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.22)}}
+.mc-sub-beam{opacity:0;transition:opacity .7s ease .22s}
+.mascot.mode-sub .mc-sub-beam{opacity:.52}
+:root[data-theme="dark"] .mascot.mode-sub .mc-sub-beam{opacity:.85}
+.mc-sub-bubs{opacity:0;transition:opacity .4s ease}
+.mascot.mode-sub .mc-sub-bubs{opacity:1}
+.mc-sb1{animation:mcSubBub 1.9s ease-out infinite}
+.mc-sb2{animation:mcSubBub 1.9s ease-out .6s infinite}
+.mc-sb3{animation:mcSubBub 1.9s ease-out 1.2s infinite}
+@keyframes mcSubBub{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:.85}100%{opacity:0;transform:translate(16px,-34px) scale(1.25)}}
+
+/* Surface <-> Submarine Dive Splash Burst Transition */
+.mc-splash{opacity:0;transform-origin:92px 112px;pointer-events:none}
+.mascot.mc-morph .mc-splash{animation:mcSplashBurst .82s cubic-bezier(.16,1,.3,1) both}
+@keyframes mcSplashBurst{0%{opacity:0;transform:scale(.55)}22%{opacity:1;transform:scale(1.06)}70%{opacity:.85;transform:scale(1.18)}100%{opacity:0;transform:scale(1.36) translateY(-10px)}}
+.mascot.mc-morph #mcRig{animation:mcMorphDip .78s cubic-bezier(.22,1,.36,1) both}
+@keyframes mcMorphDip{0%{transform:translateY(0) scale(1)}34%{transform:translateY(14px) scale(.92,1.08)}72%{transform:translateY(-5px) scale(1.04,.97)}100%{transform:translateY(0) scale(1)}}
+
+/* Speech Bubble & Reset Pin */
+.mc-bub{position:absolute;right:0;left:auto;bottom:calc(100% + 8px);width:max-content;max-width:236px;padding:9px 13px;border-radius:15px 15px 4px 15px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--acc) 52%,var(--line));color:var(--ink);font:600 12.5px/1.45 "NANG Mont",sans-serif;box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 18%,transparent),0 0 18px color-mix(in srgb,var(--acc) 16%,transparent);opacity:0;transform:translateY(6px) scale(.94);pointer-events:none;transition:opacity .24s ease,transform .24s cubic-bezier(.16,1,.3,1)}
+.mascot.bub-left .mc-bub{left:0;right:auto;border-radius:15px 15px 15px 4px}
 .mascot.say .mc-bub{opacity:1;transform:none}
+.mc-reset{position:absolute;top:-4px;right:-2px;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--acc);font:700 12px/1 "SVN-Gilroy",sans-serif;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.22);z-index:4;transition:transform .2s ease,background-color .2s ease}
+.mc-reset:hover{transform:rotate(-90deg) scale(1.1);background:var(--acc);color:var(--accink)}
+.mascot.dragged .mc-reset{display:inline-flex}
+
 @media(min-width:1180px){
-  .mascot{position:fixed;left:16px;bottom:14px;margin:0;z-index:45}
-  .mc-btn{width:96px;height:105px}
+  .mascot{position:fixed;right:12px;left:auto;bottom:132px;margin:0;z-index:45;transform:translate3d(var(--dx),calc(var(--dy) + var(--ay)),0);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+  .mascot.dragging{transition:none}
+  .mc-btn{width:124px;height:126px}
+}
+@media(max-width:1179px){
+  .mascot{align-items:flex-start}
+  .mc-bub{left:0;right:auto;border-radius:15px 15px 15px 4px}
 }
 
 /* 7. Showreel Featured Banner, Card Role/Tools Meta & CV Download Button */
@@ -982,12 +1044,13 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </svg>
 </div>
 <div class="wrap">
-<div class="mascot" id="mascot">
-<div class="mc-bub" id="mcBub" aria-live="polite">Chào mừng đến Hang Cua 🦀🌊</div>
-<button class="mc-btn" id="mcBtn" type="button" aria-label="Mascot Quân Cua đội mũ cua — bấm để tương tác">
-<svg class="mc-svg" viewBox="0 0 144 156" fill="none" aria-hidden="true">
+<div class="mascot mode-swim" id="mascot">
+<div class="mc-bub" id="mcBub" aria-live="polite">Chào mừng đến bãi biển Hang Cua 🦀🌊</div>
+<button class="mc-reset" id="mcReset" type="button" aria-label="Đưa Quân Cua về vị trí mặc định" title="Đưa về vị trí mặc định">↺</button>
+<button class="mc-btn" id="mcBtn" type="button" aria-label="Mascot Quân Cua — bấm để tương tác hoặc kéo thả di chuyển">
+<svg class="mc-svg" viewBox="0 0 184 186" fill="none" aria-hidden="true">
 <defs>
-<radialGradient id="mcAuraG" cx="50%" cy="54%" r="48%"><stop offset="0%" stop-color="#38d9e8" stop-opacity=".26"/><stop offset="68%" stop-color="#0a7e9e" stop-opacity=".07"/><stop offset="100%" stop-color="#0a7e9e" stop-opacity="0"/></radialGradient>
+<radialGradient id="mcAuraG" cx="50%" cy="54%" r="48%"><stop offset="0%" stop-color="#38d9e8" stop-opacity=".24"/><stop offset="68%" stop-color="#0a7e9e" stop-opacity=".07"/><stop offset="100%" stop-color="#0a7e9e" stop-opacity="0"/></radialGradient>
 <radialGradient id="mcSkinG" cx="44%" cy="35%" r="68%"><stop offset="0%" stop-color="#ffeadb"/><stop offset="58%" stop-color="#f8cfb5"/><stop offset="100%" stop-color="#e3a787"/></radialGradient>
 <linearGradient id="mcNeckG" x1="72" y1="103" x2="72" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d49576"/><stop offset="48%" stop-color="#f0bfa2"/><stop offset="100%" stop-color="#f7cfb5"/></linearGradient>
 <radialGradient id="mcBlushG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff7a6b" stop-opacity=".54"/><stop offset="100%" stop-color="#ff7a6b" stop-opacity="0"/></radialGradient>
@@ -999,9 +1062,59 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <linearGradient id="mcLensG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".38"/><stop offset="42%" stop-color="#ccf5ff" stop-opacity=".10"/><stop offset="100%" stop-color="#0a1f33" stop-opacity=".14"/></linearGradient>
 <linearGradient id="mcIrisG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#121826"/><stop offset="58%" stop-color="#222a3e"/><stop offset="100%" stop-color="#2e6b84"/></linearGradient>
 <linearGradient id="mcSilverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#d8e2ec"/><stop offset="100%" stop-color="#8496a8"/></linearGradient>
+<linearGradient id="mcBuoyRedG" x1="34" y1="126" x2="150" y2="168" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff7a6b"/><stop offset="46%" stop-color="#ef4343"/><stop offset="100%" stop-color="#b51f2b"/></linearGradient>
+<linearGradient id="mcBuoyWhtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#e4f2f8"/><stop offset="100%" stop-color="#b8d0dc"/></linearGradient>
+<linearGradient id="mcSubHullG" x1="32" y1="116" x2="156" y2="168" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffe57a"/><stop offset="45%" stop-color="#f7b731"/><stop offset="85%" stop-color="#e08312"/><stop offset="100%" stop-color="#b45909"/></linearGradient>
+<radialGradient id="mcSubDomeG" cx="34%" cy="28%" r="72%"><stop offset="0%" stop-color="#e8fbff" stop-opacity=".46"/><stop offset="55%" stop-color="#5be0f0" stop-opacity=".18"/><stop offset="100%" stop-color="#0d6b8a" stop-opacity=".32"/></radialGradient>
+<linearGradient id="mcBeamG" x1="38" y1="136" x2="-16" y2="136" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff4b8" stop-opacity=".85"/><stop offset="55%" stop-color="#7ef0ff" stop-opacity=".34"/><stop offset="100%" stop-color="#38d9e8" stop-opacity="0"/></linearGradient>
 </defs>
-<circle cx="72" cy="86" r="56" fill="url(#mcAuraG)"/>
-<ellipse cx="72" cy="149" rx="35" ry="5" fill="rgba(10,126,158,.24)"/>
+
+<g id="mcRig">
+<circle cx="92" cy="96" r="68" fill="url(#mcAuraG)"/>
+
+<!-- Surface Water Ripples (Swim Mode) -->
+<g class="mc-swim-part">
+<ellipse cx="92" cy="158" rx="64" ry="12" fill="rgba(56,217,232,.22)"/>
+<ellipse class="mc-rip1" cx="92" cy="158" rx="66" ry="12.5" stroke="rgba(224,250,255,.78)" stroke-width="2" fill="none"/>
+<ellipse class="mc-rip2" cx="92" cy="158" rx="66" ry="12.5" stroke="rgba(123,234,245,.62)" stroke-width="1.6" fill="none"/>
+</g>
+
+<!-- Submarine Headlight Beam & Exhaust Bubbles (Sub Mode) -->
+<g class="mc-sub-beam">
+<path d="M36 130 L-16 106 L-16 164 L36 142 Z" fill="url(#mcBeamG)"/>
+</g>
+<g class="mc-sub-bubs">
+<circle class="mc-sb1" cx="170" cy="126" r="3.6" fill="rgba(190,248,255,.78)" stroke="rgba(255,255,255,.85)" stroke-width="1"/>
+<circle class="mc-sb2" cx="174" cy="134" r="2.6" fill="rgba(140,238,255,.72)" stroke="rgba(255,255,255,.78)" stroke-width=".9"/>
+<circle class="mc-sb3" cx="166" cy="118" r="2.1" fill="rgba(215,252,255,.75)"/>
+</g>
+
+<!-- Submarine Rear Tail, Fin & Spinning Propeller (Sub Mode) -->
+<g class="mc-sub-part">
+<path d="M140 120 L160 116 L160 144 L140 148 Z" fill="#d97706" stroke="#142234" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M148 117 L158 103 L164 106 L158 122 Z" fill="#ef4c43" stroke="#142234" stroke-width="2" stroke-linejoin="round"/>
+<rect x="158" y="123" width="7" height="6" rx="2" fill="#9fb2c4" stroke="#142234" stroke-width="1.8"/>
+<g class="mc-prop">
+<ellipse cx="165" cy="117" rx="3.4" ry="8.5" fill="#e2eef7" stroke="#142234" stroke-width="1.8"/>
+<ellipse cx="165" cy="135" rx="3.4" ry="8.5" fill="#cbdbe8" stroke="#142234" stroke-width="1.8"/>
+<circle cx="165" cy="126" r="3" fill="#ef4c43" stroke="#142234" stroke-width="1.6"/>
+</g>
+</g>
+
+<!-- Lifebuoy Back Rim (behind Quân Cua) -->
+<g class="mc-swim-part">
+<path d="M40 143 C44 128, 66 123, 92 123 C118 123, 140 128, 144 143" fill="none" stroke="#142234" stroke-width="19" stroke-linecap="round"/>
+<path d="M40 143 C44 128, 66 123, 92 123 C118 123, 140 128, 144 143" fill="none" stroke="#c82935" stroke-width="14.5" stroke-linecap="round"/>
+</g>
+
+<!-- Submarine Cockpit Interior Rim (behind Quân Cua) -->
+<g class="mc-sub-part">
+<ellipse cx="92" cy="124" rx="45" ry="15" fill="#10253a" stroke="#142234" stroke-width="2.2"/>
+<ellipse cx="92" cy="124" rx="40" ry="11" fill="#183854"/>
+</g>
+
+<!-- Quân Cua Character (shifted +20, +15 into 184x186 canvas) -->
+<g id="mcChar" transform="translate(20,15)">
 <g id="mcBody">
 <path d="M33 142 C33 121, 46 111, 72 111 C98 111, 111 121, 111 142 C111 146, 106 148, 100 148 L44 148 C38 148, 33 146, 33 142 Z" fill="url(#mcShirtG)" stroke="#142234" stroke-width="2.2" stroke-linejoin="round"/>
 <path d="M39 124 C45 116, 56 113, 72 113 C88 113, 99 116, 105 124" stroke="rgba(255,255,255,.32)" stroke-width="1.5" stroke-linecap="round"/>
@@ -1027,6 +1140,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </g>
 <g id="mcHead">
 <g class="mc-notes"><text x="6" y="47" fill="#7beaf5" font-size="14" font-weight="800" class="mc-n1">♪</text><text x="126" y="44" fill="#ff9e82" font-size="12" font-weight="800" class="mc-n2">♫</text></g>
+<g class="mc-zzz"><text x="114" y="28" fill="#7beaf5" font-size="11" font-weight="800" class="mc-z1">z</text><text x="123" y="19" fill="#9ff2fa" font-size="13" font-weight="800" class="mc-z2">Z</text><text x="134" y="10" fill="#ccf9ff" font-size="15" font-weight="800" class="mc-z3">Z</text></g>
 <g class="mc-sparkles" fill="#7beaf5"><path d="M13 56 L15.2 61.2 L20.5 63.5 L15.2 65.8 L13 71 L10.8 65.8 L5.5 63.5 L10.8 61.2 Z"/><path d="M131 53 L132.7 57.2 L137 59 L132.7 60.8 L131 65 L129.3 60.8 L125 59 L129.3 57.2 Z" fill="#ffb89e"/><circle cx="22" cy="79" r="2" fill="#ccf5ff"/><circle cx="122" cy="76" r="1.8" fill="#7beaf5"/></g>
 <g id="mcEars">
 <path d="M38 77 C31 76, 29 86, 35 91 C37 92.5, 39.5 92, 41 90" fill="#f1bfa1" stroke="#142234" stroke-width="2.1" stroke-linecap="round"/>
@@ -1062,6 +1176,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </g>
 <path class="mc-mouth-idle" d="M65.5 96.8 Q72 101.6 78.8 96" stroke="#7d3b46" stroke-width="2.3" stroke-linecap="round"/>
 <g class="mc-mouth-joy"><path d="M63.5 95.2 Q72 97.4 80.5 95.2 C79.8 103.6, 64.2 103.6, 63.5 95.2 Z" fill="#8b2c3b" stroke="#5c1e28" stroke-width="1.6" stroke-linejoin="round"/><path d="M67 100.4 Q72 98.2 77 100.4 Q72 103 67 100.4 Z" fill="#ff8472"/></g>
+<ellipse class="mc-mouth-o" cx="72" cy="98.4" rx="3.4" ry="4.3" fill="#8b2c3b" stroke="#5c1e28" stroke-width="1.5"/>
 </g>
 <g id="mcHair">
 <path d="M37.5 76 C35.8 68, 36.8 59, 41.5 54 L45.2 59.5 C43.2 64.5, 42 70, 41 76.5 Z" fill="url(#mcHairG)"/>
@@ -1114,6 +1229,65 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <rect x="30" y="44.5" width="84" height="11" rx="5.5" fill="url(#mcCrabBrimG)" stroke="#142234" stroke-width="2.2"/>
 <path d="M43 46.5 V53.5 M54.5 46.5 V53.5 M66 46.5 V53.5 M78 46.5 V53.5 M89.5 46.5 V53.5 M101 46.5 V53.5" stroke="rgba(148,26,34,.28)" stroke-width="1.5" stroke-linecap="round"/>
 <path d="M38 47 H106" stroke="rgba(255,255,255,.42)" stroke-width="1.3" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+
+<!-- Lifebuoy Front Ring (Mode 1: Surface Swimming) -->
+<g class="mc-swim-part">
+<path d="M36 142 C36 161, 61 168, 92 168 C123 168, 148 161, 148 142 C148 136, 142 135, 136 138 C128 144, 112 148, 92 148 C72 148, 56 144, 48 138 C42 135, 36 136, 36 142 Z" fill="url(#mcBuoyRedG)" stroke="#142234" stroke-width="2.4" stroke-linejoin="round"/>
+<!-- Crisp white safety stripes on the lifebuoy -->
+<path d="M52 141 C49 148, 51 157, 56 162 L70 165 C65 159, 64 150, 66 144 Z" fill="url(#mcBuoyWhtG)" stroke="#142234" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M132 141 C135 148, 133 157, 128 162 L114 165 C119 159, 120 150, 118 144 Z" fill="url(#mcBuoyWhtG)" stroke="#142234" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M84 148 L83 167.5 L101 167.5 L100 148 Z" fill="url(#mcBuoyWhtG)" stroke="#142234" stroke-width="1.6" stroke-linejoin="round"/>
+<!-- Glossy highlight & grab rope loops -->
+<path d="M44 146 C55 153, 73 156, 92 156 C111 156, 129 153, 140 146" stroke="rgba(255,255,255,.46)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M35 146 C29 152, 33 161, 43 162 M149 146 C155 152, 151 161, 141 162" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M47 161 Q70 173 92 169 Q114 173 137 161" stroke="#e2eef4" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+</g>
+
+<!-- Submarine Translucent Glass Cockpit Dome (Mode 2: Underwater Dive) -->
+<g class="mc-sub-dome">
+<path d="M44 122 C40 34, 62 12, 92 12 C122 12, 144 34, 140 122 Z" fill="url(#mcSubDomeG)" stroke="#7beaf5" stroke-width="2.1"/>
+<path d="M54 96 C52 54, 65 28, 84 21" stroke="rgba(255,255,255,.68)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M62 42 C67 34, 74 28, 81 25" stroke="rgba(255,255,255,.44)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="126" cy="48" r="2.4" fill="rgba(255,255,255,.5)"/>
+</g>
+
+<!-- Submarine Front Hull (Mode 2: Underwater Dive) -->
+<g class="mc-sub-part">
+<!-- Metallic Hatch Collar -->
+<rect x="44" y="117" width="96" height="9" rx="4.5" fill="#9fb2c4" stroke="#142234" stroke-width="2.1"/>
+<circle cx="54" cy="121.5" r="1.4" fill="#142234"/><circle cx="72" cy="121.5" r="1.4" fill="#142234"/><circle cx="92" cy="121.5" r="1.4" fill="#142234"/><circle cx="112" cy="121.5" r="1.4" fill="#142234"/><circle cx="130" cy="121.5" r="1.4" fill="#142234"/>
+<!-- Main Yellow Submarine Body -->
+<path d="M35 138 C35 124, 52 122, 92 122 C132 122, 151 124, 151 138 C151 156, 130 166, 92 166 C54 166, 35 156, 35 138 Z" fill="url(#mcSubHullG)" stroke="#142234" stroke-width="2.4" stroke-linejoin="round"/>
+<!-- Coral-red racing stripe -->
+<path d="M38 140 C56 144, 128 144, 148 140 L146 147 C126 151, 58 151, 40 147 Z" fill="#ef4c43" stroke="#142234" stroke-width="1.4"/>
+<!-- Specular gloss along upper hull -->
+<path d="M52 128 C72 126, 112 126, 132 128" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linecap="round"/>
+<!-- Front Searchlight Lamp -->
+<ellipse cx="38" cy="136" rx="5.5" ry="7.2" fill="#fff6bd" stroke="#142234" stroke-width="2"/>
+<ellipse cx="37" cy="134.5" rx="2.3" ry="3.4" fill="#ffffff"/>
+<!-- Center Mini Crab Emblem & Side Portholes -->
+<circle cx="66" cy="144" r="4.6" fill="#1b4d6e" stroke="#142234" stroke-width="1.8"/><circle cx="64.8" cy="142.8" r="1.4" fill="#9ff2fa"/>
+<circle cx="118" cy="144" r="4.6" fill="#1b4d6e" stroke="#142234" stroke-width="1.8"/><circle cx="116.8" cy="142.8" r="1.4" fill="#9ff2fa"/>
+<circle cx="92" cy="144" r="6.8" fill="#142234"/>
+<ellipse cx="92" cy="145" rx="4.2" ry="2.8" fill="#ff6b57"/>
+<circle cx="90.3" cy="142" r="1.1" fill="#fff"/><circle cx="93.7" cy="142" r="1.1" fill="#fff"/>
+<!-- Diving Hydroplane Fin -->
+<path d="M84 159 L106 159 L112 169 L88 169 Z" fill="#ef4c43" stroke="#142234" stroke-width="2" stroke-linejoin="round"/>
+</g>
+
+<!-- Water Splash & Bubble Burst Layer (plays during Surface <-> Submarine Morph) -->
+<g class="mc-splash">
+<ellipse cx="92" cy="132" rx="64" ry="24" stroke="#e4fbff" stroke-width="4" stroke-dasharray="14 10" fill="none" opacity=".9"/>
+<path d="M24 122 Q18 106 32 100 Q26 112 36 118 Z M160 122 Q166 106 152 100 Q158 112 148 118 Z" fill="#d8f8ff"/>
+<path d="M44 92 Q40 78 52 76 Q48 86 55 90 Z M140 92 Q144 78 132 76 Q136 86 129 90 Z" fill="#9ff2fa"/>
+<circle cx="30" cy="88" r="4.5" fill="#fff" opacity=".92"/>
+<circle cx="154" cy="86" r="4.2" fill="#fff" opacity=".92"/>
+<circle cx="62" cy="64" r="3.4" fill="#ccf7ff" opacity=".88"/>
+<circle cx="122" cy="62" r="3.2" fill="#ccf7ff" opacity=".88"/>
+<circle cx="92" cy="50" r="3.8" fill="#ffffff" opacity=".9"/>
 </g>
 </g>
 </svg>
@@ -1752,19 +1926,106 @@ watchRv();
   }
 }
 
-/* Interactive 2.5D Parallax & Beat-Bobbing Quân Cua Mascot */
+/* Interactive 2.5D Parallax, Swim <-> Submarine Dive Transform, Drag & Reactions Quân Cua Mascot */
 (()=>{
-  const wrap=$("mascot"),btn=$("mcBtn"),bub=$("mcBub");
+  const wrap=$("mascot"),btn=$("mcBtn"),bub=$("mcBub"),resetBtn=$("mcReset");
   const head=$("mcHead"),ears=$("mcEars"),face=$("mcFace"),eyes=$("mcEyes"),glasses=$("mcGlasses"),hat=$("mcHat"),hatEyes=$("mcHatEyes"),clawL=$("mcClawL"),clawR=$("mcClawR");
+  const heroEl=document.querySelector(".hero-shell");
   if(!wrap||!btn||!head)return;
-  const msgs=[
-    "Chào mừng đến Hang Cua dưới đáy biển 🦀🌊",
-    "Cuộn xuống sâu hơn để ngắm đàn cá & sứa bơi nha 🐠",
-    "Xem nhanh Showreel 2026 (38 giây) ở đầu mục Dự án 🎬",
-    "Bật nút Nhạc ở góc trên để sóng & biển nhịp theo beat 🎵",
-    "Tải CV PDF 1 trang hoặc ghé Hang Cua liên hệ ở cuối trang nhé ✨"
+
+  const swimMsgs=[
+    "Chào mừng đến bãi biển Hang Cua! Bơi phao chill phết 🛟☀️",
+    "Cuộn xuống dưới để mình chui vào tàu ngầm lặn biển nha 🚤🌊",
+    "Bạn có thể kéo thả mình đi bất cứ góc nào trên màn hình đấy! ✨",
+    "Bấm nút đổi Sáng/Tối ở góc trên để ngắm Mặt trời & Mặt trăng mọc lặn nhé 🌅"
   ];
-  let mi=0,sayT=0,waveT=0,tx=0,ty=0,cx=0,cy=0,hx=0,hy=0,raf=0,lastMove=0;
+  const subMsgs=[
+    "Đang lái tàu ngầm cua khám phá các dự án của Quân 🚤🎬",
+    "Xem nhanh Showreel 2026 (38 giây) ngay đầu mục Dự án nha ✨",
+    "Càng cuộn sâu càng nhiều sinh vật biển sâu & phát sáng đó 🪼",
+    "Bật nút Nhạc ở góc trên để mình quẩy theo beat dưới đại dương 🎵",
+    "Kéo mình sang góc khác hoặc bấm đúp để mình bơi về chỗ cũ nhé 🦀"
+  ];
+
+  let mi=0,sayT=0,waveT=0,morphT=0,cheerT=0,sleepT=0,lastCheer=0;
+  let tx=0,ty=0,cx=0,cy=0,hx=0,hy=0,raf=0,lastMove=0;
+  let mode="swim",hasCustomPos=false,dxVal=0,dyVal=0,ayVal=0;
+  let dragging=false,movedDrag=false,pid=null,sx=0,sy=0,startDx=0,startDy=0,lastPx=0,tiltVal=0;
+
+  function say(text,dur=3200){
+    if(!bub)return;
+    bub.textContent=text;
+    wrap.classList.add("say");
+    clearTimeout(sayT);
+    sayT=setTimeout(()=>wrap.classList.remove("say"),dur);
+  }
+  function triggerWave(dur=1150){
+    wrap.classList.remove("mc-wave");void wrap.offsetWidth;wrap.classList.add("mc-wave");
+    clearTimeout(waveT);waveT=setTimeout(()=>wrap.classList.remove("mc-wave"),dur);
+  }
+  function triggerCheer(dur=1100){
+    const now=performance.now();
+    if(now-lastCheer<6000||dragging)return;
+    lastCheer=now;
+    wrap.classList.remove("mc-cheer");void wrap.offsetWidth;wrap.classList.add("mc-cheer");
+    clearTimeout(cheerT);cheerT=setTimeout(()=>wrap.classList.remove("mc-cheer"),dur);
+  }
+  function resetSleep(){
+    if(wrap.classList.contains("mc-sleep"))wrap.classList.remove("mc-sleep");
+    clearTimeout(sleepT);
+    sleepT=setTimeout(()=>{
+      if(!bgmActive&&!dragging&&!document.hidden)wrap.classList.add("mc-sleep");
+    },11000);
+  }
+
+  function applyPos(){
+    wrap.style.setProperty("--dx",dxVal.toFixed(1)+"px");
+    wrap.style.setProperty("--dy",dyVal.toFixed(1)+"px");
+    wrap.style.setProperty("--ay",ayVal.toFixed(1)+"px");
+    if(innerWidth>=1180){
+      const r=wrap.getBoundingClientRect();
+      wrap.classList.toggle("bub-left",r.left+r.width/2<innerWidth*0.44);
+    }else{
+      wrap.classList.remove("bub-left");
+    }
+  }
+
+  function clampDrag(nx,ny){
+    const w=btn.offsetWidth||124,h=btn.offsetHeight||126;
+    const baseLeft=innerWidth-12-w,baseTop=innerHeight-132-h;
+    const minDx=12-baseLeft,maxDx=innerWidth-12-w-baseLeft;
+    const minDy=74-baseTop,maxDy=innerHeight-16-h-baseTop;
+    return [Math.max(minDx,Math.min(maxDx,nx)),Math.max(minDy,Math.min(maxDy,ny))];
+  }
+
+  function setMode(next,animate){
+    if(next===mode)return;
+    mode=next;
+    wrap.classList.toggle("mode-swim",mode==="swim");
+    wrap.classList.toggle("mode-sub",mode==="sub");
+    if(animate){
+      wrap.classList.remove("mc-morph");void wrap.offsetWidth;wrap.classList.add("mc-morph");
+      clearTimeout(morphT);morphT=setTimeout(()=>wrap.classList.remove("mc-morph"),860);
+      if(!dragging){
+        say(mode==="sub"?"Lặn xuống đại dương bằng tàu ngầm cua thôi! 🚤🌊":"Ngoi lên mặt biển đeo phao chill nào! 🛟☀️",2900);
+      }
+    }
+  }
+
+  function syncDive(){
+    if(heroEl){
+      const hb=heroEl.getBoundingClientRect().bottom;
+      const th=mode==="swim"?innerHeight*0.56:innerHeight*0.64;
+      const next=hb<th?"sub":"swim";
+      if(next!==mode)setMode(next,true);
+    }
+    if(!hasCustomPos&&innerWidth>=1180){
+      const maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+      const p=Math.max(0,Math.min(1,scrollY/maxS));
+      ayVal=mode==="swim"?0:(-10-Math.sin(p*Math.PI)*18);
+      applyPos();
+    }
+  }
 
   function tick(){
     const now=performance.now();
@@ -1785,22 +2046,23 @@ watchRv();
       hat.style.transformOrigin="72px 54px";
     }
     if(hatEyes)hatEyes.style.transform=`translate(${(cx*2.4).toFixed(2)}px,${(cy*1.9).toFixed(2)}px)`;
-    if(bgmActive&&clawL&&clawR&&!wrap.classList.contains("mc-wave")){
+    if(bgmActive&&clawL&&clawR&&!wrap.classList.contains("mc-wave")&&!wrap.classList.contains("mc-cheer")){
       const cw=(beatEnergy*15).toFixed(1);
       clawL.style.transform=`rotate(-${cw}deg)`;
       clawR.style.transform=`rotate(${cw}deg)`;
-    }else if(!wrap.classList.contains("mc-wave")&&clawL&&clawR){
+    }else if(!wrap.classList.contains("mc-wave")&&!wrap.classList.contains("mc-cheer")&&clawL&&clawR){
       clawL.style.transform="";clawR.style.transform="";
     }
-    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||Math.abs(cx-hx)>.005||Math.abs(cy-hy)>.005||(now-lastMove<1800)||bgmActive;
+    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||Math.abs(cx-hx)>.005||Math.abs(cy-hy)>.005||(now-lastMove<1800)||bgmActive||dragging;
     if(moving){raf=requestAnimationFrame(tick)}else{raf=0}
   }
   function wake(){if(!raf)raf=requestAnimationFrame(tick)}
 
   addEventListener("pointermove",e=>{
+    resetSleep();
     const r=btn.getBoundingClientRect();
     if(!r.width)return;
-    const mx=r.left+r.width/2,my=r.top+r.height*.48;
+    const mx=r.left+r.width/2,my=r.top+r.height*.46;
     const dx=(e.clientX-mx)/Math.max(260,innerWidth*.45);
     const dy=(e.clientY-my)/Math.max(220,innerHeight*.45);
     tx=Math.max(-1,Math.min(1,dx));
@@ -1809,15 +2071,90 @@ watchRv();
     wake();
   },{passive:true});
 
-  new MutationObserver(()=>{if(wrap.classList.contains("jamming"))wake()}).observe(wrap,{attributes:true,attributeFilter:["class"]});
+  /* Free Drag & Drop with Inertia Dangle Tilt (Desktop) */
+  btn.addEventListener("pointerdown",e=>{
+    if(innerWidth<1180||e.button!==0)return;
+    pid=e.pointerId;sx=e.clientX;sy=e.clientY;lastPx=e.clientX;
+    startDx=dxVal;startDy=dyVal;movedDrag=false;dragging=false;tiltVal=0;
+    try{btn.setPointerCapture(pid)}catch(_){}
+    resetSleep();
+  });
+  btn.addEventListener("pointermove",e=>{
+    if(pid!==e.pointerId)return;
+    const ox=e.clientX-sx,oy=e.clientY-sy;
+    if(!movedDrag&&Math.hypot(ox,oy)>5){
+      movedDrag=true;dragging=true;hasCustomPos=true;ayVal=0;
+      wrap.classList.add("dragging");
+      wrap.classList.remove("say");
+      wake();
+    }
+    if(dragging){
+      const vx=e.clientX-lastPx;lastPx=e.clientX;
+      tiltVal=tiltVal*.65+Math.max(-18,Math.min(18,vx*1.15))*.35;
+      wrap.style.setProperty("--tilt",tiltVal.toFixed(1)+"deg");
+      [dxVal,dyVal]=clampDrag(startDx+ox,startDy+oy);
+      applyPos();
+    }
+  });
+  function endDrag(e){
+    if(pid!==e.pointerId)return;
+    try{btn.releasePointerCapture(pid)}catch(_){}
+    pid=null;
+    if(dragging){
+      dragging=false;
+      wrap.classList.remove("dragging");
+      wrap.classList.add("dragged");
+      wrap.style.setProperty("--tilt","0deg");
+      say("Đặt mình ở đây chuẩn bài luôn! Bấm ↺ hoặc đúp chuột để về góc cũ nha 🦀",2900);
+    }
+  }
+  btn.addEventListener("pointerup",endDrag);
+  btn.addEventListener("pointercancel",endDrag);
+
+  function resetPosition(){
+    hasCustomPos=false;dxVal=0;dyVal=0;
+    wrap.classList.remove("dragged");
+    syncDive();applyPos();
+    triggerWave();
+    say("Quân Cua bơi về lại góc mặc định rồi nè 🦀✨",2500);
+  }
+  if(resetBtn)resetBtn.addEventListener("click",e=>{e.stopPropagation();resetPosition()});
+  btn.addEventListener("dblclick",()=>{if(hasCustomPos)resetPosition()});
 
   btn.addEventListener("click",()=>{
-    if(bub)bub.textContent=msgs[mi++%msgs.length];
-    wrap.classList.add("say");
-    wrap.classList.remove("mc-wave");void wrap.offsetWidth;wrap.classList.add("mc-wave");
-    clearTimeout(sayT);sayT=setTimeout(()=>wrap.classList.remove("say"),3200);
-    clearTimeout(waveT);waveT=setTimeout(()=>wrap.classList.remove("mc-wave"),1200);
+    if(movedDrag){movedDrag=false;return}
+    resetSleep();
+    const list=mode==="sub"?subMsgs:swimMsgs;
+    say(list[mi++%list.length],3300);
+    triggerWave();
   });
+
+  /* Context reactions: hover Showreel / project cards, toggle theme, scroll dive */
+  const workEl=$("work");
+  if(workEl){
+    workEl.addEventListener("pointerover",e=>{
+      if(e.target.closest(".reel,.card"))triggerCheer();
+    },{passive:true});
+  }
+  const themeBtn=$("theme");
+  if(themeBtn){
+    themeBtn.addEventListener("click",()=>{
+      resetSleep();
+      setTimeout(()=>{
+        const dk=document.documentElement.getAttribute("data-theme")==="dark";
+        triggerWave();
+        say(dk?"Mặt trăng lên rồi! Đèn pha tàu ngầm bật sáng rực 🌙🔦":"Bình minh lên rồi! Nắng biển trong veo luôn ☀️🌊",2800);
+      },240);
+    });
+  }
+
+  new MutationObserver(()=>{if(wrap.classList.contains("jamming")){resetSleep();wake()}}).observe(wrap,{attributes:true,attributeFilter:["class"]});
+  addEventListener("scroll",()=>{resetSleep();syncDive()},{passive:true});
+  addEventListener("resize",()=>{if(hasCustomPos){[dxVal,dyVal]=clampDrag(dxVal,dyVal)}syncDive();applyPos()},{passive:true});
+
+  /* Initial sync without morph splash */
+  if(heroEl&&heroEl.getBoundingClientRect().bottom<innerHeight*0.56){setMode("sub",false)}
+  syncDive();applyPos();resetSleep();
 })();
 
 /* Full-Page 5-Zone Scientific Ocean Dive Engine (0m Sunlight -> 4,000m Abyssal Hang Cua) */
