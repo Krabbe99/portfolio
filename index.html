@@ -418,8 +418,10 @@ button.more:hover::after{transform:translateX(4px)}
 @keyframes mcSubCruise{0%,100%{transform:translateY(0px) rotate(-1.2deg)}50%{transform:translateY(-4.5px) rotate(1.4deg)}}
 
 /* Character breathing, expressions & blink */
+#mcChar{transform-origin:72px 107px;transition:transform .62s cubic-bezier(.22,1,.36,1)}
+.mascot.mode-sub #mcChar{transform:translateY(10px) scale(.64)}
 #mcBody{transform-origin:72px 133px;animation:mcBreathe 3.8s ease-in-out infinite;transition:transform .58s cubic-bezier(.22,1,.36,1),opacity .45s ease}
-.mascot.mode-sub #mcBody{transform:translateY(10px) scale(.86)}
+.mascot.mode-sub #mcBody{transform:translateY(8px) scale(.92)}
 @keyframes mcBreathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.016)}}
 .mc-brows{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .mc-btn:hover .mc-brows,.mascot.mc-wave .mc-brows,.mascot.mc-cheer .mc-brows{transform:translateY(-2px)}
@@ -628,20 +630,32 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
   100%{clip-path:circle(165% at 50% 45%);opacity:0}
 }
 
-/* Above-Sea Hero Sky: Van Gogh Starry Night (Dark) & Starry Day (Light) Continuous Visual LED + Real-Time Sun/Moon */
-.hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#5bb6f2 0%,#94d6fa 42%,#d6f0fc 70%,#fde7cb 90%,#fccba6 100%)}
-.hero-sky-night{position:absolute;inset:0;background:linear-gradient(180deg,#060f28 0%,#0d2152 36%,#173878 66%,#244b86 88%,#1c3f6e 100%);opacity:0;transition:opacity .85s ease;pointer-events:none;z-index:0}
+/* Above-Sea Hero Sky: Authentic Van Gogh Starry Night (Dark) & Starry Day (Light) Continuous Visual LED + Real-Time Sun/Moon */
+.hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#4daee8 0%,#86ccf7 42%,#cdebfa 72%,#fde7cb 92%,#fccba6 100%)}
+.hero-sky-night{position:absolute;inset:0;background:linear-gradient(180deg,#060f28 0%,#0d2152 38%,#173878 72%,#1c3f6e 100%);opacity:0;transition:opacity .85s ease;pointer-events:none;z-index:0}
 :root[data-theme="dark"] .hero-sky-night{opacity:1}
-.sky-vg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,rgba(0,0,0,.45) 93%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 80%,rgba(0,0,0,.45) 93%,transparent 100%)}
-.sky-vg-led{position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1px);background-size:6px 6px;opacity:.22;mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,transparent 98%);mask-image:linear-gradient(180deg,#000 0%,#000 76%,transparent 98%)}
-:root[data-theme="dark"] .sky-vg-led{background-image:radial-gradient(rgba(255,236,166,.26) 1px,transparent 1px);opacity:.30;mix-blend-mode:screen}
-.hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.15);transition:border-color .55s ease}
-.hero-shell .stat span{color:#294b66;transition:color .55s ease}
-:root[data-theme="dark"] .hero-shell .stats,:root[data-theme="dark"] .hero-shell .stat{border-color:rgba(255,222,200,.22)}
-:root[data-theme="dark"] .hero-shell .stat span{color:rgba(232,244,255,.88)}
+.sky-vg-art{position:absolute;inset:-6% -5%;width:110%;height:112%;background-size:cover;background-position:center 38%;pointer-events:none;z-index:1;will-change:transform,opacity,filter;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,rgba(0,0,0,.45) 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 76%,rgba(0,0,0,.45) 90%,transparent 100%);animation:vgSkyFlow 26s ease-in-out infinite alternate}
+.sky-vg-art.vg-day{background-image:url("assets/sky_starry_day.webp");opacity:.88;filter:saturate(1.06) brightness(1.03);transition:opacity .95s ease}
+.sky-vg-art.vg-night{background-image:url("assets/sky_starry_night.webp");opacity:0;filter:saturate(1.18) contrast(1.08) brightness(.96);transition:opacity .95s ease;animation-direction:alternate-reverse}
+:root[data-theme="dark"] .sky-vg-art.vg-day{opacity:0}
+:root[data-theme="dark"] .sky-vg-art.vg-night{opacity:.94}
+@keyframes vgSkyFlow{
+  0%{transform:translate3d(-1.8%,-1.2%,0) scale(1.02) rotate(-.45deg);filter:saturate(1.08) brightness(1.0)}
+  50%{transform:translate3d(1.6%,1.1%,0) scale(1.075) rotate(.45deg);filter:saturate(1.22) brightness(1.08)}
+  100%{transform:translate3d(-.9%,1.5%,0) scale(1.04) rotate(-.25deg);filter:saturate(1.14) brightness(1.03)}
+}
+.sky-vg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.82;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.45) 92%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.45) 92%,transparent 100%)}
+:root[data-theme="dark"] .sky-vg{opacity:.95}
+.sky-vg-led{position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(rgba(255,255,255,.26) 1px,transparent 1px),linear-gradient(110deg,transparent 0%,rgba(255,244,180,.10) 48%,transparent 56%);background-size:5px 5px,240% 100%;background-position:0 0,0% 0;opacity:.34;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 96%);mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 96%);animation:ledSweep 8.5s linear infinite}
+:root[data-theme="dark"] .sky-vg-led{background-image:radial-gradient(rgba(255,236,166,.30) 1px,transparent 1px),linear-gradient(110deg,transparent 0%,rgba(125,211,252,.14) 48%,transparent 56%);opacity:.42;mix-blend-mode:screen}
+@keyframes ledSweep{from{background-position:0 0,200% 0}to{background-position:0 0,-100% 0}}
+.hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.18);transition:border-color .55s ease}
+.hero-shell .stat span{color:#163650;transition:color .55s ease}
+:root[data-theme="dark"] .hero-shell .stats,:root[data-theme="dark"] .hero-shell .stat{border-color:rgba(255,222,200,.24)}
+:root[data-theme="dark"] .hero-shell .stat span{color:rgba(232,244,255,.92)}
 .hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .hero-stars{position:absolute;left:0;top:0;width:100%;height:54%;opacity:0;transition:opacity .95s ease;pointer-events:none;z-index:1}
-:root[data-theme="dark"] .hero-stars{opacity:.65}
+:root[data-theme="dark"] .hero-stars{opacity:.55}
 
 /* Real-Time Orbiting Sun & Moon Celestial Bodies */
 .cel-body{position:absolute;left:0;top:0;width:82px;height:82px;margin:-41px 0 0 -41px;pointer-events:none;z-index:2;will-change:transform,opacity}
@@ -654,10 +668,9 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 .cel-moon-disc svg{width:100%;height:100%;display:block;opacity:1}
 @keyframes sunPulse{from{transform:scale(.96);opacity:.88}to{transform:scale(1.08);opacity:1}}
 
-/* Multi-Layer Drifting Volumetric Clouds (subtle in Light Starry Day, hidden in Dark Starry Night) */
-.sky-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;transition:opacity .85s ease}
-:root[data-theme="dark"] .sky-clouds{opacity:0}
-.cloud{position:absolute;left:0;will-change:transform;opacity:.26;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08));transition:opacity .8s ease}
+/* Multi-Layer Drifting Volumetric Clouds (hidden so Van Gogh painting is 100% unobstructed) */
+.sky-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;opacity:0;transition:opacity .85s ease}
+.cloud{position:absolute;left:0;will-change:transform;opacity:.22;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08));transition:opacity .8s ease}
 :root[data-theme="dark"] .cloud{opacity:.18;filter:drop-shadow(0 8px 18px rgba(6,14,28,.28))}
 .cloud path{transition:fill .8s ease}
 .cloud .c-hi{fill:#ffffff}.cloud .c-mid{fill:#e8f4fc}.cloud .c-sh{fill:#c7e0f2}
@@ -681,13 +694,13 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 :root[data-theme="dark"] .hero-palm-corner{opacity:.52}
 @keyframes cornerPalm{from{transform:rotate(-2.2deg)}to{transform:rotate(2.8deg)}}
 
-.hero-copy{position:relative;z-index:1}
-.hero-copy::before{content:"";position:absolute;inset:-18px -24px;border-radius:28px;background:radial-gradient(ellipse 80% 75% at 38% 48%,rgba(236,248,255,.52) 0%,rgba(236,248,255,.22) 55%,transparent 80%);pointer-events:none;z-index:-1}
-:root[data-theme="dark"] .hero-copy::before{background:radial-gradient(ellipse 80% 75% at 38% 48%,rgba(6,16,42,.56) 0%,rgba(8,22,56,.26) 58%,transparent 82%)}
+.hero-copy{position:relative;z-index:1;padding:18px 22px;border-radius:24px;background:rgba(242,250,255,.68);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.62);box-shadow:0 14px 36px rgba(10,44,74,.14)}
+:root[data-theme="dark"] .hero-copy{background:rgba(7,18,44,.64);border-color:rgba(125,211,252,.22);box-shadow:0 18px 42px rgba(2,8,24,.46)}
+.hero-copy::before{display:none}
 .hero h1 span{background:linear-gradient(120deg,#087496,#e85d3f);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-theme="dark"] .hero h1 span{background:linear-gradient(120deg,#ffe07a,#ff9654);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-copy .role,.hero-copy p.lead{text-shadow:0 1px 12px rgba(234,246,251,.68)}
-:root[data-theme="dark"] .hero-copy .role,:root[data-theme="dark"] .hero-copy p.lead{text-shadow:0 2px 16px rgba(6,15,40,.84)}
+.hero-copy .role,.hero-copy p.lead{text-shadow:none}
+:root[data-theme="dark"] .hero-copy .role,:root[data-theme="dark"] .hero-copy p.lead{text-shadow:0 1px 10px rgba(4,12,32,.65)}
 .wrap.hero{position:relative;z-index:3;padding:22px 20px 6px}
 .hero h1{font-size:clamp(38px,5.8vw,72px);margin:0 0 12px}
 .hero .pills{margin-bottom:12px}
@@ -828,6 +841,8 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <div class="hero-shell">
 <div class="hero-sky" aria-hidden="true">
 <div class="hero-sky-night"></div>
+<div class="sky-vg-art vg-day"></div>
+<div class="sky-vg-art vg-night"></div>
 <canvas id="skyVanGogh" class="sky-vg"></canvas>
 <div class="sky-vg-led"></div>
 <svg class="hero-stars" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMin slice" fill="none">
@@ -1126,8 +1141,9 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <ellipse cx="92" cy="124" rx="40" ry="11" fill="#183854"/>
 </g>
 
-<!-- Quân Cua Character (shifted +20, +15 into 184x186 canvas) -->
-<g id="mcChar" transform="translate(20,15)">
+<!-- Quân Cua Character (shifted +20, +15 into 184x186 canvas; inner #mcChar scales cleanly inside submarine dome) -->
+<g transform="translate(20,15)">
+<g id="mcChar">
 <g id="mcBody">
 <path d="M33 142 C33 121, 46 111, 72 111 C98 111, 111 121, 111 142 C111 146, 106 148, 100 148 L44 148 C38 148, 33 146, 33 142 Z" fill="url(#mcShirtG)" stroke="#142234" stroke-width="2.2" stroke-linejoin="round"/>
 <path d="M39 124 C45 116, 56 113, 72 113 C88 113, 99 116, 105 124" stroke="rgba(255,255,255,.32)" stroke-width="1.5" stroke-linecap="round"/>
@@ -1245,6 +1261,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </g>
 </g>
 </g>
+</g>
 
 <!-- Lifebuoy Front Ring (Mode 1: Surface Swimming) -->
 <g class="mc-swim-part">
@@ -1261,10 +1278,10 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 
 <!-- Submarine Translucent Glass Cockpit Dome (Mode 2: Underwater Dive) -->
 <g class="mc-sub-dome">
-<path d="M44 122 C40 34, 62 12, 92 12 C122 12, 144 34, 140 122 Z" fill="url(#mcSubDomeG)" stroke="#7beaf5" stroke-width="2.1"/>
-<path d="M54 96 C52 54, 65 28, 84 21" stroke="rgba(255,255,255,.68)" stroke-width="3.2" stroke-linecap="round"/>
-<path d="M62 42 C67 34, 74 28, 81 25" stroke="rgba(255,255,255,.44)" stroke-width="2" stroke-linecap="round"/>
-<circle cx="126" cy="48" r="2.4" fill="rgba(255,255,255,.5)"/>
+<path d="M42 122 C38 46, 58 26, 92 26 C126 26, 146 46, 142 122 Z" fill="url(#mcSubDomeG)" stroke="#7beaf5" stroke-width="2.2"/>
+<path d="M53 98 C51 62, 63 40, 84 34" stroke="rgba(255,255,255,.70)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M62 52 C67 45, 74 40, 81 37.5" stroke="rgba(255,255,255,.44)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="127" cy="56" r="2.4" fill="rgba(255,255,255,.52)"/>
 </g>
 
 <!-- Submarine Front Hull (Mode 2: Underwater Dive) -->
@@ -2434,7 +2451,8 @@ watchRv();
       wrap.classList.remove("dragging");
       wrap.classList.add("dragged");
       wrap.style.setProperty("--tilt","0deg");
-      say("Đặt mình ở đây chuẩn bài luôn! Bấm ↺ hoặc đúp chuột để về góc cũ nha 🦀",2900);
+      try{localStorage.setItem("quan_mascot_pos_v1",JSON.stringify({dx:dxVal,dy:dyVal}))}catch(_){}
+      say("Đã lưu vị trí này! Tải lại trang mình vẫn đứng đúng đây (bấm ↺ để về mặc định) 🦀",3200);
     }
   }
   btn.addEventListener("pointerup",endDrag);
@@ -2442,6 +2460,7 @@ watchRv();
 
   function resetPosition(){
     hasCustomPos=false;dxVal=0;dyVal=0;
+    try{localStorage.removeItem("quan_mascot_pos_v1")}catch(_){}
     wrap.classList.remove("dragged");
     syncDive();applyPos();
     triggerWave();
@@ -2449,6 +2468,16 @@ watchRv();
   }
   if(resetBtn)resetBtn.addEventListener("click",e=>{e.stopPropagation();resetPosition()});
   btn.addEventListener("dblclick",()=>{if(hasCustomPos)resetPosition()});
+
+  /* Restore saved custom drag position if user previously placed mascot */
+  try{
+    const saved=JSON.parse(localStorage.getItem("quan_mascot_pos_v1")||"null");
+    if(saved&&typeof saved.dx==="number"&&typeof saved.dy==="number"&&innerWidth>=1180){
+      hasCustomPos=true;ayVal=0;
+      [dxVal,dyVal]=clampDrag(saved.dx,saved.dy);
+      wrap.classList.add("dragged");
+    }
+  }catch(_){}
 
   btn.addEventListener("click",()=>{
     if(movedDrag){movedDrag=false;return}
