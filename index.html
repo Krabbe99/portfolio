@@ -1728,71 +1728,72 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       return (uv-0.5)*s+0.5;
     }
 
-    // Swirl + Wind Flow Field tailored to Van Gogh's Starry Night / Starry Day spirals
+    // Curved Swirl + Wind Flow Field matching "Animated Van Gogh" (Starry Night & Starry Day)
     vec2 flowField(vec2 p, float asp, float nightMix){
-      // Base sweeping sky wind current (left -> right undulating S-wave)
-      vec2 f=vec2(0.95, sin(p.x*6.2831*1.15 + p.y*2.4)*0.42);
+      // Smooth S-curve sky wind flowing left -> right
+      vec2 f=vec2(0.82, sin(p.x*6.2831*1.12 + p.y*2.2)*0.36);
 
-      // 1. Grand Central Spiral Vortex (iconic Starry Night blue-white curl)
-      vec2 c1=mix(vec2(0.41,0.48), vec2(0.48,0.47), nightMix);
+      // Helper-style vortices: (center, radiusSq, strength, dir)
+      // 1. Grand Central Starry Night Spiral
+      vec2 c1=mix(vec2(0.41,0.48), vec2(0.47,0.46), nightMix);
       vec2 d1=p-c1; d1.x*=asp;
       float r1=length(d1)+0.001;
-      float w1=exp(-(r1*r1)/0.056)*2.45;
-      vec2 t1=vec2(-d1.y, d1.x)/r1;
-      t1.x/=asp;
-      f+=t1*w1;
+      vec2 t1=vec2(-d1.y, d1.x)/r1; t1.x/=asp;
+      f+=t1*(exp(-(r1*r1)/0.052)*2.65);
 
-      // 2. Secondary Counter-Swirl Curl (right-mid curl)
+      // 2. Secondary Interlocking Counter-Spiral (right-mid)
       vec2 c2=mix(vec2(0.58,0.63), vec2(0.69,0.58), nightMix);
       vec2 d2=p-c2; d2.x*=asp;
       float r2=length(d2)+0.001;
-      float w2=exp(-(r2*r2)/0.032)*2.05;
-      vec2 t2=vec2(d2.y, -d2.x)/r2;
-      t2.x/=asp;
-      f+=t2*w2;
+      vec2 t2=vec2(d2.y, -d2.x)/r2; t2.x/=asp;
+      f+=t2*(exp(-(r2*r2)/0.028)*2.25);
 
-      // 3. Radiant Sun / Crescent Moon Spinning Halo
-      vec2 c3=mix(vec2(0.63,0.22), vec2(0.89,0.24), nightMix);
+      // 3. Radiant Crescent Moon (Night) / Sun (Day) Spinning Halo
+      vec2 c3=mix(vec2(0.63,0.22), vec2(0.89,0.23), nightMix);
       vec2 d3=p-c3; d3.x*=asp;
       float r3=length(d3)+0.001;
-      float w3=exp(-(r3*r3)/0.038)*1.85;
-      vec2 t3=vec2(-d3.y, d3.x)/r3;
-      t3.x/=asp;
-      f+=t3*w3;
+      vec2 t3=vec2(-d3.y, d3.x)/r3; t3.x/=asp;
+      f+=t3*(exp(-(r3*r3)/0.036)*2.10);
 
-      // 4. Upper-Left Star / Swirl Eddy
-      vec2 c4=vec2(0.14,0.20);
+      // 4. Big Lower-Left Swirling Star Halo (Night) / Upper-Left Swirl (Day)
+      vec2 c4=mix(vec2(0.11,0.12), vec2(0.35,0.68), nightMix);
       vec2 d4=p-c4; d4.x*=asp;
       float r4=length(d4)+0.001;
-      float w4=exp(-(r4*r4)/0.025)*1.55;
-      vec2 t4=vec2(-d4.y, d4.x)/r4;
-      t4.x/=asp;
-      f+=t4*w4;
+      vec2 t4=vec2(-d4.y, d4.x)/r4; t4.x/=asp;
+      f+=t4*(exp(-(r4*r4)/0.018)*1.95);
 
-      // 5. Right-Edge Wave Eddy
-      vec2 c5=vec2(0.88,0.46);
+      // 5. Upper-Mid Star Halo
+      vec2 c5=mix(vec2(0.28,0.10), vec2(0.61,0.12), nightMix);
       vec2 d5=p-c5; d5.x*=asp;
       float r5=length(d5)+0.001;
-      float w5=exp(-(r5*r5)/0.028)*1.45;
-      vec2 t5=vec2(d5.y, -d5.x)/r5;
-      t5.x/=asp;
-      f+=t5*w5;
+      vec2 t5=vec2(d5.y, -d5.x)/r5; t5.x/=asp;
+      f+=t5*(exp(-(r5*r5)/0.014)*1.70);
+
+      // 6. Upper-Left Star Halo & Right Swirl Eddy
+      vec2 c6=mix(vec2(0.88,0.38), vec2(0.22,0.23), nightMix);
+      vec2 d6=p-c6; d6.x*=asp;
+      float r6=length(d6)+0.001;
+      vec2 t6=vec2(-d6.y, d6.x)/r6; t6.x/=asp;
+      f+=t6*(exp(-(r6*r6)/0.016)*1.65);
 
       return f;
     }
 
-    // Dual-phase continuous advection: brushstrokes flow forever with zero jump or loop seam
-    vec3 sampleFlow(sampler2D tex, vec2 uv, vec2 f, float t, float strength){
+    // 2-Step Curved Runge-Kutta (RK2) Advection: brushstrokes bend smoothly along spirals & star halos!
+    vec2 advectRK2(vec2 uv, float amt, float asp, float nm){
+      vec2 k1=flowField(uv, asp, nm);
+      vec2 mid=clamp(uv - k1*(amt*0.5), 0.003, 0.997);
+      vec2 k2=flowField(mid, asp, nm);
+      return clamp(uv - k2*amt, 0.003, 0.997);
+    }
+
+    // Dual-phase continuous cinemagraph advection: zero loop jump, silky smooth forever
+    vec3 sampleFlow(sampler2D tex, vec2 uv, float t, float strength, float asp, float nm){
       float p0=fract(t);
       float p1=fract(t+0.5);
       float w=abs(2.0*p0-1.0);
-      // Organic micro-ripple along paint ridges
-      vec2 rip=vec2(
-        sin(uv.y*16.0 - uTime*1.85)*0.0032,
-        cos(uv.x*14.0 + uTime*1.55)*0.0032
-      );
-      vec2 uv0=clamp(uv - f*(p0-0.5)*strength + rip, 0.003, 0.997);
-      vec2 uv1=clamp(uv - f*(p1-0.5)*strength - rip, 0.003, 0.997);
+      vec2 uv0=advectRK2(uv, (p0-0.5)*strength, asp, nm);
+      vec2 uv1=advectRK2(uv, (p1-0.5)*strength, asp, nm);
       return mix(texture2D(tex, uv0).rgb, texture2D(tex, uv1).rgb, w);
     }
 
@@ -1801,15 +1802,12 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       vec2 uvD=coverUv(vUv, uDayAspect.x/uDayAspect.y, vpAsp);
       vec2 uvN=coverUv(vUv, uNightAspect.x/uNightAspect.y, vpAsp);
 
-      float speed=0.34 + uBeat*0.12;
+      float speed=0.28 + uBeat*0.10;
       float tFlow=uTime*speed;
-      float strength=0.125 + uBeat*0.025;
+      float strength=0.115 + uBeat*0.024;
 
-      vec2 fD=flowField(uvD, vpAsp, 0.0);
-      vec2 fN=flowField(uvN, vpAsp, 1.0);
-
-      vec3 colD=sampleFlow(uDay, uvD, fD, tFlow, strength);
-      vec3 colN=sampleFlow(uNightTex, uvN, fN, tFlow, strength*1.08);
+      vec3 colD=sampleFlow(uDay, uvD, tFlow, strength, vpAsp, 0.0);
+      vec3 colN=sampleFlow(uNightTex, uvN, tFlow, strength*1.08, vpAsp, 1.0);
       vec3 col=mix(colD, colN, uNight);
 
       // Visual LED Luminous Pulse on bright golden/white impasto brushstrokes
