@@ -624,59 +624,65 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
   100%{clip-path:circle(165% at 50% 45%);opacity:0}
 }
 
-/* Above-Sea Hero Sky, Real-Time Sun & Moon Orbit, Drifting Clouds, Beach Island & Horizon Waves */
-.hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#8fd3f4 0%,#bfe6fa 42%,#e8f5fb 70%,#fde7d2 90%,#fccba9 100%)}
-.hero-sky-night{position:absolute;inset:0;background:linear-gradient(180deg,#061124 0%,#0c1f3a 36%,#1a2e4d 64%,#3d324a 84%,#7a4648 96%,#9c584c 100%);opacity:0;transition:opacity .85s ease;pointer-events:none;z-index:0}
+/* Above-Sea Hero Sky: Van Gogh Starry Night (Dark) & Starry Day (Light) Continuous Visual LED + Real-Time Sun/Moon */
+.hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#5bb6f2 0%,#94d6fa 42%,#d6f0fc 70%,#fde7cb 90%,#fccba6 100%)}
+.hero-sky-night{position:absolute;inset:0;background:linear-gradient(180deg,#060f28 0%,#0d2152 36%,#173878 66%,#244b86 88%,#1c3f6e 100%);opacity:0;transition:opacity .85s ease;pointer-events:none;z-index:0}
 :root[data-theme="dark"] .hero-sky-night{opacity:1}
+.sky-vg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,rgba(0,0,0,.45) 93%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 80%,rgba(0,0,0,.45) 93%,transparent 100%)}
+.sky-vg-led{position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1px);background-size:6px 6px;opacity:.22;mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,transparent 98%);mask-image:linear-gradient(180deg,#000 0%,#000 76%,transparent 98%)}
+:root[data-theme="dark"] .sky-vg-led{background-image:radial-gradient(rgba(255,236,166,.26) 1px,transparent 1px);opacity:.30;mix-blend-mode:screen}
 .hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.15);transition:border-color .55s ease}
 .hero-shell .stat span{color:#294b66;transition:color .55s ease}
-:root[data-theme="dark"] .hero-shell .stats,:root[data-theme="dark"] .hero-shell .stat{border-color:rgba(255,222,200,.20)}
-:root[data-theme="dark"] .hero-shell .stat span{color:rgba(232,244,255,.86)}
+:root[data-theme="dark"] .hero-shell .stats,:root[data-theme="dark"] .hero-shell .stat{border-color:rgba(255,222,200,.22)}
+:root[data-theme="dark"] .hero-shell .stat span{color:rgba(232,244,255,.88)}
 .hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .hero-stars{position:absolute;left:0;top:0;width:100%;height:54%;opacity:0;transition:opacity .95s ease;pointer-events:none;z-index:1}
-:root[data-theme="dark"] .hero-stars{opacity:.90}
+:root[data-theme="dark"] .hero-stars{opacity:.65}
 
 /* Real-Time Orbiting Sun & Moon Celestial Bodies */
-.cel-body{position:absolute;left:0;top:0;width:82px;height:82px;margin:-41px 0 0 -41px;pointer-events:none;z-index:1;will-change:transform,opacity}
+.cel-body{position:absolute;left:0;top:0;width:82px;height:82px;margin:-41px 0 0 -41px;pointer-events:none;z-index:2;will-change:transform,opacity}
 .cel-corona{position:absolute;inset:-92px;border-radius:50%;animation:sunPulse 7s ease-in-out infinite alternate}
 .cel-sun .cel-corona{background:radial-gradient(circle,rgba(255,244,196,.74) 0%,rgba(255,204,122,.36) 28%,rgba(255,156,96,.12) 56%,transparent 74%)}
 .cel-sun-disc{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffef5 0%,#ffefad 42%,#ffbe6b 84%,#ff9b4a 100%);box-shadow:0 0 28px rgba(255,222,138,.88),0 0 72px rgba(255,176,94,.52)}
 .cel-sun.sunset .cel-sun-disc{background:radial-gradient(circle at 42% 38%,#fff2cc 0%,#ffc478 38%,#ff8252 78%,#e84d46 100%);box-shadow:0 0 34px rgba(255,134,82,.82),0 0 88px rgba(255,92,72,.44)}
-.cel-moon .cel-corona{background:radial-gradient(circle,rgba(216,244,255,.52) 0%,rgba(123,218,245,.24) 32%,rgba(72,156,214,.09) 56%,transparent 74%)}
-.cel-moon-disc{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#ffffff 0%,#e8f4fc 48%,#bdd6ea 86%,#96b6d2 100%);box-shadow:0 0 26px rgba(206,240,255,.78),0 0 68px rgba(108,210,245,.40);overflow:hidden}
-.cel-moon-disc svg{width:100%;height:100%;display:block;opacity:.42}
+.cel-moon .cel-corona{background:radial-gradient(circle,rgba(255,232,148,.58) 0%,rgba(244,176,82,.26) 32%,rgba(72,156,214,.10) 56%,transparent 74%)}
+.cel-moon-disc{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffdf0 0%,#ffe89e 46%,#f4be5e 86%,#d99232 100%);box-shadow:0 0 28px rgba(255,224,122,.82),0 0 72px rgba(244,162,97,.44);overflow:hidden}
+.cel-moon-disc svg{width:100%;height:100%;display:block;opacity:.28}
 @keyframes sunPulse{from{transform:scale(.96);opacity:.88}to{transform:scale(1.08);opacity:1}}
 
-/* Multi-Layer Drifting Volumetric Clouds */
+/* Multi-Layer Drifting Volumetric Clouds (blended gently with Van Gogh LED swirls) */
 .sky-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.cloud{position:absolute;left:0;will-change:transform;opacity:.84;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08));transition:opacity .8s ease}
-:root[data-theme="dark"] .cloud{opacity:.40;filter:drop-shadow(0 8px 18px rgba(6,14,28,.28))}
+.cloud{position:absolute;left:0;will-change:transform;opacity:.52;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08));transition:opacity .8s ease}
+:root[data-theme="dark"] .cloud{opacity:.18;filter:drop-shadow(0 8px 18px rgba(6,14,28,.28))}
 .cloud path{transition:fill .8s ease}
 .cloud .c-hi{fill:#ffffff}.cloud .c-mid{fill:#e8f4fc}.cloud .c-sh{fill:#c7e0f2}
-:root[data-theme="dark"] .cloud .c-hi{fill:#d2e2f2}
-:root[data-theme="dark"] .cloud .c-mid{fill:#6a7b98}
-:root[data-theme="dark"] .cloud .c-sh{fill:#26324c}
+:root[data-theme="dark"] .cloud .c-hi{fill:#b8d6f5}
+:root[data-theme="dark"] .cloud .c-mid{fill:#3f68a8}
+:root[data-theme="dark"] .cloud .c-sh{fill:#183066}
 .cl-1{top:18px;width:230px;animation:cloudFly 64s linear -12s infinite}
-.cl-2{top:72px;width:180px;opacity:.68;animation:cloudFly 82s linear -44s infinite}
-.cl-3{top:138px;width:260px;opacity:.62;animation:cloudFly 96s linear -68s infinite}
-.cl-4{top:42px;width:148px;opacity:.55;animation:cloudFly 54s linear -28s infinite}
-:root[data-theme="dark"] .cl-2{opacity:.32}:root[data-theme="dark"] .cl-3{opacity:.28}:root[data-theme="dark"] .cl-4{opacity:.26}
+.cl-2{top:72px;width:180px;opacity:.42;animation:cloudFly 82s linear -44s infinite}
+.cl-3{top:138px;width:260px;opacity:.38;animation:cloudFly 96s linear -68s infinite}
+.cl-4{top:42px;width:148px;opacity:.34;animation:cloudFly 54s linear -28s infinite}
+:root[data-theme="dark"] .cl-2{opacity:.15}:root[data-theme="dark"] .cl-3{opacity:.13}:root[data-theme="dark"] .cl-4{opacity:.12}
 @keyframes cloudFly{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 280px))}}
 
 /* Gliding Coastal Seabirds */
 .hero-birds{position:absolute;left:64%;top:96px;width:130px;height:48px;opacity:.48;color:#2b4a66;z-index:2;animation:birdDrift 20s ease-in-out infinite alternate;transition:color .8s ease,opacity .8s ease}
-:root[data-theme="dark"] .hero-birds{color:#b6d4ec;opacity:.46}
+:root[data-theme="dark"] .hero-birds{color:#d8ecff;opacity:.42}
 @keyframes birdDrift{from{transform:translate(0,0)}to{transform:translate(-34px,-10px)}}
 
 /* Overhanging Top-Left Tropical Palm Corner */
-.hero-palm-corner{position:absolute;left:-14px;top:-10px;width:225px;height:165px;pointer-events:none;z-index:1;opacity:.44;transform-origin:0% 0%;animation:cornerPalm 7.5s ease-in-out infinite alternate}
+.hero-palm-corner{position:absolute;left:-14px;top:-10px;width:225px;height:165px;pointer-events:none;z-index:2;opacity:.44;transform-origin:0% 0%;animation:cornerPalm 7.5s ease-in-out infinite alternate}
 :root[data-theme="dark"] .hero-palm-corner{opacity:.52}
 @keyframes cornerPalm{from{transform:rotate(-2.2deg)}to{transform:rotate(2.8deg)}}
 
+.hero-copy{position:relative;z-index:1}
+.hero-copy::before{content:"";position:absolute;inset:-18px -24px;border-radius:28px;background:radial-gradient(ellipse 80% 75% at 38% 48%,rgba(236,248,255,.52) 0%,rgba(236,248,255,.22) 55%,transparent 80%);pointer-events:none;z-index:-1}
+:root[data-theme="dark"] .hero-copy::before{background:radial-gradient(ellipse 80% 75% at 38% 48%,rgba(6,16,42,.56) 0%,rgba(8,22,56,.26) 58%,transparent 82%)}
 .hero h1 span{background:linear-gradient(120deg,#087496,#e85d3f);-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-theme="dark"] .hero h1 span{background:linear-gradient(120deg,#ffc092,#ff6d52);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-copy .role,.hero-copy p.lead{text-shadow:0 1px 12px rgba(234,246,251,.55)}
-:root[data-theme="dark"] .hero-copy .role,:root[data-theme="dark"] .hero-copy p.lead{text-shadow:0 2px 16px rgba(6,17,36,.76)}
+:root[data-theme="dark"] .hero h1 span{background:linear-gradient(120deg,#ffe07a,#ff9654);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy .role,.hero-copy p.lead{text-shadow:0 1px 12px rgba(234,246,251,.68)}
+:root[data-theme="dark"] .hero-copy .role,:root[data-theme="dark"] .hero-copy p.lead{text-shadow:0 2px 16px rgba(6,15,40,.84)}
 .wrap.hero{position:relative;z-index:3;padding:22px 20px 6px}
 .hero h1{font-size:clamp(38px,5.8vw,72px);margin:0 0 12px}
 .hero .pills{margin-bottom:12px}
@@ -817,6 +823,8 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <div class="hero-shell">
 <div class="hero-sky" aria-hidden="true">
 <div class="hero-sky-night"></div>
+<canvas id="skyVanGogh" class="sky-vg"></canvas>
+<div class="sky-vg-led"></div>
 <svg class="hero-stars" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMin slice" fill="none">
 <circle cx="74" cy="48" r="1.3" fill="#e6f5ff" opacity=".72"/><circle cx="168" cy="112" r=".9" fill="#b4ecfa" opacity=".48"/>
 <circle cx="242" cy="34" r="1.5" fill="#fff6eb" opacity=".78"/><circle cx="318" cy="148" r="1" fill="#d8f2ff" opacity=".42"/>
@@ -1590,7 +1598,7 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
     const sc=.86+Math.max(0,elev)*.16;
     el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
     el.style.opacity=op.toFixed(3);
-    return {x,elev,op};
+    return {x,y,elev,op};
   }
 
   function renderOrbit(deg){
@@ -1604,8 +1612,9 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
     const sunInfo=placeBody(sunEl,deg,cx,cy,rx,ry);
     const moonInfo=placeBody(moonEl,deg+180,cx,cy,rx,ry);
     if(sunEl)sunEl.classList.toggle("sunset",sunInfo.elev<.62);
+    const active=sunInfo.op>=moonInfo.op?sunInfo:moonInfo;
+    window.__celPos={x:active.x,y:active.y,op:active.op,isMoon:moonInfo.op>sunInfo.op};
     if(glintEl){
-      const active=sunInfo.op>=moonInfo.op?sunInfo:moonInfo;
       const gx=Math.max(w*.14,Math.min(w*.86,active.x));
       glintEl.style.left=gx.toFixed(1)+"px";
       glintEl.style.opacity=(.35+active.op*.65).toFixed(2);
@@ -1658,6 +1667,264 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
     cancelAnimationFrame(animRaf);
     animRaf=requestAnimationFrame(stepOrbit);
   });
+})();
+
+/* Continuous Van Gogh Starry Night (Dark) / Starry Day (Light) Visual LED Sky Engine */
+(()=>{
+  const cv=$("skyVanGogh"),heroEl=document.querySelector(".hero-shell");
+  if(!cv||!heroEl)return;
+  const ctx=cv.getContext("2d");if(!ctx)return;
+
+  let W=0,H=0,dpr=1,raf=0,visible=true,running=!document.hidden;
+  let nightMix=document.documentElement.dataset.theme==="dark"?1:0;
+
+  // Dual Palettes: Light = Van Gogh Starry Day (cerulean, ivory, sunlit gold, coral); Dark = Original Starry Night (cobalt, ultramarine, ice cyan, cadmium yellow)
+  const dayPal=[[14,152,224],[56,189,248],[255,255,255],[251,191,36],[251,146,60],[147,197,253]];
+  const nightPal=[[26,78,204],[44,116,226],[78,168,255],[255,222,94],[244,162,97],[186,230,253]];
+
+  // 3 Iconic Starry Night Swirling Vortices (normalized coordinates)
+  const vortices=[
+    {x:.23,y:.33,r:.26,dir:-1,str:2.45},
+    {x:.52,y:.28,r:.32,dir:1,str:2.85},
+    {x:.81,y:.38,r:.25,dir:-1,str:2.35}
+  ];
+
+  // 8 Rotating Van Gogh Concentric Star Halos across the upper sky
+  const stars=[
+    {x:.12,y:.18,r:24,sp:.38,ph:0.4,warm:1},
+    {x:.28,y:.14,r:18,sp:-.44,ph:1.9,warm:0},
+    {x:.42,y:.21,r:29,sp:.34,ph:3.1,warm:1},
+    {x:.59,y:.13,r:22,sp:-.42,ph:4.2,warm:1},
+    {x:.73,y:.22,r:32,sp:.32,ph:5.4,warm:1},
+    {x:.88,y:.16,r:20,sp:-.46,ph:2.5,warm:0},
+    {x:.18,y:.44,r:16,sp:.48,ph:1.1,warm:0},
+    {x:.66,y:.42,r:19,sp:-.36,ph:3.8,warm:1}
+  ];
+
+  let strokes=[],sparks=[];
+
+  function lerp(a,b,t){return a+(b-a)*t}
+  function mixRgb(ci,nm,alpha){
+    const d=dayPal[ci],n=nightPal[ci];
+    return `rgba(${(d[0]+(n[0]-d[0])*nm)|0},${(d[1]+(n[1]-d[1])*nm)|0},${(d[2]+(n[2]-d[2])*nm)|0},${alpha.toFixed(3)})`;
+  }
+
+  function flowAngle(nx,ny,t){
+    // Sweeping horizontal Starry Night wind current
+    let vx=1.18+Math.sin(ny*7.5+t*.55)*.34;
+    let vy=Math.sin(nx*5.4-t*.48)*.42+Math.cos(ny*4.8+t*.36)*.22;
+    for(let i=0;i<vortices.length;i++){
+      const v=vortices[i];
+      const dx=nx-v.x,dy=(ny-v.y)*.72;
+      const dist=Math.hypot(dx,dy)+.001;
+      if(dist<v.r*1.55){
+        const inf=Math.exp(-(dist*dist)/(v.r*v.r*.42))*v.str;
+        const tx=-dy/dist*v.dir,ty=dx/dist*v.dir;
+        const pull=-.16;
+        vx+=(tx+dx/dist*pull)*inf;
+        vy+=(ty+dy/dist*pull)*inf;
+      }
+    }
+    return Math.atan2(vy,vx);
+  }
+
+  function initParticles(){
+    const count=W<720?135:235;
+    strokes=Array.from({length:count},(_,i)=>{
+      const ci=i%6;
+      return {
+        x:Math.random()*W,
+        y:Math.random()*H*.86,
+        len:18+Math.random()*28,
+        w:2.2+Math.random()*3.4,
+        sp:26+Math.random()*42,
+        ci,
+        ph:Math.random()*Math.PI*2,
+        life:Math.random()*4.2,
+        maxLife:3.4+Math.random()*3.2
+      };
+    });
+    const sc=W<720?28:52;
+    sparks=Array.from({length:sc},()=>({
+      x:Math.random()*W,
+      y:Math.random()*H*.78,
+      r:1.1+Math.random()*1.8,
+      sp:18+Math.random()*32,
+      ph:Math.random()*Math.PI*2,
+      warm:Math.random()<.62
+    }));
+  }
+
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,1.6);
+    W=heroEl.clientWidth||innerWidth;
+    H=heroEl.clientHeight||680;
+    cv.width=Math.round(W*dpr);
+    cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(!strokes.length)initParticles();
+  }
+
+  function drawImpastoHalo(cx,cy,baseR,rot,nm,warm,alphaScale,beat){
+    const rings=3;
+    for(let k=0;k<rings;k++){
+      const rad=baseR*(.52+k*.36)+beat*(3+k*2);
+      const segs=8+k*4;
+      const dir=k%2===0?1:-1;
+      const col=warm
+        ? (nm>.5
+            ? `rgba(${255},${lerp(236,196,k/2)|0},${lerp(136,72,k/2)|0},${(.34+nm*.34)*alphaScale*(1-k*.22)})`
+            : `rgba(${255},${lerp(245,212,k/2)|0},${lerp(205,112,k/2)|0},${(.32+nm*.26)*alphaScale*(1-k*.22)})`)
+        : `rgba(${lerp(255,168,nm)|0},${lerp(250,224,nm)|0},${255},${(.26+nm*.26)*alphaScale*(1-k*.22)})`;
+      ctx.strokeStyle=col;
+      ctx.lineWidth=Math.max(1.4,3.1-k*.55);
+      ctx.lineCap="round";
+      const arcStep=(Math.PI*2)/segs;
+      for(let s=0;s<segs;s++){
+        const a0=rot*dir+s*arcStep;
+        const a1=a0+arcStep*.56;
+        ctx.beginPath();
+        ctx.arc(cx,cy,rad,a0,a1);
+        ctx.stroke();
+      }
+    }
+    // Glowing LED Star Core
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,baseR*.68);
+    if(warm){
+      g.addColorStop(0,`rgba(255,252,224,${(.58+nm*.34)*alphaScale})`);
+      g.addColorStop(.45,`rgba(255,214,102,${(.26+nm*.24)*alphaScale})`);
+      g.addColorStop(1,"rgba(255,196,80,0)");
+    }else{
+      g.addColorStop(0,`rgba(255,255,255,${(.50+nm*.30)*alphaScale})`);
+      g.addColorStop(.45,`rgba(148,226,255,${(.22+nm*.22)*alphaScale})`);
+      g.addColorStop(1,"rgba(90,190,255,0)");
+    }
+    ctx.fillStyle=g;
+    ctx.beginPath();
+    ctx.arc(cx,cy,baseR*.68,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  let lastTs=0;
+  function frame(ts){
+    if(!running||!visible){raf=0;return}
+    const dt=Math.min(.05,lastTs?(ts-lastTs)/1000:.016);
+    lastTs=ts;
+    const t=ts*.001;
+    const targetNight=document.documentElement.dataset.theme==="dark"?1:0;
+    nightMix+=(targetNight-nightMix)*.055;
+    const beat=typeof beatEnergy==="number"&&bgmActive?beatEnergy:0;
+
+    ctx.clearRect(0,0,W,H);
+
+    // 1. Soft Swirling Vortex Nebula Glows (gives depth behind brushstrokes)
+    ctx.save();
+    for(let i=0;i<vortices.length;i++){
+      const v=vortices[i];
+      const vx=v.x*W,vy=v.y*H,vr=v.r*Math.min(W,H)*1.15;
+      const pulse=.88+Math.sin(t*1.2+i*2.1)*.12+beat*.18;
+      const g=ctx.createRadialGradient(vx,vy,0,vx,vy,vr*pulse);
+      if(nightMix>.5){
+        g.addColorStop(0,`rgba(66,153,255,${.18*nightMix})`);
+        g.addColorStop(.55,`rgba(30,78,186,${.09*nightMix})`);
+        g.addColorStop(1,"rgba(10,28,74,0)");
+      }else{
+        g.addColorStop(0,`rgba(255,244,212,${.20*(1-nightMix)})`);
+        g.addColorStop(.55,`rgba(92,196,248,${.11*(1-nightMix)})`);
+        g.addColorStop(1,"rgba(92,196,248,0)");
+      }
+      ctx.fillStyle=g;
+      ctx.beginPath();
+      ctx.arc(vx,vy,vr*pulse,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 2. Continuous Flowing Van Gogh Visual LED Impasto Brushstrokes
+    ctx.save();
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    for(let i=0;i<strokes.length;i++){
+      const p=strokes[i];
+      p.life+=dt;
+      const ang=flowAngle(p.x/W,p.y/H,t);
+      const spd=p.sp*(1+beat*.45);
+      p.x+=Math.cos(ang)*spd*dt;
+      p.y+=Math.sin(ang)*spd*dt;
+      if(p.life>p.maxLife||p.x<-50||p.x>W+50||p.y<-40||p.y>H*.90){
+        p.x=Math.random()*W;
+        p.y=Math.random()*H*.84;
+        p.life=0;
+      }
+      const env=Math.sin((p.life/p.maxLife)*Math.PI);
+      const ledPulse=.62+.38*Math.sin(t*2.6+p.ph)+beat*.26;
+      const baseAlpha=env*ledPulse*(.42+nightMix*.32);
+
+      // Build 3-step curved oil brushstroke following the local curl field
+      const segLen=p.len/3;
+      let px=p.x,py=p.y;
+      ctx.beginPath();
+      ctx.moveTo(px,py);
+      for(let s=0;s<3;s++){
+        const a=flowAngle(px/W,py/H,t);
+        px+=Math.cos(a)*segLen;
+        py+=Math.sin(a)*segLen;
+        ctx.lineTo(px,py);
+      }
+      // Outer soft LED bloom stroke
+      ctx.lineWidth=p.w*2.15;
+      ctx.strokeStyle=mixRgb(p.ci,nightMix,baseAlpha*.24);
+      ctx.stroke();
+      // Crisp luminous impasto core stroke
+      ctx.lineWidth=p.w;
+      ctx.strokeStyle=mixRgb(p.ci,nightMix,baseAlpha);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3. Rotating Concentric Van Gogh Star Halos (vivid yellow in Starry Night, sunlit prism in Starry Day)
+    ctx.save();
+    ctx.globalCompositeOperation=nightMix>.45?"screen":"lighter";
+    const starVis=lerp(.46,1,nightMix);
+    for(let i=0;i<stars.length;i++){
+      const s=stars[i];
+      const sx=s.x*W,sy=s.y*H;
+      const tw=.82+.18*Math.sin(t*2.1+s.ph);
+      drawImpastoHalo(sx,sy,s.r*(W<720?.72:1),t*s.sp+s.ph,nightMix,s.warm,starVis*tw,beat);
+    }
+
+    // 4. Live Rotating Van Gogh Impasto Rings around the Real-Time Orbiting Sun / Moon
+    const cel=window.__celPos;
+    if(cel&&cel.op>.08){
+      drawImpastoHalo(cel.x,cel.y,W<720?44:58,t*.26,nightMix,true,cel.op*.82,beat);
+    }
+
+    // 5. Kinetic LED Starlight Sparks drifting endlessly along the wind
+    for(let i=0;i<sparks.length;i++){
+      const sp=sparks[i];
+      const ang=flowAngle(sp.x/W,sp.y/H,t);
+      sp.x+=Math.cos(ang)*sp.sp*dt;
+      sp.y+=Math.sin(ang)*sp.sp*dt;
+      if(sp.x<-20)sp.x=W+10;else if(sp.x>W+20)sp.x=-10;
+      if(sp.y<-20||sp.y>H*.84){sp.x=Math.random()*W;sp.y=Math.random()*H*.76}
+      const tw=.35+.65*Math.abs(Math.sin(t*3.1+sp.ph));
+      const a=tw*(.34+nightMix*.52+beat*.18);
+      ctx.fillStyle=sp.warm?`rgba(255,232,138,${a.toFixed(3)})`:`rgba(186,238,255,${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(sp.x,sp.y,sp.r,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    raf=requestAnimationFrame(frame);
+  }
+
+  function start(){if(!raf&&running&&visible){lastTs=0;raf=requestAnimationFrame(frame)}}
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()},{threshold:0}).observe(heroEl);
+  document.addEventListener("visibilitychange",()=>{running=!document.hidden;if(running)start()});
+  addEventListener("resize",resize,{passive:true});
+  resize();
+  start();
 })();
 
 /* Background Music (Auto-Play @ 4.5% Whisper-Soft Ambient Gain) & Real-Time Beat-Synced Waveforms */
