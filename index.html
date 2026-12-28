@@ -542,42 +542,158 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 :root[data-theme="dark"] .mc-btn{filter:drop-shadow(0 0 1px rgba(56,217,232,.46)) drop-shadow(0 12px 22px rgba(10,126,158,.34))}
 :root[data-theme="dark"] .mc-btn:hover{filter:drop-shadow(0 0 2px rgba(123,234,245,.72)) drop-shadow(0 16px 26px rgba(56,217,232,.40))}
 
-/* Above-Sea Hero Sky & Horizon Sunset */
-.hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#d2eefb 0%,#e8f5fc 48%,#fceee1 82%,#f9d7bf 100%)}
-:root[data-theme="dark"] .hero-shell{background:linear-gradient(180deg,#081426 0%,#0f223d 44%,#1c2e4b 72%,#363148 88%,#5c3e45 100%)}
-.hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.14)}
-.hero-shell .stat span{color:#2c4d66}
-:root[data-theme="dark"] .hero-shell .stats,:root[data-theme="dark"] .hero-shell .stat{border-color:rgba(255,222,200,.18)}
-:root[data-theme="dark"] .hero-shell .stat span{color:rgba(226,242,255,.82)}
+/* Above-Sea Hero Sky, Sun, Drifting Clouds, Beach Island & Horizon Waves */
+.hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#8fd3f4 0%,#bfe6fa 42%,#e8f5fb 70%,#fde7d2 90%,#fccba9 100%)}
+:root[data-theme="dark"] .hero-shell{background:linear-gradient(180deg,#061124 0%,#0c1f3a 36%,#1a2e4d 64%,#3d324a 84%,#7a4648 96%,#9c584c 100%)}
+.hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.15)}
+.hero-shell .stat span{color:#294b66}
+:root[data-theme="dark"] .hero-shell .stats,:root[data-theme="dark"] .hero-shell .stat{border-color:rgba(255,222,200,.20)}
+:root[data-theme="dark"] .hero-shell .stat span{color:rgba(232,244,255,.86)}
 .hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.hero-sun{position:absolute;right:8%;bottom:54px;width:min(520px,74vw);height:min(360px,52vw);border-radius:50%;background:radial-gradient(circle at 55% 65%,rgba(255,186,120,.46) 0%,rgba(255,134,98,.20) 42%,transparent 72%);filter:blur(12px);animation:sunPulse 9s ease-in-out infinite alternate}
-:root[data-theme="dark"] .hero-sun{background:radial-gradient(circle at 55% 68%,rgba(255,156,104,.38) 0%,rgba(255,104,84,.18) 40%,transparent 72%)}
-@keyframes sunPulse{from{transform:scale(1);opacity:.88}to{transform:scale(1.06);opacity:1}}
-.hero-stars{position:absolute;left:0;top:0;width:100%;height:58%;opacity:0;pointer-events:none}
-:root[data-theme="dark"] .hero-stars{opacity:.82}
-.hero-birds{position:absolute;right:20%;top:18%;width:120px;height:44px;opacity:.42;color:#3d5672;animation:birdDrift 18s ease-in-out infinite alternate}
-:root[data-theme="dark"] .hero-birds{color:#ffcaa8;opacity:.48}
-@keyframes birdDrift{from{transform:translate(0,0)}to{transform:translate(-26px,-8px)}}
-.hero h1 span{background:linear-gradient(120deg,#0a7e9e,#e85d3f);-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-theme="dark"] .hero h1 span{background:linear-gradient(120deg,#ffb488,#ff6e54);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wrap.hero{padding:52px 20px 26px}
-@media(max-width:720px){.wrap.hero{padding:44px 24px 20px}}
+.hero-stars{position:absolute;left:0;top:0;width:100%;height:54%;opacity:0;pointer-events:none}
+:root[data-theme="dark"] .hero-stars{opacity:.88}
 
-/* 3-Layer Animated Ocean Surface Waves at Hero Bottom */
-.hero-waves{position:relative;z-index:2;width:100%;height:96px;margin-top:6px;overflow:hidden;pointer-events:none;line-height:0}
+/* Realistic Glowing Sun Disc + Atmospheric Corona */
+.hero-sun-wrap{position:absolute;left:56%;top:26px;width:120px;height:120px;transform:translateX(-50%);pointer-events:none;z-index:0}
+.hero-sun-corona{position:absolute;inset:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,196,.72) 0%,rgba(255,204,122,.36) 28%,rgba(255,156,96,.12) 56%,transparent 74%);animation:sunPulse 7s ease-in-out infinite alternate}
+.hero-sun-disc{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffef5 0%,#ffefad 42%,#ffbe6b 84%,#ff9b4a 100%);box-shadow:0 0 28px rgba(255,222,138,.88),0 0 72px rgba(255,176,94,.52)}
+:root[data-theme="dark"] .hero-sun-wrap{top:42px;left:57%}
+:root[data-theme="dark"] .hero-sun-corona{background:radial-gradient(circle,rgba(255,196,124,.58) 0%,rgba(255,126,84,.28) 34%,rgba(255,86,78,.10) 58%,transparent 74%)}
+:root[data-theme="dark"] .hero-sun-disc{width:76px;height:76px;margin:-38px 0 0 -38px;background:radial-gradient(circle at 42% 38%,#fff2cc 0%,#ffc478 38%,#ff8252 78%,#e84d46 100%);box-shadow:0 0 34px rgba(255,134,82,.78),0 0 88px rgba(255,92,72,.42)}
+@keyframes sunPulse{from{transform:scale(.96);opacity:.88}to{transform:scale(1.08);opacity:1}}
+
+/* Multi-Layer Drifting Volumetric Clouds */
+.sky-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;left:0;will-change:transform;opacity:.84;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08))}
+:root[data-theme="dark"] .cloud{opacity:.42;filter:drop-shadow(0 8px 18px rgba(6,14,28,.28))}
+.cloud .c-hi{fill:#ffffff}.cloud .c-mid{fill:#e8f4fc}.cloud .c-sh{fill:#c7e0f2}
+:root[data-theme="dark"] .cloud .c-hi{fill:#ffc8a4}
+:root[data-theme="dark"] .cloud .c-mid{fill:#b57376}
+:root[data-theme="dark"] .cloud .c-sh{fill:#433554}
+.cl-1{top:18px;width:230px;animation:cloudFly 64s linear -12s infinite}
+.cl-2{top:72px;width:180px;opacity:.68;animation:cloudFly 82s linear -44s infinite}
+.cl-3{top:138px;width:260px;opacity:.62;animation:cloudFly 96s linear -68s infinite}
+.cl-4{top:42px;width:148px;opacity:.55;animation:cloudFly 54s linear -28s infinite}
+:root[data-theme="dark"] .cl-2{opacity:.34}:root[data-theme="dark"] .cl-3{opacity:.30}:root[data-theme="dark"] .cl-4{opacity:.28}
+@keyframes cloudFly{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 280px))}}
+
+/* Gliding Coastal Seabirds */
+.hero-birds{position:absolute;left:64%;top:96px;width:130px;height:48px;opacity:.48;color:#2b4a66;animation:birdDrift 20s ease-in-out infinite alternate}
+:root[data-theme="dark"] .hero-birds{color:#ffd0b0;opacity:.55}
+@keyframes birdDrift{from{transform:translate(0,0)}to{transform:translate(-34px,-10px)}}
+
+/* Overhanging Top-Left Tropical Palm Corner */
+.hero-palm-corner{position:absolute;left:-14px;top:-10px;width:225px;height:165px;pointer-events:none;z-index:1;opacity:.44;transform-origin:0% 0%;animation:cornerPalm 7.5s ease-in-out infinite alternate}
+:root[data-theme="dark"] .hero-palm-corner{opacity:.52}
+@keyframes cornerPalm{from{transform:rotate(-2.2deg)}to{transform:rotate(2.8deg)}}
+
+.hero h1 span{background:linear-gradient(120deg,#087496,#e85d3f);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] .hero h1 span{background:linear-gradient(120deg,#ffc092,#ff6d52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap.hero{position:relative;z-index:3;padding:22px 20px 6px}
+.hero h1{font-size:clamp(38px,5.8vw,72px);margin:0 0 12px}
+.hero .pills{margin-bottom:12px}
+.hero .role{margin:0 0 8px}
+.hero p.lead{margin:0 0 18px}
+.hero-media .id-lanyard{height:28px}
+.hero .stats{margin-top:16px}
+.hero .stat{padding:11px 0}
+
+/* Scenic Ocean Horizon Band: Sandy Island + Coconut Palms + Scuttling Crabs + 3-Layer Waves */
+.hero-horizon{position:relative;z-index:2;width:100%;height:152px;margin-top:4px;overflow:visible;pointer-events:none}
+.hero-sun-glint{position:absolute;left:56%;bottom:28px;width:240px;height:74px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 45%,rgba(255,214,138,.42) 0%,rgba(255,148,96,.18) 48%,transparent 76%);z-index:2;animation:sunGlint 4.2s ease-in-out infinite alternate}
+:root[data-theme="dark"] .hero-sun-glint{background:radial-gradient(ellipse at 50% 45%,rgba(255,168,108,.34) 0%,rgba(255,104,76,.14) 50%,transparent 76%)}
+@keyframes sunGlint{from{transform:translateX(-50%) scaleX(.92);opacity:.72}to{transform:translateX(-50%) scaleX(1.08);opacity:1}}
+
+.hero-island{position:absolute;left:max(-8px,calc(50% - 570px));bottom:24px;width:420px;height:164px;z-index:2;display:block;overflow:visible;filter:drop-shadow(0 6px 14px rgba(10,34,54,.18))}
+:root[data-theme="dark"] .hero-island{filter:drop-shadow(0 8px 18px rgba(4,12,24,.42))}
+.isl-sand-top{stop-color:#f4d39c}.isl-sand-mid{stop-color:#dfa96a}.isl-sand-bot{stop-color:#bd8147}
+.isl-sand-back{fill:#e4b97c}.isl-foam{stroke:rgba(255,255,255,.78)}
+.isl-trunk-a{stop-color:#9e6a42}.isl-trunk-b{stop-color:#694226}
+.isl-leaf-a{fill:#2d8c52}.isl-leaf-b{fill:#1d6b3e}.isl-leaf-hi{fill:#52b36c}
+:root[data-theme="dark"] .isl-sand-top{stop-color:#c48866}
+:root[data-theme="dark"] .isl-sand-mid{stop-color:#84554b}
+:root[data-theme="dark"] .isl-sand-bot{stop-color:#44313b}
+:root[data-theme="dark"] .isl-sand-back{fill:#6e4948}
+:root[data-theme="dark"] .isl-foam{stroke:rgba(255,204,168,.46)}
+:root[data-theme="dark"] .isl-trunk-a{stop-color:#6b4139}
+:root[data-theme="dark"] .isl-trunk-b{stop-color:#34222c}
+:root[data-theme="dark"] .isl-leaf-a{fill:#185249}
+:root[data-theme="dark"] .isl-leaf-b{fill:#0e3536}
+:root[data-theme="dark"] .isl-leaf-hi{fill:#2e7d69}
+.palm-crown-1{transform-origin:246px 46px;animation:palmSway 5.4s ease-in-out infinite alternate}
+.palm-crown-2{transform-origin:128px 66px;animation:palmSway 6.3s ease-in-out -1.8s infinite alternate}
+@keyframes palmSway{from{transform:rotate(-3.6deg)}to{transform:rotate(4.2deg)}}
+
+/* Animated Scuttling Beach Crabs */
+.sand-crab{transform-box:fill-box;transform-origin:center}
+.sc-1{animation:crabWalk1 9.5s ease-in-out infinite}
+.sc-2{animation:crabWalk2 12.2s ease-in-out -4s infinite}
+.sc-3{animation:crabWalk3 8.4s ease-in-out -2s infinite}
+@keyframes crabWalk1{
+  0%,8%{transform:translate(0px,0px)}
+  24%{transform:translate(30px,-2px) rotate(-3deg)}
+  34%{transform:translate(36px,0px) rotate(2deg)}
+  50%,58%{transform:translate(52px,3px) rotate(0deg)}
+  76%{transform:translate(20px,-1px) rotate(3deg)}
+  92%,100%{transform:translate(0px,0px)}
+}
+@keyframes crabWalk2{
+  0%,10%{transform:translate(0px,0px)}
+  32%{transform:translate(-34px,-2px) rotate(3deg)}
+  48%,56%{transform:translate(-46px,2px) rotate(0deg)}
+  78%{transform:translate(-18px,-1px) rotate(-3deg)}
+  94%,100%{transform:translate(0px,0px)}
+}
+@keyframes crabWalk3{
+  0%,14%{transform:translate(0px,0px)}
+  42%{transform:translate(22px,2px) rotate(-4deg)}
+  58%,68%{transform:translate(26px,3px) rotate(0deg)}
+  88%,100%{transform:translate(0px,0px)}
+}
+
+/* 3-Layer Animated Ocean Surface Waves */
+.hero-waves{position:absolute;left:0;right:0;bottom:0;height:86px;overflow:hidden;pointer-events:none;line-height:0}
 .wave-layer{position:absolute;left:0;bottom:0;width:200%;height:100%;display:flex;will-change:transform}
 .wave-layer svg{width:50%;height:100%;flex:none;display:block}
-.wave-l1{opacity:.52;animation:waveSlide 24s linear infinite;bottom:14px}
-.wave-l2{opacity:.76;animation:waveSlideRev 17s linear infinite;bottom:6px}
-.wave-l3{opacity:1;animation:waveSlide 12s linear infinite;bottom:-1px}
-.w-back{fill:#8ccde4}.w-mid{fill:#aee0f2}.w-front{fill:#cdeaf6}.w-crest{stroke:rgba(255,255,255,.72)}
-:root[data-theme="dark"] .w-back{fill:#13435e}
-:root[data-theme="dark"] .w-mid{fill:#0e3e59}
-:root[data-theme="dark"] .w-front{fill:#0b3952}
-:root[data-theme="dark"] .w-crest{stroke:rgba(255,190,152,.36)}
+.wave-l1{z-index:1;opacity:.56;animation:waveSlide 24s linear infinite;bottom:14px}
+.wave-l2{z-index:3;opacity:.78;animation:waveSlideRev 17s linear infinite;bottom:5px}
+.wave-l3{z-index:4;opacity:1;animation:waveSlide 12s linear infinite;bottom:-1px}
+.w-back{fill:#85cbe6}.w-mid{fill:#a4dcf2}.w-front{fill:#c2eaf8}.w-crest{stroke:rgba(255,255,255,.78)}
+:root[data-theme="dark"] .w-back{fill:#185a7a}
+:root[data-theme="dark"] .w-mid{fill:#125272}
+:root[data-theme="dark"] .w-front{fill:#0e4e6c}
+:root[data-theme="dark"] .w-crest{stroke:rgba(255,196,154,.40)}
 @keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes waveSlideRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-@media(max-width:720px){.hero-waves{height:68px}}
+
+@media(max-width:860px){
+  .hero-sun-wrap{left:auto;right:26px;top:18px;transform:none}
+  :root[data-theme="dark"] .hero-sun-wrap{left:auto;right:24px;top:22px}
+  .hero-palm-corner{width:165px;height:120px;opacity:.34}
+  .hero-island{left:-12px;width:320px;height:126px;bottom:20px}
+  .hero-horizon{height:142px}
+}
+@media(max-width:720px){
+  .wrap.hero{padding:30px 24px 10px}
+  .hero h1{font-size:clamp(38px,11.5vw,60px)}
+  .hero-palm-corner{width:136px;height:102px;opacity:.30}
+  .hero-sun-wrap{width:84px;height:84px;right:18px;top:16px}
+  .hero-sun-disc{width:50px;height:50px;margin:-25px 0 0 -25px}
+  :root[data-theme="dark"] .hero-sun-disc{width:54px;height:54px;margin:-27px 0 0 -27px}
+  .hero-horizon{height:124px}
+  .hero-island{left:-10px;width:264px;height:104px;bottom:16px}
+  .hero-waves{height:64px}
+}
+
+/* Live Scientific Ocean Depth Gauge (fits cleanly inside right margin on >=1180px) */
+#depthGauge{position:fixed;right:12px;bottom:74px;z-index:24;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(10px);color:var(--ink);font:600 11px/1.2 "SVN-Gilroy","NANG Mont",sans-serif;box-shadow:0 8px 22px color-mix(in srgb,var(--ink) 14%,transparent);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+#depthGauge.show{opacity:.92;transform:none}
+#depthGauge .dg-bar{width:4px;height:24px;border-radius:99px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden;position:relative;flex:none}
+#depthGauge .dg-bar i{display:block;width:100%;height:var(--dp,0%);background:linear-gradient(180deg,var(--acc2),var(--coral));border-radius:99px}
+#depthGauge .dg-txt{display:flex;flex-direction:column;gap:1px}
+#depthGauge .dg-m{font-weight:800;font-size:11.5px;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+#depthGauge .dg-z{color:var(--mute);font-size:9.5px;font-weight:600;white-space:nowrap}
+@media(max-width:1179px){#depthGauge{display:none}}
 
 /* Ocean Floor "Hang Cua" Seabed at #contact & footer */
 #contact{position:relative;padding-bottom:136px}
@@ -588,15 +704,15 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 .sb-back{fill:color-mix(in srgb,var(--sand-top) 76%,transparent)}
 .sb-front{fill:var(--sand-deep)}
 .sb-rim{stroke:color-mix(in srgb,var(--acc) 28%,transparent)}
-.cove-burrow{position:absolute;left:max(126px,calc(50% - 404px));bottom:4px;width:168px;height:86px;display:block}
+.cove-burrow{position:absolute;left:max(126px,calc(50% - 404px));bottom:4px;width:196px;height:92px;display:block}
 .kelp{position:absolute;bottom:0;height:148px;width:86px;transform-origin:50% 100%;animation:kelpSway 6.5s ease-in-out infinite alternate;opacity:.56}
 .kelp.kl{left:-8px}
 .kelp.kr{right:-6px;height:164px;animation-duration:7.6s;animation-delay:-2.2s}
 @keyframes kelpSway{from{transform:skewX(-4deg) rotate(-2deg)}to{transform:skewX(4deg) rotate(3deg)}}
 footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);color:var(--mute);padding:20px 0 30px}
 @media(min-width:1180px){.mascot{z-index:45}}
-@media(max-width:1179px){.cove-burrow{left:auto;right:18px;width:136px;height:70px;bottom:4px}}
-@media(max-width:720px){#contact{padding-bottom:108px}.seabed{height:132px}.kelp{height:104px;width:62px;opacity:.42}.cove-burrow{width:118px;height:60px;right:14px}}
+@media(max-width:1179px){.cove-burrow{left:auto;right:18px;width:152px;height:74px;bottom:4px}}
+@media(max-width:720px){#contact{padding-bottom:108px}.seabed{height:132px}.kelp{height:104px;width:62px;opacity:.42}.cove-burrow{width:132px;height:64px;right:12px}}
 </style>
 </head>
 <body>
@@ -624,9 +740,22 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <circle cx="122" cy="196" r=".8" fill="#d8f2ff" opacity=".32"/><circle cx="612" cy="188" r=".85" fill="#ffe8d4" opacity=".35"/>
 <circle cx="988" cy="166" r=".9" fill="#b4ecfa" opacity=".36"/><circle cx="1162" cy="154" r=".8" fill="#fff3e6" opacity=".34"/>
 </svg>
-<div class="hero-sun"></div>
-<svg class="hero-birds" viewBox="0 0 120 44" fill="none"><path d="M8 24 Q14 16 20 22 Q26 16 32 24 M46 14 Q51 8 56 13 Q61 8 66 14 M82 28 Q86 23 90 27 Q94 23 98 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+<div class="hero-sun-wrap"><div class="hero-sun-corona"></div><div class="hero-sun-disc"></div></div>
+<div class="sky-clouds">
+<svg class="cloud cl-1" viewBox="0 0 240 86" fill="none"><path class="c-sh" d="M22 72 H214 C226 72 234 64 234 54 C234 45 227 38 218 37 C216 20 201 8 182 8 C168 8 156 15 150 26 C144 19 134 15 123 15 C105 15 90 27 86 43 C82 39 76 36 68 36 C55 36 44 45 42 57 C30 57 22 63 22 72 Z"/><path class="c-mid" d="M28 66 H210 C221 66 228 59 228 50 C228 42 221 36 213 35 C211 20 197 9 180 9 C167 9 156 16 150 26 C144 20 135 16 125 16 C108 16 94 27 90 42 C86 38 80 35 72 35 C60 35 50 43 48 54 C36 54 28 59 28 66 Z"/><path class="c-hi" d="M52 54 C56 42 66 36 77 37 C84 23 102 15 123 16 C135 16 144 21 150 28 C156 16 168 10 181 10 C197 10 210 20 212 35 C220 37 226 42 226 49 C208 44 190 46 174 44 C150 40 124 44 100 46 C80 48 64 52 52 54 Z" opacity=".78"/></svg>
+<svg class="cloud cl-2" viewBox="0 0 210 74" fill="none"><path class="c-sh" d="M18 62 H190 C200 62 206 56 206 48 C206 41 200 35 192 34 C190 20 177 10 161 10 C149 10 139 16 134 25 C128 19 119 16 109 16 C94 16 82 26 78 39 C68 37 56 43 52 51 C34 50 18 55 18 62 Z"/><path class="c-mid" d="M24 57 H186 C195 57 201 51 201 44 C201 38 195 33 188 32 C186 20 174 11 159 11 C148 11 138 17 134 25 C128 20 120 17 110 17 C96 17 85 26 81 38 C71 36 60 41 56 49 C38 48 24 52 24 57 Z"/><path class="c-hi" d="M60 47 C65 38 74 34 83 36 C88 23 100 17 112 17 C122 17 129 21 134 26 C140 16 149 11 160 11 C174 11 185 20 187 32 C194 34 199 38 199 43 C172 39 138 41 104 43 C84 44 70 46 60 47 Z" opacity=".74"/></svg>
+<svg class="cloud cl-3" viewBox="0 0 260 80" fill="none"><path class="c-sh" d="M16 68 H242 C252 68 258 61 258 53 C258 45 250 39 240 39 C236 25 222 15 205 15 C192 15 181 21 174 30 C166 21 153 16 138 16 C118 16 101 27 95 43 C86 38 74 38 64 44 C48 42 32 48 26 57 C19 58 16 63 16 68 Z"/><path class="c-mid" d="M22 62 H238 C247 62 252 56 252 49 C252 42 245 37 236 37 C232 24 219 16 203 16 C191 16 180 22 174 30 C166 22 154 17 140 17 C121 17 105 27 99 42 C90 38 79 38 69 43 C54 41 38 47 32 55 C25 56 22 59 22 62 Z"/><path class="c-hi" d="M40 53 C48 44 61 41 72 44 C82 37 92 38 100 42 C106 27 122 17 140 17 C154 17 166 22 174 31 C181 22 191 16 203 16 C219 16 231 24 235 37 C205 37 168 41 124 44 C88 46 60 50 40 53 Z" opacity=".70"/></svg>
+<svg class="cloud cl-4" viewBox="0 0 180 62" fill="none"><path class="c-sh" d="M14 52 H164 C172 52 178 46 178 40 C178 33 172 28 164 28 C160 16 148 8 134 8 C122 8 112 14 107 23 C101 18 92 15 82 15 C68 15 56 24 53 36 C36 35 14 42 14 52 Z"/><path class="c-mid" d="M20 48 H160 C167 48 172 43 172 37 C172 32 167 27 160 27 C156 17 145 9 132 9 C121 9 112 15 107 23 C101 18 93 16 84 16 C71 16 60 24 57 35 C40 34 20 40 20 48 Z"/></svg>
 </div>
+<svg class="hero-birds" viewBox="0 0 130 48" fill="none"><path d="M8 24 Q14 15 21 22 Q28 15 34 24 M48 13 Q53 6 59 12 Q65 6 70 13 M86 29 Q91 23 96 27 Q101 23 106 29 M110 18 Q114 14 118 17 Q122 14 126 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</div>
+<svg class="hero-palm-corner" viewBox="0 0 220 160" fill="none" aria-hidden="true">
+<path class="isl-leaf-b" d="M-8 10 C42 -4, 108 4, 168 36 C126 24, 78 22, 34 28 C14 30, 0 26, -8 10 Z"/>
+<path class="isl-leaf-a" d="M-6 22 C44 18, 114 38, 178 86 C132 62, 82 48, 30 44 C12 42, 0 36, -6 22 Z"/>
+<path class="isl-leaf-hi" d="M-6 20 C42 14, 106 30, 162 66 C118 46, 72 34, 26 32 Z" opacity=".68"/>
+<path class="isl-leaf-b" d="M-10 38 C32 46, 86 78, 128 134 C94 102, 54 78, 12 64 C0 58, -8 50, -10 38 Z"/>
+<path class="isl-leaf-a" d="M-12 56 C20 74, 52 108, 72 152 C46 122, 20 96, -10 78 Z"/>
+</svg>
 <div class="wrap hero">
 <div class="hero-grid">
 <div class="hero-copy">
@@ -642,7 +771,9 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </div>
 <div class="stats" id="stats"></div>
 </div>
-<div class="hero-waves" aria-hidden="true">
+<div class="hero-horizon" aria-hidden="true">
+<div class="hero-sun-glint"></div>
+<div class="hero-waves">
 <div class="wave-layer wave-l1">
 <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="w-back" d="M0,48 C240,86 480,10 720,48 C960,86 1200,10 1440,48 L1440,120 L0,120 Z"/></svg>
 <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="w-back" d="M0,48 C240,86 480,10 720,48 C960,86 1200,10 1440,48 L1440,120 L0,120 Z"/></svg>
@@ -655,6 +786,70 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="w-front" d="M0,68 C260,102 480,34 720,68 C960,102 1180,34 1440,68 L1440,120 L0,120 Z"/><path class="w-crest" d="M0,68 C260,102 480,34 720,68 C960,102 1180,34 1440,68" fill="none" stroke-width="1.6" opacity=".65"/></svg>
 <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="w-front" d="M0,68 C260,102 480,34 720,68 C960,102 1180,34 1440,68 L1440,120 L0,120 Z"/><path class="w-crest" d="M0,68 C260,102 480,34 720,68 C960,102 1180,34 1440,68" fill="none" stroke-width="1.6" opacity=".65"/></svg>
 </div>
+</div>
+<svg class="hero-island" viewBox="0 0 430 164" fill="none">
+<defs>
+<linearGradient id="islSandG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="isl-sand-top"/><stop offset="58%" class="isl-sand-mid"/><stop offset="100%" class="isl-sand-bot"/></linearGradient>
+<linearGradient id="islTrunkG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" class="isl-trunk-a"/><stop offset="100%" class="isl-trunk-b"/></linearGradient>
+</defs>
+<!-- Left companion coconut palm -->
+<path d="M150 122 C142 104, 134 86, 128 66 L136 65 C143 84, 152 102, 162 122 Z" fill="url(#islTrunkG)"/>
+<path d="M132 76 L139 74 M136 86 L144 84 M140 97 L149 95 M145 108 L155 106" stroke="rgba(0,0,0,.22)" stroke-width="1.3" stroke-linecap="round"/>
+<g class="palm-crown-2">
+<path class="isl-leaf-b" d="M128 66 C106 54, 82 58, 66 74 C86 67, 106 67, 128 70 Z"/>
+<path class="isl-leaf-a" d="M128 66 C104 42, 74 36, 54 46 C78 46, 102 52, 128 66 Z"/>
+<path class="isl-leaf-hi" d="M128 66 C118 38, 132 22, 156 20 C142 30, 135 46, 130 66 Z"/>
+<path class="isl-leaf-a" d="M129 66 C148 48, 174 48, 192 62 C172 58, 152 59, 130 69 Z"/>
+<path class="isl-leaf-b" d="M129 67 C146 66, 166 76, 178 92 C162 82, 146 75, 129 71 Z"/>
+<circle cx="126" cy="70" r="3.4" fill="#6b3e24"/><circle cx="132" cy="71" r="3.2" fill="#522e19"/>
+</g>
+<!-- Main tall leaning coconut palm -->
+<path d="M214 124 C224 96, 235 72, 246 46 L256 49 C246 75, 237 100, 229 126 Z" fill="url(#islTrunkG)"/>
+<path d="M242 58 L252 60 M238 69 L248 72 M233 81 L244 84 M228 94 L240 97 M223 107 L236 110" stroke="rgba(0,0,0,.24)" stroke-width="1.5" stroke-linecap="round"/>
+<g class="palm-crown-1">
+<path class="isl-leaf-b" d="M248 46 C220 30, 186 34, 162 56 C190 46, 218 45, 246 50 Z"/>
+<path class="isl-leaf-a" d="M248 46 C214 18, 178 16, 154 28 C184 26, 214 32, 247 46 Z"/>
+<path class="isl-leaf-hi" d="M249 46 C234 16, 244 2, 274 2 C258 14, 253 28, 251 46 Z"/>
+<path class="isl-leaf-a" d="M250 46 C276 20, 314 20, 338 38 C308 32, 280 34, 251 49 Z"/>
+<path class="isl-leaf-hi" d="M251 47 C282 36, 318 44, 344 68 C314 54, 282 49, 251 51 Z" opacity=".9"/>
+<path class="isl-leaf-b" d="M250 48 C274 56, 298 76, 310 100 C290 82, 270 66, 249 52 Z"/>
+<path class="isl-leaf-b" d="M246 48 C222 56, 198 72, 184 94 C204 78, 224 64, 247 52 Z"/>
+<circle cx="244" cy="52" r="4.2" fill="#6b3e24"/><circle cx="252" cy="53" r="4.0" fill="#522e19"/><circle cx="248" cy="57" r="3.8" fill="#7c4b2c"/>
+</g>
+<!-- Layered Sandy Island Mound & Coastal Grass -->
+<path class="isl-sand-back" d="M46 140 C98 112, 166 106, 232 114 C290 121, 336 128, 378 144 Z"/>
+<path d="M12 148 C62 116, 142 108, 224 114 C302 120, 362 130, 412 150 L412 162 L12 162 Z" fill="url(#islSandG)"/>
+<path class="isl-foam" d="M18 149 C74 143, 146 146, 226 145 C304 144, 360 147, 404 151" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+<!-- Beach grass tufts, pebbles & tiny starfish -->
+<path class="isl-leaf-a" d="M168 121 Q164 111 158 109 M170 121 Q171 109 175 107 M173 121 Q178 112 184 111 M238 123 Q242 112 248 110 M235 123 Q232 113 227 111" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:#2b7a4f"/>
+<ellipse cx="118" cy="134" rx="7" ry="3.2" fill="rgba(54,36,28,.35)"/>
+<ellipse cx="332" cy="139" rx="6" ry="2.8" fill="rgba(54,36,28,.32)"/>
+<path d="M292 135 l2.2-4.6 2.2 4.6 4.8.6-3.5 3.3.9 4.8-4.4-2.3-4.4 2.3.9-4.8-3.5-3.3z" fill="#ff8462" opacity=".88"/>
+<!-- Animated Little Red Crabs Scuttling Across the Sand -->
+<g transform="translate(92,124)"><g class="sand-crab sc-1">
+<path d="M-8 1 L-12 5 M-6 3 L-10 7 M-4 4 L-6 8 M8 1 L12 5 M6 3 L10 7 M4 4 L6 8" stroke="#b8242e" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M-7 -2 C-12 -5, -13 -10, -9 -11 C-7 -9, -6 -7, -5 -4 M7 -2 C12 -5, 13 -10, 9 -11 C7 -9, 6 -7, 5 -4" stroke="#ef4c43" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<ellipse cx="0" cy="0" rx="7.5" ry="5.2" fill="#e63b48"/>
+<ellipse cx="0" cy="-1" rx="5" ry="2.8" fill="#ff9276" opacity=".45"/>
+<circle cx="-3" cy="-5.2" r="1.4" fill="#fff"/><circle cx="3" cy="-5.2" r="1.4" fill="#fff"/>
+<circle cx="-3" cy="-5.2" r=".7" fill="#091522"/><circle cx="3" cy="-5.2" r=".7" fill="#091522"/>
+</g></g>
+<g transform="translate(268,125) scale(.88)"><g class="sand-crab sc-2">
+<path d="M-8 1 L-12 5 M-6 3 L-10 7 M-4 4 L-6 8 M8 1 L12 5 M6 3 L10 7 M4 4 L6 8" stroke="#b8242e" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M-7 -2 C-12 -5, -13 -10, -9 -11 C-7 -9, -6 -7, -5 -4 M7 -2 C12 -5, 13 -10, 9 -11 C7 -9, 6 -7, 5 -4" stroke="#ff7d5c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<ellipse cx="0" cy="0" rx="7.5" ry="5.2" fill="#ef4c43"/>
+<ellipse cx="0" cy="-1" rx="5" ry="2.8" fill="#ffb89e" opacity=".45"/>
+<circle cx="-3" cy="-5.2" r="1.4" fill="#fff"/><circle cx="3" cy="-5.2" r="1.4" fill="#fff"/>
+<circle cx="-3" cy="-5.2" r=".7" fill="#091522"/><circle cx="3" cy="-5.2" r=".7" fill="#091522"/>
+</g></g>
+<g transform="translate(332,134) scale(.72)"><g class="sand-crab sc-3">
+<path d="M-8 1 L-12 5 M-6 3 L-10 7 M8 1 L12 5 M6 3 L10 7" stroke="#b8242e" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M-7 -2 C-11 -5, -12 -9, -8 -10 M7 -2 C11 -5, 12 -9, 8 -10" stroke="#ef4c43" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<ellipse cx="0" cy="0" rx="7.2" ry="5" fill="#e63b48"/>
+<circle cx="-2.8" cy="-4.8" r="1.3" fill="#fff"/><circle cx="2.8" cy="-4.8" r="1.3" fill="#fff"/>
+<circle cx="-2.8" cy="-4.8" r=".65" fill="#091522"/><circle cx="2.8" cy="-4.8" r=".65" fill="#091522"/>
+</g></g>
+</svg>
 </div>
 </div>
 
@@ -726,25 +921,37 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <path class="sb-front" d="M0,132 C260,104 480,152 780,124 C1080,96 1280,144 1440,122 L1440,180 L0,180 Z"/>
 <path class="sb-rim" d="M0,132 C260,104 480,152 780,124 C1080,96 1280,144 1440,122" fill="none" stroke-width="1.5"/>
 </svg>
-<svg class="cove-burrow" viewBox="0 0 180 92" fill="none">
+<svg class="cove-burrow" viewBox="0 0 210 96" fill="none">
 <defs>
-<radialGradient id="coveGlow" cx="50%" cy="88%" r="60%"><stop offset="0%" stop-color="#ffa873" stop-opacity=".72"/><stop offset="58%" stop-color="#ff6e54" stop-opacity=".22"/><stop offset="100%" stop-color="#ff6e54" stop-opacity="0"/></radialGradient>
+<radialGradient id="coveGlow" cx="50%" cy="88%" r="60%"><stop offset="0%" stop-color="#ffa873" stop-opacity=".75"/><stop offset="58%" stop-color="#ff6e54" stop-opacity=".24"/><stop offset="100%" stop-color="#ff6e54" stop-opacity="0"/></radialGradient>
 <linearGradient id="coveMound" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--sand-top)"/><stop offset="100%" stop-color="var(--sand-deep)"/></linearGradient>
 </defs>
-<path d="M6 80 C16 36, 40 22, 64 22 C88 22, 112 36, 124 80 Z" fill="url(#coveMound)" stroke="color-mix(in srgb,var(--acc) 24%,transparent)" stroke-width="1.3"/>
-<path d="M36 80 C38 48, 48 38, 64 38 C80 38, 90 48, 92 80 Z" fill="#060f1a"/>
-<path d="M39 80 C41 51, 50 42, 64 42 C78 42, 87 51, 89 80 Z" fill="url(#coveGlow)"/>
-<ellipse cx="64" cy="80" rx="28" ry="4.5" fill="url(#coveGlow)" opacity=".55"/>
-<circle cx="56" cy="64" r="2.2" fill="#ffe7cf"/><circle cx="72" cy="64" r="2.2" fill="#ffe7cf"/>
-<circle cx="56.5" cy="64" r="1" fill="#060f1a"/><circle cx="72.5" cy="64" r="1" fill="#060f1a"/>
-<ellipse cx="108" cy="79" rx="10" ry="5" fill="color-mix(in srgb,var(--sand-top) 78%,#091b2a)"/>
-<ellipse cx="20" cy="79" rx="8" ry="4" fill="color-mix(in srgb,var(--sand-top) 72%,#091b2a)"/>
+<!-- Subtle deep-sea glowing anemone on left rock -->
+<path d="M12 81 Q8 71 5 67 M15 80 Q13 69 12 64 M18 80 Q19 69 22 65 M21 81 Q25 72 28 69" stroke="color-mix(in srgb,var(--acc) 72%,transparent)" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="5" cy="67" r="1.4" fill="#7beaf5"/><circle cx="12" cy="64" r="1.4" fill="#7beaf5"/><circle cx="22" cy="65" r="1.4" fill="#ff9e82"/><circle cx="28" cy="69" r="1.3" fill="#7beaf5"/>
+<!-- Hang Cua sand burrow -->
+<path d="M16 82 C26 38, 50 24, 74 24 C98 24, 122 38, 134 82 Z" fill="url(#coveMound)" stroke="color-mix(in srgb,var(--acc) 26%,transparent)" stroke-width="1.3"/>
+<path d="M46 82 C48 50, 58 40, 74 40 C90 40, 100 50, 102 82 Z" fill="#040a14"/>
+<path d="M49 82 C51 53, 60 44, 74 44 C88 44, 97 53, 99 82 Z" fill="url(#coveGlow)"/>
+<ellipse cx="74" cy="82" rx="28" ry="4.5" fill="url(#coveGlow)" opacity=".58"/>
+<circle cx="66" cy="66" r="2.2" fill="#ffe7cf"/><circle cx="82" cy="66" r="2.2" fill="#ffe7cf"/>
+<circle cx="66.5" cy="66" r="1" fill="#040a14"/><circle cx="82.5" cy="66" r="1" fill="#040a14"/>
+<ellipse cx="118" cy="81" rx="10" ry="5" fill="color-mix(in srgb,var(--sand-top) 78%,#091b2a)"/>
+<ellipse cx="30" cy="81" rx="8" ry="4" fill="color-mix(in srgb,var(--sand-top) 72%,#091b2a)"/>
+<!-- Seabed crab footprints + animated abyssal crab scuttling outside Hang Cua -->
 <g fill="color-mix(in srgb,var(--coral) 50%,transparent)">
-<circle cx="126" cy="79" r="1.4"/><circle cx="130" cy="83" r="1.3"/>
-<circle cx="140" cy="77" r="1.4"/><circle cx="144" cy="81" r="1.3"/>
-<circle cx="154" cy="79" r="1.3"/><circle cx="158" cy="83" r="1.2"/>
-<circle cx="168" cy="78" r="1.2"/><circle cx="172" cy="82" r="1.1"/>
+<circle cx="134" cy="82" r="1.3"/><circle cx="138" cy="86" r="1.2"/>
+<circle cx="146" cy="81" r="1.3"/><circle cx="150" cy="85" r="1.2"/>
+<circle cx="182" cy="82" r="1.2"/><circle cx="186" cy="86" r="1.1"/>
 </g>
+<g transform="translate(164,77) scale(.86)"><g class="sand-crab sc-3">
+<path d="M-8 1 L-12 5 M-6 3 L-10 7 M-4 4 L-6 8 M8 1 L12 5 M6 3 L10 7 M4 4 L6 8" stroke="#c82d38" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M-7 -2 C-12 -5, -13 -10, -9 -11 C-7 -9, -6 -7, -5 -4 M7 -2 C12 -5, 13 -10, 9 -11 C7 -9, 6 -7, 5 -4" stroke="#ff7d5c" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+<ellipse cx="0" cy="0" rx="7.4" ry="5.1" fill="#e63b48"/>
+<ellipse cx="0" cy="-1" rx="4.8" ry="2.6" fill="#ff9e82" opacity=".48"/>
+<circle cx="-3" cy="-5.2" r="1.4" fill="#fff"/><circle cx="3" cy="-5.2" r="1.4" fill="#fff"/>
+<circle cx="-3" cy="-5.2" r=".7" fill="#040a14"/><circle cx="3" cy="-5.2" r=".7" fill="#040a14"/>
+</g></g>
 </svg>
 </div>
 <div class="wrap">
@@ -894,6 +1101,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </div></section>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
+<div id="depthGauge" aria-hidden="true"><span class="dg-bar"><i id="dgFill"></i></span><span class="dg-txt"><span class="dg-m" id="dgM">0 m</span><span class="dg-z" id="dgZ">Mặt biển</span></span></div>
 <button id="btt" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
 
 <script>
@@ -1498,11 +1706,12 @@ watchRv();
   });
 })();
 
-/* Full-Page Depth-Reactive Underwater Ocean Engine (Shallows -> Reef -> Deep Abyss -> Hang Cua) */
+/* Full-Page 5-Zone Scientific Ocean Dive Engine (0m Sunlight -> 4,000m Abyssal Hang Cua) */
 (()=>{
   const cv=$("oceanCanvas"),heroEl=document.querySelector(".hero-shell");if(!cv)return;
   const ctx=cv.getContext("2d");if(!ctx)return;
-  let W=0,H=0,raf=0,running=!document.hidden,sy=scrollY,mx=.5,my=.5;
+  const dgEl=$("depthGauge"),dgFill=$("dgFill"),dgM=$("dgM"),dgZ=$("dgZ");
+  let W=0,H=0,raf=0,running=!document.hidden,sy=scrollY,mx=.5,my=.5,lastDg="";
 
   function makeBeamSprite(r,g,b){
     const c=document.createElement("canvas");
@@ -1522,72 +1731,80 @@ watchRv();
     x.putImageData(img,0,0);
     return c;
   }
-  const rayDark=makeBeamSprite(108,236,252);
+  const rayDark=makeBeamSprite(118,240,255);
   const rayLight=makeBeamSprite(255,255,255);
 
-  // Lerp RGB across ocean depth stops (0=Shallows right below Hero waves, 1=Abyssal Hang Cua floor)
-  const darkTop=[[11,57,82],[7,40,63],[4,24,44],[3,14,28]];
-  const darkBot=[[8,42,64],[4,25,45],[3,14,27],[2,9,18]];
-  const lightTop=[[205,234,246],[182,226,242],[159,211,234],[144,198,226]];
-  const lightBot=[[182,225,243],[158,211,233],[140,197,223],[126,184,214]];
+  // 5 Scientific Ocean Depth Stops: Sunlight -> Reef Drop-off -> Twilight -> Midnight -> Abyssal Hang Cua
+  const darkTop=[[14,78,108],[7,42,68],[3,18,36],[2,8,18],[1,4,10]];
+  const darkBot=[[9,54,82],[4,26,48],[2,11,24],[1,4,11],[1,3,7]];
+  const lightTop=[[194,234,248],[166,217,238],[140,196,222],[118,174,205],[106,160,194]];
+  const lightBot=[[170,222,242],[144,202,228],[120,179,210],[104,160,194],[94,148,182]];
   function sampleRGB(stops,d){
     const s=Math.max(0,Math.min(1,d))*(stops.length-1);
     const i=Math.min(stops.length-2,Math.floor(s)),f=s-i;
     const a=stops[i],b=stops[i+1];
     return `rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`;
   }
+  function zoneVis(depth,dMin,dMax){
+    if(depth<dMin-.1||depth>dMax+.1)return 0;
+    const fIn=Math.min(1,Math.max(0,(depth-(dMin-.1))/.14));
+    const fOut=Math.min(1,Math.max(0,((dMax+.1)-depth)/.14));
+    return Math.min(fIn,fOut);
+  }
 
-  // 3 graceful schools of swimming fish + solo reef swimmers
+  // ZONE 1 (0-200m Sunlight): Reef fish schools + Angelfish + Green Sea Turtle
   const fish=[];
   const schools=[
-    {n:6,dir:1,y:.26,spd:26,sz:12,dMin:.0,dMax:.72,ph:0},
-    {n:5,dir:-1,y:.56,spd:21,sz:15,dMin:.06,dMax:.88,ph:2.3},
-    {n:5,dir:1,y:.74,spd:17,sz:10,dMin:.16,dMax:.96,ph:4.7}
+    {n:6,dir:1,y:.25,spd:26,sz:12,dMin:.0,dMax:.38,ph:0,col:0},
+    {n:5,dir:-1,y:.56,spd:21,sz:14,dMin:.0,dMax:.44,ph:2.3,col:1},
+    {n:7,dir:1,y:.42,spd:28,sz:9,dMin:.16,dMax:.56,ph:4.1,col:2} // Mid-water sardine/lanternfish school
   ];
   schools.forEach((sc,si)=>{
     for(let i=0;i<sc.n;i++){
       fish.push({
-        x:((si*.34+i*.065)%1.1)-.05,
-        y:sc.y+(i%3-1)*.048+(Math.sin(i*2.1)*.022),
-        dir:sc.dir,
-        spd:sc.spd*(.88+(i%3)*.11),
-        sz:sc.sz*(.82+(i%4)*.14),
-        ph:sc.ph+i*1.15,
-        dMin:sc.dMin,dMax:sc.dMax,
-        accent:i===0&&si===1
+        x:((si*.31+i*.062)%1.1)-.05,
+        y:sc.y+(i%3-1)*.042+(Math.sin(i*2.1)*.018),
+        dir:sc.dir,spd:sc.spd*(.88+(i%3)*.11),sz:sc.sz*(.84+(i%4)*.12),
+        ph:sc.ph+i*1.1,dMin:sc.dMin,dMax:sc.dMax,
+        accent:sc.col===1&&i<2,lantern:sc.col===2
       });
     }
   });
-  // 2 graceful larger angel/reef fish
-  fish.push({x:.18,y:.42,dir:1,spd:14,sz:24,ph:1.1,dMin:.04,dMax:.78,reef:true});
-  fish.push({x:.82,y:.64,dir:-1,spd:12,sz:21,ph:3.8,dMin:.18,dMax:.90,reef:true});
+  fish.push({x:.16,y:.40,dir:1,spd:14,sz:24,ph:1.1,dMin:.0,dMax:.40,reef:true});
+  fish.push({x:.84,y:.66,dir:-1,spd:12,sz:21,ph:3.8,dMin:.02,dMax:.46,reef:true});
 
-  // 1 majestic manta ray gliding slowly across mid-deep water
-  const manta={x:-.15,y:.48,dir:1,spd:11,sz:52,ph:.4};
+  const turtle={x:.78,y:.34,dir:-1,spd:13,sz:32,ph:.7};
 
-  // 3 bioluminescent translucent jellyfish drifting peacefully upward
+  // ZONE 2 (200-600m Reef Drop-off): Ocean Shark + Giant Manta Ray
+  const shark={x:.12,y:.30,dir:1,spd:18,sz:58,ph:1.4};
+  const manta={x:.82,y:.64,dir:-1,spd:12,sz:52,ph:.4};
+
+  // ZONE 3 (600-1,500m Twilight): Humpback Whale + Giant Squid + Bioluminescent Jellyfish
+  const whale={x:.20,y:.36,dir:1,spd:7.5,sz:118,ph:.3};
+  const squid={x:.82,y:.62,dir:-1,spd:14,sz:34,ph:2.1};
   const jellies=[
-    {x:.11,y:.68,sz:22,spd:.011,ph:0.4,tint:0},
-    {x:.88,y:.42,sz:26,spd:.009,ph:2.6,tint:1},
-    {x:.76,y:.84,sz:18,spd:.013,ph:4.8,tint:0}
+    {x:.10,y:.66,sz:23,spd:.011,ph:0.4,tint:0},
+    {x:.89,y:.38,sz:26,spd:.009,ph:2.6,tint:1},
+    {x:.77,y:.84,sz:18,spd:.013,ph:4.8,tint:2},
+    {x:.16,y:.22,sz:17,spd:.010,ph:5.9,tint:0}
   ];
 
-  // 18 rising micro-bubbles
-  const bubbles=Array.from({length:18},(_,i)=>({
-    x:((i*.061+.04)%0.92)+.04,
-    y:(i*.17)%1,
-    r:1.2+(i%4)*.75,
-    spd:.016+(i%5)*.005,
-    ph:i*1.7
-  }));
+  // ZONE 4 (1,500-3,500m Midnight): 2 Deep-Sea Anglerfish + 2 Bioluminescent Comb Jellies
+  const anglers=[
+    {x:.14,y:.46,dir:1,spd:7.2,sz:32,ph:0.8},
+    {x:.86,y:.74,dir:-1,spd:6.4,sz:27,ph:3.7}
+  ];
+  const combs=[
+    {x:.14,y:.78,sz:20,spd:.008,ph:1.1},
+    {x:.84,y:.28,sz:17,spd:.010,ph:4.2}
+  ];
 
-  // 24 serene deep-sea bioluminescent plankton motes
-  const motes=Array.from({length:24},(_,i)=>({
-    x:((i*.079+.03)%0.94)+.03,
-    y:((i*.137+.08)%0.86)+.07,
-    r:1.1+(i%3)*.7,
-    ph:i*1.35,
-    spd:.45+(i%4)*.18
+  // Rising micro-bubbles & Deep-sea marine snow / bioluminescent plankton
+  const bubbles=Array.from({length:20},(_,i)=>({
+    x:((i*.057+.04)%0.92)+.04,y:(i*.17)%1,r:1.1+(i%4)*.75,spd:.016+(i%5)*.005,ph:i*1.7
+  }));
+  const motes=Array.from({length:34},(_,i)=>({
+    x:((i*.073+.03)%0.94)+.03,y:((i*.131+.06)%0.88)+.06,r:1.0+(i%3)*.65,ph:i*1.35,spd:.42+(i%4)*.18,hue:i%3
   }));
 
   const rays=[
@@ -1598,50 +1815,105 @@ watchRv();
 
   function drawFish(f,t,dark,alpha){
     const px=f.x*W,py=f.y*H+Math.sin(t*.0014+f.ph)*7;
-    const wag=Math.sin(t*.0075+f.ph)*f.sz*.22;
-    const s=f.sz;
-    ctx.save();
-    ctx.translate(px,py);
-    ctx.scale(f.dir,1);
+    const wag=Math.sin(t*.0075+f.ph)*f.sz*.22,s=f.sz;
+    ctx.save();ctx.translate(px,py);ctx.scale(f.dir,1);
     const col=f.accent
-      ? (dark?`rgba(255,152,118,${(alpha*1.15).toFixed(3)})`:`rgba(214,92,66,${(alpha*1.1).toFixed(3)})`)
-      : (dark?`rgba(126,226,245,${alpha.toFixed(3)})`:`rgba(14,88,120,${alpha.toFixed(3)})`);
+      ?(dark?`rgba(255,156,112,${(alpha*1.15).toFixed(3)})`:`rgba(214,92,66,${(alpha*1.1).toFixed(3)})`)
+      :(dark?`rgba(132,232,248,${alpha.toFixed(3)})`:`rgba(12,84,116,${alpha.toFixed(3)})`);
     ctx.fillStyle=col;
-    // Sleek tapered fish body
     ctx.beginPath();
     if(f.reef){
-      ctx.moveTo(s*.72,0);
-      ctx.quadraticCurveTo(s*.18,-s*.58,-s*.55,-s*.16);
-      ctx.lineTo(-s*.55,s*.16);
-      ctx.quadraticCurveTo(s*.18,s*.58,s*.72,0);
+      ctx.moveTo(s*.72,0);ctx.quadraticCurveTo(s*.18,-s*.58,-s*.55,-s*.16);
+      ctx.lineTo(-s*.55,s*.16);ctx.quadraticCurveTo(s*.18,s*.58,s*.72,0);
     }else{
-      ctx.moveTo(s*.75,0);
-      ctx.quadraticCurveTo(s*.18,-s*.36,-s*.58,-s*.08);
-      ctx.lineTo(-s*.58,s*.08);
-      ctx.quadraticCurveTo(s*.18,s*.36,s*.75,0);
+      ctx.moveTo(s*.75,0);ctx.quadraticCurveTo(s*.18,-s*.34,-s*.58,-s*.08);
+      ctx.lineTo(-s*.58,s*.08);ctx.quadraticCurveTo(s*.18,s*.34,s*.75,0);
     }
     ctx.closePath();ctx.fill();
-    // Wiggling forked tail fin
+    ctx.beginPath();ctx.moveTo(-s*.50,0);ctx.lineTo(-s*.96,-s*.30+wag);
+    ctx.quadraticCurveTo(-s*.74,wag*.45,-s*.96,s*.30+wag);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(s*.08,-s*.22);ctx.quadraticCurveTo(-s*.12,-s*.52,-s*.30,-s*.15);ctx.closePath();ctx.fill();
+    if(f.lantern&&dark){
+      // Bioluminescent photophores along lanternfish belly
+      ctx.fillStyle=`rgba(130,248,255,${Math.min(.65,alpha*2.2).toFixed(3)})`;
+      for(let k=-2;k<=2;k++){ctx.beginPath();ctx.arc(k*s*.18,s*.12,1.1,0,6.283);ctx.fill()}
+    }
+    ctx.restore();
+  }
+
+  function drawTurtle(t,dark,alpha){
+    const px=turtle.x*W,py=turtle.y*H+Math.sin(t*.0011+turtle.ph)*10;
+    const flap=Math.sin(t*.0026+turtle.ph),s=turtle.sz;
+    ctx.save();ctx.translate(px,py);ctx.scale(turtle.dir,1);
+    const col=dark?`rgba(116,222,228,${alpha.toFixed(3)})`:`rgba(14,90,112,${alpha.toFixed(3)})`;
+    const hi=dark?`rgba(182,248,252,${(alpha*.55).toFixed(3)})`:`rgba(255,255,255,${(alpha*.45).toFixed(3)})`;
+    ctx.fillStyle=col;
+    // Front sweeping flipper
     ctx.beginPath();
-    ctx.moveTo(-s*.50,0);
-    ctx.lineTo(-s*.96,-s*.30+wag);
-    ctx.quadraticCurveTo(-s*.74,wag*.45,-s*.96,s*.30+wag);
+    ctx.moveTo(s*.26,s*.05);
+    ctx.bezierCurveTo(s*.42,s*.36+flap*s*.24,s*.06,s*.72+flap*s*.30,-s*.18,s*.54+flap*s*.22);
+    ctx.bezierCurveTo(-s*.04,s*.32,s*.06,s*.16,s*.10,s*.06);
     ctx.closePath();ctx.fill();
-    // Subtle dorsal fin
+    // Far upper flipper peeking over shell
     ctx.beginPath();
-    ctx.moveTo(s*.08,-s*.24);
-    ctx.quadraticCurveTo(-s*.12,-s*.54,-s*.30,-s*.16);
+    ctx.moveTo(s*.22,-s*.14);
+    ctx.bezierCurveTo(s*.36,-s*.48-flap*s*.18,s*.05,-s*.64-flap*s*.22,-s*.08,-s*.36-flap*s*.14);
+    ctx.closePath();ctx.fill();
+    // Hind flipper
+    ctx.beginPath();
+    ctx.moveTo(-s*.48,s*.06);
+    ctx.quadraticCurveTo(-s*.84,s*.24-flap*s*.08,-s*.92,s*.02);
+    ctx.quadraticCurveTo(-s*.74,-s*.06,-s*.48,-s*.04);
+    ctx.closePath();ctx.fill();
+    // Head & neck
+    ctx.beginPath();
+    ctx.moveTo(s*.46,-s*.06);
+    ctx.quadraticCurveTo(s*.74,-s*.24,s*.94,-s*.08);
+    ctx.quadraticCurveTo(s*.98,s*.08,s*.76,s*.12);
+    ctx.quadraticCurveTo(s*.58,s*.12,s*.46,s*.06);
+    ctx.closePath();ctx.fill();
+    // Domed carapace shell
+    ctx.beginPath();ctx.ellipse(0,0,s*.56,s*.34,0,0,6.283);ctx.fill();
+    ctx.strokeStyle=hi;ctx.lineWidth=1.1;
+    ctx.beginPath();ctx.ellipse(-s*.02,-s*.02,s*.36,s*.19,0,0,6.283);ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShark(t,dark,alpha){
+    const px=shark.x*W,py=shark.y*H+Math.sin(t*.0009+shark.ph)*10;
+    const sw=Math.sin(t*.0042+shark.ph)*shark.sz*.12,s=shark.sz;
+    ctx.save();ctx.translate(px,py);ctx.scale(shark.dir,1);
+    ctx.fillStyle=dark?`rgba(92,188,224,${alpha.toFixed(3)})`:`rgba(12,72,102,${alpha.toFixed(3)})`;
+    // Streamlined shark fuselage
+    ctx.beginPath();
+    ctx.moveTo(s*1.02,s*.03);
+    ctx.bezierCurveTo(s*.78,-s*.16,s*.28,-s*.24,-s*.26,-s*.14);
+    ctx.lineTo(-s*.74,-s*.04+sw*.45);
+    ctx.lineTo(-s*.74,s*.05+sw*.45);
+    ctx.bezierCurveTo(-s*.28,s*.14,s*.22,s*.20,s*.68,s*.14);
+    ctx.quadraticCurveTo(s*.88,s*.12,s*1.02,s*.03);
+    ctx.closePath();ctx.fill();
+    // Prominent curved dorsal fin
+    ctx.beginPath();ctx.moveTo(s*.16,-s*.18);ctx.quadraticCurveTo(s*.02,-s*.56,-s*.16,-s*.52);ctx.quadraticCurveTo(-s*.08,-s*.30,-s*.12,-s*.16);ctx.closePath();ctx.fill();
+    // Pectoral fin
+    ctx.beginPath();ctx.moveTo(s*.36,s*.12);ctx.quadraticCurveTo(s*.18,s*.46,-s*.02,s*.42);ctx.quadraticCurveTo(s*.12,s*.22,s*.16,s*.14);ctx.closePath();ctx.fill();
+    // Small rear pelvic/second dorsal fins
+    ctx.beginPath();ctx.moveTo(-s*.44,-s*.09+sw*.2);ctx.lineTo(-s*.54,-s*.20+sw*.25);ctx.lineTo(-s*.58,-s*.06+sw*.25);ctx.closePath();ctx.fill();
+    // Asymmetric heterocercal crescent tail fin
+    ctx.beginPath();
+    ctx.moveTo(-s*.70,sw*.45);
+    ctx.quadraticCurveTo(-s*.92,-s*.36+sw,-s*1.16,-s*.46+sw);
+    ctx.quadraticCurveTo(-s*.96,-s*.08+sw*.7,-s*.92,sw*.5);
+    ctx.quadraticCurveTo(-s*.96,s*.22+sw*.8,-s*1.06,s*.30+sw);
+    ctx.quadraticCurveTo(-s*.84,s*.18+sw*.6,-s*.70,s*.05+sw*.45);
     ctx.closePath();ctx.fill();
     ctx.restore();
   }
 
   function drawManta(t,dark,alpha){
     const px=manta.x*W,py=manta.y*H+Math.sin(t*.0008)*14;
-    const flap=Math.sin(t*.0024+manta.ph)*11;
-    const s=manta.sz;
-    ctx.save();
-    ctx.translate(px,py);
-    ctx.scale(manta.dir,1);
+    const flap=Math.sin(t*.0024+manta.ph)*11,s=manta.sz;
+    ctx.save();ctx.translate(px,py);ctx.scale(manta.dir,1);
     ctx.fillStyle=dark?`rgba(86,196,224,${alpha.toFixed(3)})`:`rgba(14,76,108,${alpha.toFixed(3)})`;
     ctx.beginPath();
     ctx.moveTo(s*.68,0);
@@ -1655,50 +1927,174 @@ watchRv();
     ctx.restore();
   }
 
-  function drawJelly(j,t,dark,alpha){
-    const px=j.x*W+Math.sin(t*.0009+j.ph)*16;
-    const py=j.y*H;
-    const pulse=Math.sin(t*.0022+j.ph);
-    const rx=j.sz*(1+pulse*.11),ry=j.sz*(.74-pulse*.09);
-    const glow=1+beatEnergy*.4;
-    const a=Math.min(.42,alpha*glow);
-    ctx.save();
-    ctx.translate(px,py);
-    // Soft ethereal outer bioluminescent aura (Dark Mode)
-    if(dark){
-      const ag=ctx.createRadialGradient(0,-ry*.15,2,0,0,rx*2.1);
-      ag.addColorStop(0,j.tint?`rgba(255,148,128,${(a*.65).toFixed(3)})`:`rgba(72,226,245,${(a*.65).toFixed(3)})`);
-      ag.addColorStop(1,"rgba(56,217,232,0)");
-      ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,rx*2.1,0,6.283);ctx.fill();
-    }
-    // Translucent bell dome
-    const dg=ctx.createRadialGradient(-rx*.25,-ry*.35,1,0,0,rx*1.15);
-    if(dark){
-      dg.addColorStop(0,j.tint?`rgba(255,196,176,${(a*1.15).toFixed(3)})`:`rgba(168,246,255,${(a*1.15).toFixed(3)})`);
-      dg.addColorStop(1,j.tint?`rgba(230,96,92,${(a*.38).toFixed(3)})`:`rgba(36,168,204,${(a*.38).toFixed(3)})`);
-    }else{
-      dg.addColorStop(0,`rgba(255,255,255,${(a*1.1).toFixed(3)})`);
-      dg.addColorStop(1,`rgba(14,110,145,${(a*.55).toFixed(3)})`);
-    }
-    ctx.fillStyle=dg;
+  function drawWhale(t,dark,alpha){
+    const px=whale.x*W,py=whale.y*H+Math.sin(t*.0006+whale.ph)*12;
+    const tail=Math.sin(t*.0017+whale.ph)*whale.sz*.08,s=whale.sz;
+    ctx.save();ctx.translate(px,py);ctx.scale(whale.dir,1);
+    ctx.fillStyle=dark?`rgba(62,148,196,${alpha.toFixed(3)})`:`rgba(12,68,100,${alpha.toFixed(3)})`;
+    // Massive humpback body
     ctx.beginPath();
-    ctx.ellipse(0,0,rx,ry,0,Math.PI,0);
-    ctx.quadraticCurveTo(rx*.5,ry*.28,0,ry*.16);
-    ctx.quadraticCurveTo(-rx*.5,ry*.28,-rx,0);
+    ctx.moveTo(s*.92,s*.02);
+    ctx.bezierCurveTo(s*.82,-s*.22,s*.24,-s*.28,-s*.26,-s*.14);
+    ctx.quadraticCurveTo(-s*.36,-s*.21,-s*.42,-s*.13); // dorsal hump
+    ctx.bezierCurveTo(-s*.66,-s*.09,-s*.88,-s*.05,-s*1.04,-s*.02+tail);
+    ctx.lineTo(-s*1.04,s*.05+tail);
+    ctx.bezierCurveTo(-s*.74,s*.10,-s*.44,s*.17,-s*.10,s*.22);
+    ctx.bezierCurveTo(s*.36,s*.28,s*.84,s*.22,s*.92,s*.02);
     ctx.closePath();ctx.fill();
-    // 4 delicate wavy trailing tentacles
-    ctx.strokeStyle=dark?(j.tint?`rgba(255,170,152,${(a*.85).toFixed(3)})`:`rgba(126,236,250,${(a*.85).toFixed(3)})`):`rgba(14,110,145,${(a*.52).toFixed(3)})`;
-    ctx.lineWidth=1.2;
-    for(let k=-1.5;k<=1.5;k+=1){
-      const ox=k*rx*.34;
-      ctx.beginPath();
-      ctx.moveTo(ox,ry*.12);
-      const w1=Math.sin(t*.0028+j.ph+k)*5;
-      const w2=Math.cos(t*.0022+j.ph-k)*6;
-      ctx.bezierCurveTo(ox+w1,ry*.12+j.sz*.65,ox-w2,ry*.12+j.sz*1.25,ox+w1*.8,ry*.12+j.sz*1.85);
+    // Iconic long humpback pectoral fin
+    ctx.beginPath();
+    ctx.moveTo(s*.26,s*.16);
+    ctx.bezierCurveTo(s*.08,s*.42,-s*.18,s*.58,-s*.36,s*.56);
+    ctx.bezierCurveTo(-s*.18,s*.40,s*.02,s*.24,s*.08,s*.16);
+    ctx.closePath();ctx.fill();
+    // Tail fluke
+    ctx.beginPath();
+    ctx.moveTo(-s*1.00,tail);
+    ctx.quadraticCurveTo(-s*1.16,-s*.22+tail*1.3,-s*1.32,-s*.20+tail*1.4);
+    ctx.quadraticCurveTo(-s*1.16,-s*.02+tail,-s*1.14,s*.02+tail);
+    ctx.quadraticCurveTo(-s*1.20,s*.16+tail*1.2,-s*1.30,s*.22+tail*1.4);
+    ctx.quadraticCurveTo(-s*1.12,s*.18+tail,-s*1.00,s*.04+tail);
+    ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSquid(t,dark,alpha){
+    const px=squid.x*W,py=squid.y*H+Math.sin(t*.0012+squid.ph)*11;
+    const pulse=Math.sin(t*.0032+squid.ph),s=squid.sz;
+    ctx.save();ctx.translate(px,py);ctx.scale(squid.dir,1);
+    const col=dark?`rgba(190,152,255,${alpha.toFixed(3)})`:`rgba(28,88,126,${alpha.toFixed(3)})`;
+    ctx.fillStyle=col;ctx.strokeStyle=col;
+    // Diamond tail fins
+    ctx.beginPath();ctx.moveTo(s*.95,0);ctx.lineTo(s*.52,-s*.30);ctx.lineTo(s*.32,0);ctx.lineTo(s*.52,s*.30);ctx.closePath();ctx.fill();
+    // Torpedo mantle
+    ctx.beginPath();ctx.moveTo(s*.92,0);ctx.quadraticCurveTo(s*.36,-s*.24,-s*.16,-s*.17);ctx.lineTo(-s*.16,s*.17);ctx.quadraticCurveTo(s*.36,s*.24,s*.92,0);ctx.closePath();ctx.fill();
+    // Head + large deep-sea eye glint
+    ctx.beginPath();ctx.ellipse(-s*.26,0,s*.18,s*.15,0,0,6.283);ctx.fill();
+    if(dark){ctx.fillStyle=`rgba(140,244,255,${Math.min(.6,alpha*2).toFixed(3)})`;ctx.beginPath();ctx.arc(-s*.28,-s*.04,s*.05,0,6.283);ctx.fill()}
+    // Trailing wavy arms & 2 longer feeding tentacles
+    ctx.lineWidth=1.4;
+    for(let k=-2;k<=2;k++){
+      const len=(Math.abs(k)===1?1.15:.75)*s;
+      const w=Math.sin(t*.0038+squid.ph+k)*s*.14;
+      ctx.beginPath();ctx.moveTo(-s*.40,k*s*.055);
+      ctx.bezierCurveTo(-s*.40-len*.4,k*s*.10+w,-s*.40-len*.75,k*s*.12-w,-s*.40-len,k*s*.08+pulse*s*.08);
       ctx.stroke();
     }
     ctx.restore();
+  }
+
+  function drawJelly(j,t,dark,alpha){
+    const px=j.x*W+Math.sin(t*.0009+j.ph)*16,py=j.y*H;
+    const pulse=Math.sin(t*.0022+j.ph),rx=j.sz*(1+pulse*.11),ry=j.sz*(.74-pulse*.09);
+    const a=Math.min(.42,alpha*(1+beatEnergy*.4));
+    ctx.save();ctx.translate(px,py);
+    const pal=j.tint===1?["255,148,128","255,196,176","230,96,92","255,170,152"]
+             :j.tint===2?["164,132,255","214,196,255","112,84,224","188,164,255"]
+             :["72,226,245","168,246,255","36,168,204","126,236,250"];
+    if(dark){
+      const ag=ctx.createRadialGradient(0,-ry*.15,2,0,0,rx*2.1);
+      ag.addColorStop(0,`rgba(${pal[0]},${(a*.65).toFixed(3)})`);ag.addColorStop(1,`rgba(${pal[0]},0)`);
+      ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,rx*2.1,0,6.283);ctx.fill();
+    }
+    const dg=ctx.createRadialGradient(-rx*.25,-ry*.35,1,0,0,rx*1.15);
+    if(dark){dg.addColorStop(0,`rgba(${pal[1]},${(a*1.15).toFixed(3)})`);dg.addColorStop(1,`rgba(${pal[2]},${(a*.38).toFixed(3)})`)}
+    else{dg.addColorStop(0,`rgba(255,255,255,${(a*1.1).toFixed(3)})`);dg.addColorStop(1,`rgba(14,110,145,${(a*.55).toFixed(3)})`)}
+    ctx.fillStyle=dg;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,Math.PI,0);
+    ctx.quadraticCurveTo(rx*.5,ry*.28,0,ry*.16);ctx.quadraticCurveTo(-rx*.5,ry*.28,-rx,0);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=dark?`rgba(${pal[3]},${(a*.85).toFixed(3)})`:`rgba(14,110,145,${(a*.52).toFixed(3)})`;
+    ctx.lineWidth=1.2;
+    for(let k=-1.5;k<=1.5;k+=1){
+      const ox=k*rx*.34,w1=Math.sin(t*.0028+j.ph+k)*5,w2=Math.cos(t*.0022+j.ph-k)*6;
+      ctx.beginPath();ctx.moveTo(ox,ry*.12);
+      ctx.bezierCurveTo(ox+w1,ry*.12+j.sz*.65,ox-w2,ry*.12+j.sz*1.25,ox+w1*.8,ry*.12+j.sz*1.85);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawAngler(ag,t,dark,alpha){
+    const px=ag.x*W,py=ag.y*H+Math.sin(t*.0010+ag.ph)*9;
+    const wag=Math.sin(t*.0048+ag.ph)*ag.sz*.16,s=ag.sz;
+    const lurePulse=.78+.22*Math.sin(t*.0038+ag.ph)+beatEnergy*.3;
+    ctx.save();ctx.translate(px,py);ctx.scale(ag.dir,1);
+    const bodyCol=dark?`rgba(52,116,156,${(alpha*1.15).toFixed(3)})`:`rgba(16,66,96,${alpha.toFixed(3)})`;
+    ctx.fillStyle=bodyCol;
+    // Rounded abyssal anglerfish body & underbite jaw
+    ctx.beginPath();
+    ctx.moveTo(s*.68,s*.16);
+    ctx.quadraticCurveTo(s*.56,-s*.46,-s*.08,-s*.42);
+    ctx.quadraticCurveTo(-s*.54,-s*.34,-s*.68,-s*.08);
+    ctx.lineTo(-s*.68,s*.14);
+    ctx.quadraticCurveTo(-s*.42,s*.46,s*.16,s*.44);
+    ctx.quadraticCurveTo(s*.54,s*.42,s*.74,s*.24);
+    ctx.lineTo(s*.36,s*.16);ctx.closePath();ctx.fill();
+    // Tail fin
+    ctx.beginPath();ctx.moveTo(-s*.64,s*.03);ctx.lineTo(-s*1.04,-s*.24+wag);ctx.quadraticCurveTo(-s*.92,wag*.4,-s*1.04,s*.28+wag);ctx.closePath();ctx.fill();
+    // Tiny needle teeth silhouette
+    ctx.strokeStyle=dark?`rgba(168,236,250,${(alpha*1.2).toFixed(3)})`:`rgba(235,248,255,${(alpha*.9).toFixed(3)})`;
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(s*.44,s*.18);ctx.lineTo(s*.47,s*.10);ctx.moveTo(s*.54,s*.20);ctx.lineTo(s*.57,s*.11);ctx.moveTo(s*.64,s*.22);ctx.lineTo(s*.67,s*.13);
+    ctx.stroke();
+    // Curved illicium stalk + glowing bioluminescent esca lure!
+    const lx=s*.92+Math.sin(t*.0026+ag.ph)*3,ly=-s*.22+Math.cos(t*.0026+ag.ph)*3;
+    ctx.strokeStyle=dark?`rgba(120,236,255,${(alpha*1.15).toFixed(3)})`:`rgba(16,86,118,${alpha.toFixed(3)})`;
+    ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(s*.26,-s*.36);ctx.bezierCurveTo(s*.56,-s*.82,s*.96,-s*.64,lx,ly);ctx.stroke();
+    const lg=ctx.createRadialGradient(lx,ly,0,lx,ly,s*.78);
+    if(dark){
+      lg.addColorStop(0,`rgba(190,255,255,${Math.min(.85,alpha*2.4*lurePulse).toFixed(3)})`);
+      lg.addColorStop(.32,`rgba(56,226,245,${Math.min(.48,alpha*1.3*lurePulse).toFixed(3)})`);
+      lg.addColorStop(1,"rgba(56,217,232,0)");
+    }else{
+      lg.addColorStop(0,`rgba(255,248,200,${Math.min(.75,alpha*2.1).toFixed(3)})`);
+      lg.addColorStop(1,"rgba(255,214,120,0)");
+    }
+    ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lx,ly,s*.78,0,6.283);ctx.fill();
+    ctx.fillStyle=dark?"#e8ffff":"#fff5cc";ctx.beginPath();ctx.arc(lx,ly,2.4,0,6.283);ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCombJelly(c,t,dark,alpha){
+    const px=c.x*W+Math.sin(t*.0008+c.ph)*14,py=c.y*H,s=c.sz;
+    ctx.save();ctx.translate(px,py);
+    const g=ctx.createRadialGradient(0,0,2,0,0,s*1.2);
+    g.addColorStop(0,dark?`rgba(130,242,255,${(alpha*.45).toFixed(3)})`:`rgba(255,255,255,${(alpha*.55).toFixed(3)})`);
+    g.addColorStop(1,dark?`rgba(56,180,224,${(alpha*.18).toFixed(3)})`:`rgba(14,110,145,${(alpha*.24).toFixed(3)})`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,s*.68,s,0,0,6.283);ctx.fill();
+    // 4 shimmering bioluminescent cilia comb rows
+    for(let row=-1;row<=1;row+=.66){
+      for(let k=-3;k<=3;k++){
+        const sh=.35+.65*Math.sin(t*.006-k*.65+c.ph+row);
+        const cy=k*s*.24,cx=row*s*.46*Math.sqrt(Math.max(.1,1-(cy/s)*(cy/s)));
+        ctx.fillStyle=dark
+          ?(Math.abs(row)>.5?`rgba(255,156,138,${(alpha*1.5*sh).toFixed(3)})`:`rgba(96,246,255,${(alpha*1.6*sh).toFixed(3)})`)
+          :`rgba(255,255,255,${(alpha*1.1*sh).toFixed(3)})`;
+        ctx.beginPath();ctx.arc(cx,cy,1.4,0,6.283);ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function updateDepthGauge(depth,waterTop){
+    if(!dgEl)return;
+    const show=scrollY>160;
+    dgEl.classList.toggle("show",show);
+    if(!show)return;
+    // Map scroll depth to realistic scientific ocean depth (0m -> 4,000m)
+    const meters=waterTop>40?0:Math.round(Math.pow(depth,1.55)*4000/10)*10;
+    const zone=waterTop>40?"Mặt biển"
+      :meters<200?"Mặt Trời"
+      :meters<600?"Rạn sâu"
+      :meters<1500?"Chạng vạng"
+      :meters<3500?"Bóng đêm"
+      :"Hang Cua";
+    const key=meters+"|"+zone;
+    if(key===lastDg)return;
+    lastDg=key;
+    if(dgM)dgM.textContent=meters.toLocaleString("vi-VN")+" m";
+    if(dgZ)dgZ.textContent=zone;
+    if(dgFill)dgFill.style.setProperty("--dp",Math.round(depth*100)+"%");
   }
 
   function resize(){
@@ -1720,8 +2116,9 @@ watchRv();
     if(waterTop>0)sy=scrollY; else sy+=(scrollY-sy)*.16;
     const depth=waterTop>0?0:Math.max(0,Math.min(1,(sy-heroH)/Math.max(1,maxS-heroH)));
     const dark=isDark(),base=Math.max(W,H);
+    updateDepthGauge(depth,waterTop);
 
-    // 1. Continuous Depth-Reactive Ocean Backdrop anchored seamlessly to .w-front waterline
+    // 1. 5-Zone Depth-Reactive Ocean Backdrop (exact .w-front match at waterTop)
     const topCol=sampleRGB(dark?darkTop:lightTop,depth);
     const botCol=sampleRGB(dark?darkBot:lightBot,depth);
     ctx.fillStyle=topCol;
@@ -1737,8 +2134,8 @@ watchRv();
     ctx.rect(0,waterTop,W,Math.max(0,H-waterTop));
     ctx.clip();
 
-    // 2. Underwater Sunbeams / Caustic Rays piercing softly down below the surface waves
-    const rayVis=Math.max(0,1-depth*1.45);
+    // 2. Sunlight Zone Caustic Rays (fade out cleanly by ~350m, just like real ocean physics)
+    const rayVis=Math.max(0,1-depth*2.2);
     if(rayVis>.01){
       ctx.save();
       if(dark)ctx.globalCompositeOperation="screen";
@@ -1752,44 +2149,80 @@ watchRv();
         ctx.save();
         ctx.translate(bx,waterTop+28);
         ctx.rotate(ang);
-        ctx.globalAlpha=(dark?.16:.26)*rayVis*beatBoost;
+        ctx.globalAlpha=(dark?.18:.28)*rayVis*beatBoost;
         ctx.drawImage(spImg,-bw*.5,0,bw,beamH);
         ctx.restore();
       }
       ctx.restore();
     }
 
-    // 3. Swimming Fish Schools (update & draw at calm atmospheric depth opacity)
+    // 3. Zone 1-2: Swimming Fish Schools & Reef Swimmers
     for(const f of fish){
       f.x+=(f.dir*f.spd*dt)/Math.max(420,W);
       if(f.dir>0&&f.x>1.14)f.x=-.14;
       if(f.dir<0&&f.x<-.14)f.x=1.14;
-      const inZone=depth>=f.dMin-.12&&depth<=f.dMax+.12;
-      if(!inZone)continue;
-      const fadeIn=Math.min(1,Math.max(0,(depth-(f.dMin-.12))/.16));
-      const fadeOut=Math.min(1,Math.max(0,((f.dMax+.12)-depth)/.16));
+      const vis=zoneVis(depth,f.dMin,f.dMax);
+      if(vis<.02)continue;
       const py=f.y*H+Math.sin(t*.0014+f.ph)*7;
       const surfFade=waterTop>0?Math.max(0,Math.min(1,(py-waterTop-10)/32)):1;
-      const vis=Math.min(fadeIn,fadeOut)*surfFade;
-      if(vis>.02)drawFish(f,t,dark,(dark?.24:.20)*vis);
+      if(vis*surfFade>.02)drawFish(f,t,dark,(dark?.27:.22)*vis*surfFade);
     }
 
-    // 4. Majestic Manta Ray in Mid-Deep Ocean
-    manta.x+=(manta.dir*manta.spd*dt)/Math.max(520,W);
-    if(manta.x>1.26){manta.x=-.26;manta.y=.34+Math.random()*.32}
-    const mVis=Math.min(Math.max(0,(depth-.12)/.18),Math.max(0,(.92-depth)/.2));
-    if(mVis>.02)drawManta(t,dark,(dark?.15:.12)*mVis);
+    // 4. Zone 1 (0-200m): Green Sea Turtle
+    turtle.x+=(turtle.dir*turtle.spd*dt)/Math.max(480,W);
+    if(turtle.x<-.18){turtle.x=1.18;turtle.y=.24+Math.random()*.28}
+    const tVis=zoneVis(depth,0,.32);
+    if(tVis>.02){
+      const tpy=turtle.y*H,tsf=waterTop>0?Math.max(0,Math.min(1,(tpy-waterTop-20)/36)):1;
+      if(tVis*tsf>.02)drawTurtle(t,dark,(dark?.24:.18)*tVis*tsf);
+    }
 
-    // 5. Bioluminescent Translucent Jellyfish in Mid-to-Deep Ocean
-    const jVis=Math.max(0,Math.min(1,(depth-.22)/.24));
+    // 5. Zone 2 (200-600m): Ocean Reef Shark & Giant Manta Ray
+    shark.x+=(shark.dir*shark.spd*dt)/Math.max(520,W);
+    if(shark.x>1.24){shark.x=-.24;shark.y=.22+Math.random()*.32}
+    const shVis=zoneVis(depth,.14,.52);
+    if(shVis>.02)drawShark(t,dark,(dark?.22:.16)*shVis);
+
+    manta.x+=(manta.dir*manta.spd*dt)/Math.max(520,W);
+    if(manta.x<-.26){manta.x=1.26;manta.y=.48+Math.random()*.30}
+    const mVis=zoneVis(depth,.18,.58);
+    if(mVis>.02)drawManta(t,dark,(dark?.19:.15)*mVis);
+
+    // 6. Zone 3 (600-1,500m Twilight): Majestic Whale + Giant Squid + Bioluminescent Jellyfish
+    whale.x+=(whale.dir*whale.spd*dt)/Math.max(640,W);
+    if(whale.x>1.34){whale.x=-.34;whale.y=.26+Math.random()*.26}
+    const wVis=zoneVis(depth,.38,.76);
+    if(wVis>.02)drawWhale(t,dark,(dark?.21:.14)*wVis);
+
+    squid.x+=(squid.dir*squid.spd*dt)/Math.max(480,W);
+    if(squid.x<-.22){squid.x=1.22;squid.y=.42+Math.random()*.36}
+    const sqVis=zoneVis(depth,.44,.84);
+    if(sqVis>.02)drawSquid(t,dark,(dark?.25:.17)*sqVis);
+
+    const jVis=zoneVis(depth,.36,1.1);
     for(const j of jellies){
       j.y-=j.spd*dt;
       if(j.y<-.18)j.y=1.18;
-      if(jVis>.02)drawJelly(j,t,dark,(dark?.28:.22)*jVis);
+      if(jVis>.02)drawJelly(j,t,dark,(dark?.32:.22)*jVis);
     }
 
-    // 6. Rising Micro-Bubbles (subtle cursor breeze sway + smooth surface fade)
-    const breeze=(mx-.5)*14;
+    // 7. Zone 4 (1,500-3,500m Midnight): Deep-Sea Anglerfish + Bioluminescent Comb Jellies
+    const agVis=zoneVis(depth,.62,1.1);
+    for(const ag of anglers){
+      ag.x+=(ag.dir*ag.spd*dt)/Math.max(540,W);
+      if(ag.dir>0&&ag.x>1.18)ag.x=-.18;
+      if(ag.dir<0&&ag.x<-.18)ag.x=1.18;
+      if(agVis>.02)drawAngler(ag,t,dark,(dark?.32:.19)*agVis);
+    }
+    const cbVis=zoneVis(depth,.60,1.1);
+    for(const c of combs){
+      c.y-=c.spd*dt;
+      if(c.y<-.15)c.y=1.15;
+      if(cbVis>.02)drawCombJelly(c,t,dark,(dark?.30:.20)*cbVis);
+    }
+
+    // 8. Rising Micro-Bubbles (strongest in upper/mid ocean, subtle surface fade)
+    const breeze=(mx-.5)*14,bubDepth=Math.max(.35,1-depth*.6);
     ctx.lineWidth=1;
     for(const b of bubbles){
       b.y-=b.spd*dt;
@@ -1798,7 +2231,7 @@ watchRv();
       const by=b.y*H;
       const edgeFade=Math.sin(Math.max(0,Math.min(1,b.y))*Math.PI);
       const surfFade=waterTop>0?Math.max(0,Math.min(1,(by-waterTop-4)/26)):1;
-      const a=(dark?.24:.26)*edgeFade*surfFade;
+      const a=(dark?.24:.26)*edgeFade*surfFade*bubDepth;
       if(a<.02)continue;
       ctx.strokeStyle=dark?`rgba(165,242,255,${a.toFixed(2)})`:`rgba(10,126,158,${a.toFixed(2)})`;
       ctx.beginPath();ctx.arc(bx,by,b.r,0,6.283);ctx.stroke();
@@ -1806,29 +2239,30 @@ watchRv();
       ctx.beginPath();ctx.arc(bx-b.r*.32,by-b.r*.32,Math.max(.45,b.r*.28),0,6.283);ctx.fill();
     }
 
-    // 7. Calm Deep-Sea Bioluminescent Plankton (depth > 0.40, Dark Mode)
-    if(dark&&depth>.40){
-      const pVis=Math.min(1,(depth-.40)/.26);
+    // 9. Deep-Sea Marine Snow & Bioluminescent Plankton (depth > 0.34)
+    if(depth>.34){
+      const pVis=Math.min(1,(depth-.34)/.24);
       const beatGlow=1+beatEnergy*.45;
       for(const m of motes){
         const px=m.x*W+Math.sin(t*.0006*m.spd+m.ph)*16;
         const py=m.y*H+Math.cos(t*.0005*m.spd+m.ph)*12;
-        const tw=.45+.55*Math.sin(t*.0018*m.spd+m.ph);
-        const a=Math.min(.36,.24*pVis*tw*beatGlow);
+        const tw=.42+.58*Math.sin(t*.0018*m.spd+m.ph);
+        const a=Math.min(.42,(dark?.28:.16)*pVis*tw*beatGlow);
         const g=ctx.createRadialGradient(px,py,0,px,py,m.r*4.2);
-        g.addColorStop(0,`rgba(96,242,255,${a.toFixed(3)})`);
-        g.addColorStop(1,"rgba(56,217,232,0)");
+        const rgb=dark?(m.hue===1?"255,168,142":m.hue===2?"178,154,255":"96,242,255"):"255,255,255";
+        g.addColorStop(0,`rgba(${rgb},${a.toFixed(3)})`);
+        g.addColorStop(1,`rgba(${rgb},0)`);
         ctx.fillStyle=g;
         ctx.beginPath();ctx.arc(px,py,m.r*4.2,0,6.283);ctx.fill();
       }
     }
 
-    // 8. Soft Reading-Calm Center Veil (fades in underwater so wave seam stays 100% seamless)
-    const veilVis=Math.min(1,depth*2.8);
+    // 10. Soft Reading-Calm Center Veil (keeps typography crisp & comfortable at every depth)
+    const veilVis=waterTop>0?0:Math.min(1,depth*2.4);
     if(veilVis>.01){
       const vg=ctx.createRadialGradient(W*.5,H*.48,base*.08,W*.5,H*.48,base*.62);
-      vg.addColorStop(0,dark?`rgba(5,18,32,${(.26*veilVis).toFixed(3)})`:`rgba(234,246,251,${(.32*veilVis).toFixed(3)})`);
-      vg.addColorStop(1,dark?"rgba(5,18,32,0)":"rgba(234,246,251,0)");
+      vg.addColorStop(0,dark?`rgba(2,8,16,${(.28*veilVis).toFixed(3)})`:`rgba(220,240,248,${(.28*veilVis).toFixed(3)})`);
+      vg.addColorStop(1,dark?"rgba(2,8,16,0)":"rgba(220,240,248,0)");
       ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
     }
     ctx.restore();
