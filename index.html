@@ -1918,12 +1918,25 @@ watchRv();
     }
   }
 
+  const horizonEl=document.querySelector(".hero-horizon");
+  function waterCeilingTop(h){
+    if(horizonEl){
+      const hr=horizonEl.getBoundingClientRect();
+      // Horizon sea line sits at ~44% of .hero-horizon; lifebuoy waterline is ~86% down the mascot box
+      const seaLineY=hr.top+hr.height*0.44;
+      return Math.max(74,seaLineY-h*0.86);
+    }
+    return 74;
+  }
+
   function clampDrag(nx,ny){
     const r=wrap.getBoundingClientRect();
     const w=r.width||btn.offsetWidth||122,h=r.height||btn.offsetHeight||124;
     const baseLeft=r.left-dxVal,baseTop=r.top-(dyVal+ayVal);
     const minDx=12-baseLeft,maxDx=innerWidth-12-w-baseLeft;
-    const minDy=74-baseTop,maxDy=innerHeight-16-h-baseTop;
+    const minTop=waterCeilingTop(h);
+    const maxTop=Math.max(minTop,innerHeight-16-h);
+    const minDy=minTop-baseTop,maxDy=maxTop-baseTop;
     return [Math.max(minDx,Math.min(maxDx,nx)),Math.max(minDy,Math.min(maxDy,ny))];
   }
 
@@ -1948,11 +1961,16 @@ watchRv();
       const next=hb<th?"sub":"swim";
       if(next!==mode)setMode(next,true);
     }
-    if(!hasCustomPos&&innerWidth>=1180){
-      const maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-      const p=Math.max(0,Math.min(1,scrollY/maxS));
-      ayVal=mode==="swim"?0:(-10-Math.sin(p*Math.PI)*18);
-      applyPos();
+    if(innerWidth>=1180){
+      if(hasCustomPos){
+        [dxVal,dyVal]=clampDrag(dxVal,dyVal);
+        applyPos();
+      }else{
+        const maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+        const p=Math.max(0,Math.min(1,scrollY/maxS));
+        ayVal=mode==="swim"?0:(-10-Math.sin(p*Math.PI)*18);
+        applyPos();
+      }
     }
   }
 
