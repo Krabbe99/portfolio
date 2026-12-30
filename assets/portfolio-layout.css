@@ -58,3 +58,46 @@ main section { border-top: 0; }
 }
 #contact, footer { --sand-top:#122a38; --sand-deep:#081521; }
 footer { color:#b8c9d4; }
+
+/* Uniform pixel-aligned rows across 3-column project card grids */
+.grid .card .co {
+  font-size: 11px;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grid .card h3 {
+  font-size: 19.5px;
+  line-height: 1.24;
+  min-height: 2.48em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.grid .card .cmeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 54px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+.grid .card .cmeta .crole,
+.grid .card .cmeta .ctools {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grid .card .body p {
+  min-height: 4.65em;
+  line-height: 1.55;
+}
+.grid .card .tags {
+  margin-top: auto;
+}

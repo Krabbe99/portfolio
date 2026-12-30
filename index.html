@@ -813,7 +813,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 
 </style>
 <link rel="stylesheet" href="assets/painted-sky.css?v=real-2">
-<link rel="stylesheet" href="assets/portfolio-layout.css?v=dive-4">
+<link rel="stylesheet" href="assets/portfolio-layout.css?v=dive-5">
 <link rel="stylesheet" href="assets/liquid-glass.css?v=2">
 </head>
 <body>
@@ -1493,7 +1493,7 @@ function draw(){
       : (p.vid?`<button class="more" data-v="${p.vid}" data-m="${mp4}" data-p="${p.img||''}" data-u="${p.url||''}" data-t="${p.t}">Xem video</button>`:"");
     const imgPos=p.pos?` style="object-position:${p.pos}"`:"";
     const yr=(p.co==="Long Khoa Học & Xin Chào Việt Nam"||p.sub==="Chụp ảnh thương mại")?"2026":((p.co==="JinPro Network"||p.co==="Freelance")?"2025":"");
-    const metaHtml=(p.role||p.tools)?`<div class="cmeta">${p.role?`<span><b>Vai trò:</b> ${p.role}</span>`:""}${p.tools?`<span class="ctools">· ${p.tools}</span>`:""}</div>`:"";
+    const metaHtml=(p.role||p.tools)?`<div class="cmeta">${p.role?`<span class="crole"><b>Vai trò:</b> ${p.role}</span>`:""}${p.tools?`<span class="ctools">${p.tools}</span>`:""}</div>`:"";
     return `<article class="card pop"${!isG&&mp4?` data-pv="${mp4}" data-pos="${p.pos||''}"`:""} style="animation-delay:${Math.min(i,7)*42}ms"><div class="cover${p.img?' has':''}" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy"${imgPos}>`:''}${pvTag}<span class="lbl">${p.c}</span>${badge}${kbadge}${actBtn}</div><div class="body"><small class="co">${p.co}${yr?` · ${yr}`:""}</small><h3>${p.t}</h3>${metaHtml}<p class="project-summary">${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${moreBtn}</div></article>`;
   }).join("");
 }
