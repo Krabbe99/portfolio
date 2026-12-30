@@ -670,9 +670,6 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
 
 /* Scenic Ocean Horizon Band: Sandy Island + Coconut Palms + Scuttling Crabs + 3-Layer Waves */
 .hero-horizon{position:relative;z-index:2;width:100%;height:152px;margin-top:4px;overflow:visible;pointer-events:none}
-.hero-sun-glint{position:absolute;left:56%;bottom:28px;width:240px;height:74px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 45%,rgba(255,214,138,.44) 0%,rgba(255,148,96,.18) 48%,transparent 76%);z-index:2;animation:sunGlint 4.2s ease-in-out infinite alternate;transition:background .8s ease}
-:root[data-theme="dark"] .hero-sun-glint{background:radial-gradient(ellipse at 50% 45%,rgba(196,240,255,.36) 0%,rgba(72,196,232,.16) 50%,transparent 76%)}
-@keyframes sunGlint{from{transform:translateX(-50%) scaleX(.92);opacity:.72}to{transform:translateX(-50%) scaleX(1.08);opacity:1}}
 
 .hero-island{position:absolute;left:max(-8px,calc(50% - 570px));bottom:24px;width:420px;height:164px;z-index:2;display:block;overflow:visible;filter:drop-shadow(0 6px 14px rgba(10,34,54,.18))}
 :root[data-theme="dark"] .hero-island{filter:drop-shadow(0 8px 18px rgba(4,12,24,.42))}
@@ -849,7 +846,6 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <div class="stats" id="stats"></div>
 </div>
 <div class="hero-horizon" aria-hidden="true">
-<div class="hero-sun-glint"></div>
 <div class="hero-waves">
 <div class="wave-layer wave-l1">
 <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="w-back" d="M0,48 C240,86 480,10 720,48 C960,86 1200,10 1440,48 L1440,120 L0,120 Z"/></svg>
@@ -1476,7 +1472,7 @@ const root=document.documentElement;
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 (()=>{
   const heroEl=document.querySelector(".hero-shell");
-  const sunEl=$("celSun"),moonEl=$("celMoon"),glintEl=document.querySelector(".hero-sun-glint"),wipeEl=$("themeWipe");
+  const sunEl=$("celSun"),moonEl=$("celMoon"),wipeEl=$("themeWipe");
   const isDarkTheme=()=>root.dataset.theme==="dark";
   let wheelDeg=0,animFrom=0,animTo=0,animT0=0,animDur=1120,animRaf=0,animating=false;
 
@@ -1513,11 +1509,6 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
     if(sunEl)sunEl.classList.toggle("sunset",sunInfo.elev<.62);
     const active=sunInfo.op>=moonInfo.op?sunInfo:moonInfo;
     window.__celPos={x:active.x,y:active.y,op:active.op,isMoon:moonInfo.op>sunInfo.op};
-    if(glintEl){
-      const gx=Math.max(w*.14,Math.min(w*.86,active.x));
-      glintEl.style.left=gx.toFixed(1)+"px";
-      glintEl.style.opacity=(.35+active.op*.65).toFixed(2);
-    }
   }
 
   function easeInOut(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
@@ -2660,6 +2651,6 @@ watchRv();
   if(running)raf=requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/painted-sky.js"></script>
+<script src="assets/painted-sky.js?v=brush-2"></script>
 </body>
 </html>
