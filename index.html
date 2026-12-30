@@ -1974,7 +1974,7 @@ watchRv();
 
   let mi=0,sayT=0,waveT=0,morphT=0,cheerT=0,sleepT=0,lastCheer=0;
   let tx=0,ty=0,cx=0,cy=0,hx=0,hy=0,raf=0,lastMove=0;
-  let mode="swim",hasCustomPos=false,dxVal=0,dyVal=0,ayVal=0;
+  let mode="swim",hasCustomPos=false,customMode=null,subPos=null,dxVal=0,dyVal=0,ayVal=0;
   let dragging=false,movedDrag=false,pid=null,sx=0,sy=0,startDx=0,startDy=0,lastPx=0,tiltVal=0;
 
   function say(text,dur=3200){
@@ -2075,17 +2075,33 @@ watchRv();
     mode=next;
     wrap.classList.toggle("mode-swim",mode==="swim");
     wrap.classList.toggle("mode-sub",mode==="sub");
-    wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
     if(animate&&!dragging)triggerGlide();
     if(mode==="sub"){
-      // Automatically return smoothly to right-side submarine cruising lane when diving deeper
-      axVal=hasCustomPos?0:16;
-      if(!hasCustomPos){dxVal=0;dyVal=0}
-    }else if(hasCustomPos&&activity!=="drift"){
-      // Never camp/BBQ on open ocean water if user custom-placed mascot off the island
-      activity="drift";
-      ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a==="drift"));
+      if(subPos){
+        hasCustomPos=true;customMode="sub";
+        axVal=0;ayVal=0;
+        [dxVal,dyVal]=clampDrag(subPos.dx,subPos.dy);
+        wrap.classList.add("dragged");
+      }else{
+        hasCustomPos=false;customMode=null;
+        axVal=16;dxVal=0;dyVal=0;
+        wrap.classList.remove("dragged");
+      }
+    }else{
+      if(customMode==="sub"){
+        hasCustomPos=false;customMode=null;dxVal=0;dyVal=0;
+        wrap.classList.remove("dragged");
+        activity=ACTS[Math.floor(Math.random()*ACTS.length)];
+        ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a===activity));
+        lastActSwitch=performance.now();
+        if(activity==="drift")wake();
+      }else if(hasCustomPos&&activity!=="drift"){
+        // Never camp/BBQ on open ocean water if user custom-placed mascot off the island
+        activity="drift";
+        ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a==="drift"));
+      }
     }
+    wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
     if(animate){
       wrap.classList.remove("mc-morph");void wrap.offsetWidth;wrap.classList.add("mc-morph");
       clearTimeout(morphT);morphT=setTimeout(()=>wrap.classList.remove("mc-morph"),860);
@@ -2181,11 +2197,12 @@ watchRv();
   }
   function wake(){if(!raf)raf=requestAnimationFrame(tick)}
 
-  // Periodically switch living surface activity when relaxing at top hero (~24s)
+  // Periodically switch living surface activity randomly when relaxing at top hero (~22s)
   setInterval(()=>{
     if(document.hidden||dragging||hasCustomPos||mode!=="swim"||innerWidth<1180)return;
-    if(performance.now()-lastActSwitch<24000)return;
-    const next=ACTS[(ACTS.indexOf(activity)+1)%ACTS.length];
+    if(performance.now()-lastActSwitch<22000)return;
+    const pool=ACTS.filter(a=>a!==activity);
+    const next=pool[Math.floor(Math.random()*pool.length)];
     setActivity(next,false);
     if(next==="drift")wake();
   },4000);
@@ -2215,7 +2232,7 @@ watchRv();
     if(pid!==e.pointerId)return;
     let ox=e.clientX-sx,oy=e.clientY-sy;
     if(!movedDrag&&Math.hypot(ox,oy)>5){
-      movedDrag=true;dragging=true;hasCustomPos=true;
+      movedDrag=true;dragging=true;hasCustomPos=true;customMode=mode;
       clearTimeout(glideT);
       wrap.classList.remove("mc-glide","say","mc-drifting");
       // Fold current visual position cleanly into dx/dy and reset pointer origin so grab has ZERO jump
@@ -2250,18 +2267,18 @@ watchRv();
       wrap.classList.remove("dragging");
       wrap.classList.add("dragged");
       wrap.style.setProperty("--tilt","0deg");
-      try{localStorage.setItem("quan_mascot_pos_v3",JSON.stringify({dx:dxVal,dy:dyVal}))}catch(_){}
-      say("Đã lưu vị trí này! Tải lại trang mình vẫn đứng đúng đây (bấm ↺ để về tự động) 🦀",3200);
+      if(mode==="sub")subPos={dx:dxVal,dy:dyVal};
+      say(mode==="sub"?"Đã đặt vị trí tàu ngầm! Lên lại Hero mình vẫn tự ra đảo sinh hoạt nha 🦀":"Đã đặt vị trí trên biển! Bấm ↺ hoặc nháy đúp để mình quay lại đảo sinh hoạt 🦀",3200);
     }
   }
   btn.addEventListener("pointerup",endDrag);
   btn.addEventListener("pointercancel",endDrag);
 
   function resetPosition(){
-    hasCustomPos=false;dxVal=0;dyVal=0;axVal=0;ayVal=0;
+    hasCustomPos=false;customMode=null;subPos=null;dxVal=0;dyVal=0;axVal=0;ayVal=0;
     try{localStorage.removeItem("quan_mascot_pos_v3")}catch(_){}
     wrap.classList.remove("dragged");
-    setActivity(activity,false);
+    setActivity(ACTS[Math.floor(Math.random()*ACTS.length)],false);
     syncDive();applyPos();wake();
     triggerWave();
     say("Quân Cua quay lại chế độ sinh hoạt tự nhiên rồi nè 🦀✨",2600);
@@ -2269,15 +2286,8 @@ watchRv();
   if(resetBtn)resetBtn.addEventListener("click",e=>{e.stopPropagation();resetPosition()});
   btn.addEventListener("dblclick",()=>{if(hasCustomPos)resetPosition()});
 
-  /* Restore saved custom drag position if user previously placed mascot */
-  try{
-    const saved=JSON.parse(localStorage.getItem("quan_mascot_pos_v3")||"null");
-    if(saved&&typeof saved.dx==="number"&&typeof saved.dy==="number"&&innerWidth>=1180){
-      hasCustomPos=true;ayVal=0;
-      [dxVal,dyVal]=clampDrag(saved.dx,saved.dy);
-      wrap.classList.add("dragged");
-    }
-  }catch(_){}
+  /* Always start fresh in natural random island/surface activity on page load (clear any old locked drag pos) */
+  try{localStorage.removeItem("quan_mascot_pos_v3")}catch(_){}
 
   btn.addEventListener("click",()=>{
     if(movedDrag){movedDrag=false;return}
