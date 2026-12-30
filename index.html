@@ -457,25 +457,51 @@ button.more:hover::after{transform:translateX(4px)}
 .mc-z3{animation:mcZFloat 2.4s ease-in-out 1.5s infinite}
 @keyframes mcZFloat{0%{opacity:0;transform:translate(0,6px) scale(.7)}35%{opacity:1}100%{opacity:0;transform:translate(10px,-16px) scale(1.12)}}
 
-/* Mode 1: Surface Swimming Lifebuoy Ring & Water Ripples */
-.mc-swim-part{transform-origin:92px 136px;transition:transform .62s cubic-bezier(.34,1.35,.5,1),opacity .45s ease}
+/* Mode 1: Surface Swimming Lifebuoy Ring, Active Swim Strokes, Chill Sleep Pose & Water Ripples */
+.mc-swim-part{transform-origin:92px 136px;transition:transform .42s cubic-bezier(.34,1.35,.5,1),opacity .28s ease}
 .mascot.mode-sub .mc-swim-part{opacity:0;transform:translateY(-16px) scale(1.22);pointer-events:none}
 .mc-rip1{transform-box:fill-box;transform-origin:center;animation:mcRipple 2.8s ease-out infinite}
 .mc-rip2{transform-box:fill-box;transform-origin:center;animation:mcRipple 2.8s ease-out 1.4s infinite}
 @keyframes mcRipple{0%{transform:scale(.82);opacity:.72}100%{transform:scale(1.28);opacity:0}}
 
-/* Living Surface Activities on Hero Island & Open Sea (Campfire / BBQ / Fishing / Free Drift) */
+/* Lifebuoy: active swimming when moving vs. feet-propped chill pose when sleeping */
+.mc-buoy-swim-arms,.mc-swim-splash{opacity:1;transition:opacity .32s ease}
+.mc-buoy-chill-legs{opacity:0;transform:translateY(8px) scale(.92);transform-origin:92px 152px;transition:opacity .36s ease,transform .42s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.mascot.mode-swim.act-drift:not(.mc-sleep):not(.dragging) #mcChar{animation:mcSwimRoll 1.7s ease-in-out infinite}
+@keyframes mcSwimRoll{0%,100%{transform:translateY(0) rotate(-2.4deg)}50%{transform:translateY(-2.5px) rotate(2.4deg)}}
+.mascot.mode-swim.act-drift:not(.mc-sleep) .mc-arm-l{transform-origin:56px 144px;animation:mcPaddleL 1.15s ease-in-out infinite}
+.mascot.mode-swim.act-drift:not(.mc-sleep) .mc-arm-r{transform-origin:128px 144px;animation:mcPaddleR 1.15s ease-in-out infinite}
+@keyframes mcPaddleL{0%,100%{transform:rotate(-8deg) translate(0,0)}50%{transform:rotate(22deg) translate(-5px,4px)}}
+@keyframes mcPaddleR{0%,100%{transform:rotate(22deg) translate(5px,4px)}50%{transform:rotate(-8deg) translate(0,0)}}
+.mascot.mode-swim.act-drift:not(.mc-sleep) .mc-sw-drop1{animation:mcSwimDrop 1.15s ease-out infinite}
+.mascot.mode-swim.act-drift:not(.mc-sleep) .mc-sw-drop2{animation:mcSwimDrop 1.15s ease-out .58s infinite}
+@keyframes mcSwimDrop{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:.95}100%{opacity:0;transform:translate(0,-10px) scale(1.15)}}
+.mascot.mode-swim.act-drift.mc-sleep .mc-buoy-swim-arms,
+.mascot.mode-swim.act-drift.mc-sleep .mc-swim-splash{opacity:0;pointer-events:none}
+.mascot.mode-swim.act-drift.mc-sleep .mc-buoy-chill-legs{opacity:1;transform:none}
+.mascot.mode-swim.act-drift.mc-sleep #mcChar{transform:translateY(5px) rotate(-5deg) scale(.95)}
+
+/* Living Surface Activities on Hero Island & Open Sea (Campfire / BBQ / Fishing / Free Drift / Boat) */
 .mascot.mode-swim:not(.act-drift) .mc-swim-part{opacity:0;transform:scale(.85);pointer-events:none}
-.mascot.mode-swim:not(.act-drift) #mcRig{animation:mcIslandChill 3.8s ease-in-out infinite}
+.mascot.mode-swim:not(.act-drift):not(.act-boat) #mcRig{animation:mcIslandChill 3.8s ease-in-out infinite}
 .mascot.mode-swim:is(.act-fire,.act-bbq,.act-fish) #mcChar{transform:translateY(-16px) scale(.86)}
+.mascot.mode-swim.act-boat #mcChar{transform:translateY(-15px) scale(.84)}
+.mascot.mode-swim.act-boat #mcRig{animation:mcBoatRock 3.2s ease-in-out infinite}
 @keyframes mcIslandChill{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-.mc-act-prop{opacity:0;transform:scale(.82);transform-origin:92px 150px;transition:opacity .42s ease,transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+@keyframes mcBoatRock{0%,100%{transform:translateY(0) rotate(-1.8deg)}50%{transform:translateY(-3.5px) rotate(1.8deg)}}
+.mc-act-prop{opacity:0;transform:scale(.82);transform-origin:92px 150px;transition:opacity .38s ease,transform .46s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .mascot.mode-swim.act-fire .mc-act-fire,
 .mascot.mode-swim.act-bbq .mc-act-fire,
 .mascot.mode-swim.act-bbq .mc-act-bbq,
 .mascot.mode-swim.act-fish .mc-act-fish,
+.mascot.mode-swim.act-boat .mc-act-boat,
 .mascot.mode-swim:is(.act-fire,.act-bbq,.act-fish) .mc-act-sand,
 .mascot.mode-swim:is(.act-fire,.act-bbq,.act-fish) .mc-island-limbs{opacity:1;transform:none}
+.mc-boat-smoke1{animation:mcBoatPuff 2.2s ease-out infinite}
+.mc-boat-smoke2{animation:mcBoatPuff 2.2s ease-out 1.1s infinite}
+@keyframes mcBoatPuff{0%{opacity:0;transform:translate(0,4px) scale(.5)}28%{opacity:.85}100%{opacity:0;transform:translate(16px,-18px) scale(1.45)}}
+.mc-boat-flag{transform-origin:152px 118px;animation:mcFlagWave 1.4s ease-in-out infinite alternate}
+@keyframes mcFlagWave{0%{transform:skewY(-5deg) scaleX(.94)}100%{transform:skewY(5deg) scaleX(1.04)}}
 .mc-flame-a{transform-box:fill-box;transform-origin:50% 100%;animation:mcFlameA .62s ease-in-out infinite alternate}
 .mc-flame-b{transform-box:fill-box;transform-origin:50% 100%;animation:mcFlameB .48s ease-in-out infinite alternate}
 @keyframes mcFlameA{0%{transform:scale(.92,1.06) skewX(-4deg)}100%{transform:scale(1.08,.90) skewX(5deg)}}
@@ -494,28 +520,33 @@ button.more:hover::after{transform:translateX(4px)}
 @keyframes mcBobDip{0%,100%{transform:translateY(0)}48%{transform:translateY(3.5px)}56%{transform:translateY(-1.5px)}}
 
 /* Mode 2: Underwater Mini Crab Submarine + Spinning Propeller + Headlight Beam */
-.mc-sub-part{transform-origin:92px 128px;opacity:0;transform:translateY(34px) scale(.72);transition:transform .68s cubic-bezier(.22,1.28,.42,1),opacity .46s ease;pointer-events:none}
+.mc-sub-part{transform-origin:92px 128px;opacity:0;transform:translateY(34px) scale(.72);transition:transform .34s cubic-bezier(.22,1.28,.42,1),opacity .24s ease;pointer-events:none}
 .mascot.mode-sub .mc-sub-part{opacity:1;transform:translateY(0) scale(1)}
-.mc-sub-dome{transform-origin:92px 118px;opacity:0;transform:scale(.62) translateY(-18px);transition:transform .64s cubic-bezier(.22,1.25,.42,1) .08s,opacity .42s ease .06s}
+.mc-sub-dome{transform-origin:92px 118px;opacity:0;transform:scale(.62) translateY(-18px);transition:transform .34s cubic-bezier(.22,1.25,.42,1),opacity .24s ease}
 .mascot.mode-sub .mc-sub-dome{opacity:1;transform:scale(1) translateY(0)}
 .mc-prop{transform-origin:164px 126px;animation:mcPropSpin .24s linear infinite}
 @keyframes mcPropSpin{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.22)}}
-.mc-sub-beam{opacity:0;transition:opacity .7s ease .22s}
+.mc-sub-beam{opacity:0;transition:opacity .45s ease .12s}
 .mascot.mode-sub .mc-sub-beam{opacity:.52}
 :root[data-theme="dark"] .mascot.mode-sub .mc-sub-beam{opacity:.85}
-.mc-sub-bubs{opacity:0;transition:opacity .4s ease}
+.mc-sub-bubs{opacity:0;transition:opacity .3s ease}
 .mascot.mode-sub .mc-sub-bubs{opacity:1}
 .mc-sb1{animation:mcSubBub 1.9s ease-out infinite}
 .mc-sb2{animation:mcSubBub 1.9s ease-out .6s infinite}
 .mc-sb3{animation:mcSubBub 1.9s ease-out 1.2s infinite}
 @keyframes mcSubBub{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:.85}100%{opacity:0;transform:translate(16px,-34px) scale(1.25)}}
 
-/* Surface <-> Submarine Dive Splash Burst Transition */
-.mc-splash{opacity:0;transform-origin:92px 112px;pointer-events:none}
-.mascot.mc-morph .mc-splash{animation:mcSplashBurst .82s cubic-bezier(.16,1,.3,1) both}
-@keyframes mcSplashBurst{0%{opacity:0;transform:scale(.55)}22%{opacity:1;transform:scale(1.06)}70%{opacity:.85;transform:scale(1.18)}100%{opacity:0;transform:scale(1.36) translateY(-10px)}}
-.mascot.mc-morph #mcRig{animation:mcMorphDip .78s cubic-bezier(.22,1,.36,1) both}
-@keyframes mcMorphDip{0%{transform:translateY(0) scale(1)}34%{transform:translateY(14px) scale(.92,1.08)}72%{transform:translateY(-5px) scale(1.04,.97)}100%{transform:translateY(0) scale(1)}}
+/* Ninja Smoke Poof ("Pụp!") Teleport Transition between Surface <-> Submarine */
+.mc-poof-fx{opacity:0;transform-origin:92px 104px;pointer-events:none}
+.mascot.mc-poof .mc-poof-fx{animation:mcNinjaPoof .52s cubic-bezier(.16,1,.3,1) both}
+@keyframes mcNinjaPoof{
+  0%{opacity:0;transform:scale(.22) rotate(-8deg)}
+  24%{opacity:1;transform:scale(1.16) rotate(4deg)}
+  58%{opacity:.92;transform:scale(1.28) rotate(8deg)}
+  100%{opacity:0;transform:scale(1.52) translateY(-10px) rotate(12deg)}
+}
+.mascot.mc-poof #mcRig{animation:mcPoofPop .38s cubic-bezier(.22,1.25,.36,1) both}
+@keyframes mcPoofPop{0%{transform:scale(.76)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
 
 /* Speech Bubble & Reset Pin */
 .mc-bub{position:absolute;right:0;left:auto;bottom:calc(100% + 8px);width:max-content;max-width:236px;padding:9px 13px;border-radius:15px 15px 4px 15px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--acc) 52%,var(--line));color:var(--ink);font:600 12.5px/1.45 "NANG Mont",sans-serif;box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 18%,transparent),0 0 18px color-mix(in srgb,var(--acc) 16%,transparent);opacity:0;transform:translateY(6px) scale(.94);pointer-events:none;transition:opacity .24s ease,transform .24s cubic-bezier(.16,1,.3,1)}
@@ -1280,12 +1311,37 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <rect x="41" y="159.5" width="7" height="5" rx="2" transform="rotate(14 44.5 162)" fill="#e8eff5" stroke="#1a2638" stroke-width="1.1"/>
 <rect x="88.5" y="167" width="7" height="4.8" rx="2" fill="#e8eff5" stroke="#1a2638" stroke-width="1.1"/>
 <rect x="136" y="159.5" width="7" height="5" rx="2" transform="rotate(-14 139.5 162)" fill="#e8eff5" stroke="#1a2638" stroke-width="1.1"/>
-<!-- Quân Cua's two hands resting naturally on the lifebuoy rim -->
-<g>
-<ellipse cx="62" cy="147.5" rx="8.2" ry="5.2" transform="rotate(12 62 147.5)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7"/>
-<path d="M58.5 148.5 L59.5 151.5 M62 149 L62.6 152 M65.5 148.5 L65.8 151.2" stroke="#c98b6c" stroke-width="1.1" stroke-linecap="round"/>
-<ellipse cx="122" cy="147.5" rx="8.2" ry="5.2" transform="rotate(-12 122 147.5)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7"/>
-<path d="M125.5 148.5 L124.5 151.5 M122 149 L121.4 152 M118.5 148.5 L118.2 151.2" stroke="#c98b6c" stroke-width="1.1" stroke-linecap="round"/>
+<!-- Active swimming arms & splashing droplets when moving on lifebuoy -->
+<g class="mc-buoy-swim-arms">
+<g class="mc-arm-l">
+<path d="M56 140 C44 143, 35 151, 31 159 L39 162 C44 155, 51 150, 61 148 Z" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7" stroke-linejoin="round"/>
+<ellipse cx="33" cy="160" rx="6.4" ry="4.4" transform="rotate(-24 33 160)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.6"/>
+</g>
+<g class="mc-arm-r">
+<path d="M128 140 C140 143, 149 151, 153 159 L145 162 C140 155, 133 150, 123 148 Z" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7" stroke-linejoin="round"/>
+<ellipse cx="151" cy="160" rx="6.4" ry="4.4" transform="rotate(24 151 160)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.6"/>
+</g>
+</g>
+<g class="mc-swim-splash">
+<path class="mc-sw-drop1" d="M22 154 Q18 147 25 144 Q24 151 28 154 Z M156 156 Q162 149 155 145 Q157 152 152 156 Z" fill="#dffbff" opacity=".92"/>
+<circle class="mc-sw-drop2" cx="27" cy="142" r="2.4" fill="#ffffff"/>
+<circle class="mc-sw-drop1" cx="158" cy="143" r="2.2" fill="#ffffff"/>
+</g>
+<!-- Sleeping chill pose: relaxed hands + legs & sneakers propped up casually on the lifebuoy rim -->
+<g class="mc-buoy-chill-legs">
+<!-- Left leg resting casually over front rim -->
+<path d="M68 142 C65 135, 72 132, 78 139 L84 152 C78 154, 72 150, 68 142 Z" fill="#1e3a5f" stroke="#1a2638" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M74 148 L79 157 L86 154 L81 146 Z" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M75 156 C74 152, 84 151, 88 155 C90 158, 86 161, 80 161 C76 161, 74 159, 75 156 Z" fill="#ffffff" stroke="#1a2638" stroke-width="1.6"/>
+<path d="M78 156 H86" stroke="#ef4c43" stroke-width="1.6" stroke-linecap="round"/>
+<!-- Right leg crossed & propped up chill on the buoy rim -->
+<path d="M116 142 C119 135, 112 132, 106 139 L100 152 C106 154, 112 150, 116 142 Z" fill="#1e3a5f" stroke="#1a2638" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M110 148 L105 157 L98 154 L103 146 Z" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M109 156 C110 152, 100 151, 96 155 C94 158, 98 161, 104 161 C108 161, 110 159, 109 156 Z" fill="#ffffff" stroke="#1a2638" stroke-width="1.6"/>
+<path d="M98 156 H106" stroke="#0a7e9e" stroke-width="1.6" stroke-linecap="round"/>
+<!-- Hands tucked chill on sides of buoy -->
+<ellipse cx="52" cy="144" rx="6.8" ry="4.4" transform="rotate(14 52 144)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.6"/>
+<ellipse cx="132" cy="144" rx="6.8" ry="4.4" transform="rotate(-14 132 144)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.6"/>
 </g>
 <!-- Foreground translucent ocean waterline & foam hugging the bottom of the lifebuoy -->
 <path d="M26 164 Q48 160 70 165 T114 165 T158 164 L158 176 L26 176 Z" fill="rgba(42,162,202,.28)"/>
@@ -1340,6 +1396,37 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </g>
 </g>
 </g>
+<g class="mc-act-prop mc-act-boat">
+<!-- Chimney / funnel at stern with puffing cute steam rings -->
+<rect x="36" y="108" width="14" height="24" rx="3" fill="#ffffff" stroke="#142234" stroke-width="2"/>
+<rect x="36" y="113" width="14" height="6" fill="#ef4c43" stroke="#142234" stroke-width="1.4"/>
+<circle class="mc-boat-smoke1" cx="43" cy="100" r="5" fill="#ffffff" opacity=".88"/>
+<circle class="mc-boat-smoke2" cx="49" cy="92" r="6.5" fill="#e6f7ff" opacity=".76"/>
+<!-- Bow flag mast & fluttering crab-red pennant -->
+<line x1="152" y1="112" x2="152" y2="136" stroke="#142234" stroke-width="2.2" stroke-linecap="round"/>
+<path class="mc-boat-flag" d="M152 113 L170 118.5 L152 124 Z" fill="#ef4c43" stroke="#142234" stroke-width="1.5" stroke-linejoin="round"/>
+<!-- Boat cabin railing & wooden steering wheel right in front of Quân Cua -->
+<path d="M40 130 H144" stroke="#d7e8f2" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="92" cy="133" r="10.5" fill="none" stroke="#9c5a2c" stroke-width="2.8"/>
+<circle cx="92" cy="133" r="3" fill="#d99652" stroke="#142234" stroke-width="1.3"/>
+<path d="M92 120 V146 M79 133 H105 M83 124 L101 142 M101 124 L83 142" stroke="#7d441d" stroke-width="1.8" stroke-linecap="round"/>
+<!-- Quân Cua's two hands gripping the ship helm -->
+<ellipse cx="81" cy="133" rx="4.6" ry="3.8" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.5"/>
+<ellipse cx="103" cy="133" rx="4.6" ry="3.8" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.5"/>
+<!-- Main Ship / Yacht Hull -->
+<path d="M22 135 L164 135 C160 154, 146 168, 126 170 L50 170 C34 168, 24 154, 22 135 Z" fill="#ffffff" stroke="#142234" stroke-width="2.4" stroke-linejoin="round"/>
+<!-- Ocean-Teal deck stripe -->
+<path d="M24 143 L161 143 L158 151 L26 151 Z" fill="#0a7e9e" stroke="#142234" stroke-width="1.3"/>
+<!-- Coral-Red lower waterline keel -->
+<path d="M31 159 L152 159 C146 166, 137 169, 126 170 L50 170 C40 169, 34 165, 31 159 Z" fill="#e85d3f" stroke="#142234" stroke-width="1.4"/>
+<!-- 3 Round Brass/Cyan Portholes -->
+<circle cx="58" cy="147" r="4.4" fill="#8be8f6" stroke="#142234" stroke-width="1.7"/><circle cx="56.8" cy="145.8" r="1.3" fill="#ffffff"/>
+<circle cx="92" cy="147" r="4.4" fill="#8be8f6" stroke="#142234" stroke-width="1.7"/><circle cx="90.8" cy="145.8" r="1.3" fill="#ffffff"/>
+<circle cx="126" cy="147" r="4.4" fill="#8be8f6" stroke="#142234" stroke-width="1.7"/><circle cx="124.8" cy="145.8" r="1.3" fill="#ffffff"/>
+<!-- Animated Ocean Bow Wake & Ripples under the Ship -->
+<path d="M16 168 Q44 163 72 169 T128 169 T170 167" stroke="rgba(235,252,255,.9)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<path d="M28 174 Q62 170 94 175 T158 173" stroke="rgba(255,255,255,.62)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+</g>
 
 <!-- Submarine Translucent Glass Cockpit Dome (Mode 2: Underwater Dive) -->
 <g class="mc-sub-dome">
@@ -1373,16 +1460,19 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <path d="M84 159 L106 159 L112 169 L88 169 Z" fill="#ef4c43" stroke="#142234" stroke-width="2" stroke-linejoin="round"/>
 </g>
 
-<!-- Water Splash & Bubble Burst Layer (plays during Surface <-> Submarine Morph) -->
-<g class="mc-splash">
-<ellipse cx="92" cy="132" rx="64" ry="24" stroke="#e4fbff" stroke-width="4" stroke-dasharray="14 10" fill="none" opacity=".9"/>
-<path d="M24 122 Q18 106 32 100 Q26 112 36 118 Z M160 122 Q166 106 152 100 Q158 112 148 118 Z" fill="#d8f8ff"/>
-<path d="M44 92 Q40 78 52 76 Q48 86 55 90 Z M140 92 Q144 78 132 76 Q136 86 129 90 Z" fill="#9ff2fa"/>
-<circle cx="30" cy="88" r="4.5" fill="#fff" opacity=".92"/>
-<circle cx="154" cy="86" r="4.2" fill="#fff" opacity=".92"/>
-<circle cx="62" cy="64" r="3.4" fill="#ccf7ff" opacity=".88"/>
-<circle cx="122" cy="62" r="3.2" fill="#ccf7ff" opacity=".88"/>
-<circle cx="92" cy="50" r="3.8" fill="#ffffff" opacity=".9"/>
+<!-- Cartoon Ninja Smoke Poof ("Pụp!") Burst Layer (plays on Surface <-> Submarine Teleport) -->
+<g class="mc-poof-fx">
+<circle cx="92" cy="104" r="34" fill="#ffffff" stroke="rgba(20,34,52,.28)" stroke-width="2.2"/>
+<circle cx="56" cy="96" r="24" fill="#f0f9ff" stroke="rgba(20,34,52,.24)" stroke-width="2"/>
+<circle cx="128" cy="98" r="25" fill="#f0f9ff" stroke="rgba(20,34,52,.24)" stroke-width="2"/>
+<circle cx="66" cy="130" r="22" fill="#dff3ff" stroke="rgba(20,34,52,.22)" stroke-width="1.8"/>
+<circle cx="120" cy="130" r="22" fill="#dff3ff" stroke="rgba(20,34,52,.22)" stroke-width="1.8"/>
+<circle cx="92" cy="70" r="23" fill="#ffffff" stroke="rgba(20,34,52,.24)" stroke-width="2"/>
+<circle cx="92" cy="134" r="20" fill="#eaf7ff"/>
+<path d="M32 66 L36 58 L40 66 L48 70 L40 74 L36 82 L32 74 L24 70 Z" fill="#ffe066"/>
+<path d="M148 60 L151 54 L154 60 L160 63 L154 66 L151 72 L148 66 L142 63 Z" fill="#7beaf5"/>
+<path d="M44 150 L46.5 145 L49 150 L54 152.5 L49 155 L46.5 160 L44 155 L39 152.5 Z" fill="#ffffff"/>
+<path d="M142 146 L144.5 141 L147 146 L152 148.5 L147 151 L144.5 156 L142 151 L137 148.5 Z" fill="#ffe066"/>
 </g>
 </g>
 </svg>
@@ -1995,30 +2085,36 @@ watchRv();
 
   const horizonEl=document.querySelector(".hero-horizon");
   const islandEl=document.querySelector(".hero-island");
-  const ACTS=["fire","bbq","fish","drift"];
+  const ACTS=["fire","bbq","fish","drift","boat"];
   const ACT_MSGS={
     fire:"Đốt lửa trại trên đảo Hang Cua chill tí nào 🔥🏝️",
     bbq:"Đang nướng thịt BBQ thơm phức, chờ chín rồi ăn nha 🍖🔥",
     fish:"Ngồi câu cá bên mép đảo, hôm nay kiểu gì cũng dính cá to 🎣🐟",
-    drift:"Thả trôi tự do theo dòng nước biển mát rượi luôn 🛟🌊"
+    drift:"Đang đeo phao bơi tung tăng ngoài biển mát rượi luôn 🛟🏊‍♂️",
+    boat:"Lái tàu thuỷ Hang Cua ra khơi đón gió biển cực chill luôn 🚢🌊"
   };
   let axVal=0,activity=ACTS[Math.floor(Math.random()*ACTS.length)],driftPhase=Math.random()*6.28;
-  let lastActSwitch=performance.now(),glideT=0;
+  let lastActSwitch=performance.now(),glideT=0,poofSwapT=0,targetMode="swim",swimClock=0,lastTickTs=performance.now();
 
   function triggerGlide(){
     wrap.classList.add("mc-glide");
     clearTimeout(glideT);
     glideT=setTimeout(()=>wrap.classList.remove("mc-glide"),760);
   }
+  function triggerPoof(){
+    wrap.classList.remove("mc-poof");void wrap.offsetWidth;wrap.classList.add("mc-poof");
+    clearTimeout(morphT);morphT=setTimeout(()=>wrap.classList.remove("mc-poof"),540);
+  }
 
   function setActivity(next,announce){
     const changed=next!==activity;
     activity=next;
     ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a===activity));
-    wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
+    wrap.classList.toggle("mc-drifting",mode==="swim"&&(activity==="drift"||activity==="boat")&&!dragging&&!hasCustomPos);
     lastActSwitch=performance.now();
     if(changed&&!dragging&&!hasCustomPos)triggerGlide();
     if(announce&&mode==="swim")say(ACT_MSGS[activity],3200);
+    if(activity==="drift"||activity==="boat")wake();
     syncDive();
   }
 
@@ -2047,12 +2143,13 @@ watchRv();
     return [Math.max(minDx,Math.min(maxDx,nx)),Math.max(minDy,Math.min(maxDy,ny))];
   }
 
-  function setMode(next,animate){
-    if(next===mode)return;
+  function applyModeImmediate(next,announce){
     mode=next;
+    targetMode=next;
+    clearTimeout(glideT);
+    wrap.classList.remove("mc-glide");
     wrap.classList.toggle("mode-swim",mode==="swim");
     wrap.classList.toggle("mode-sub",mode==="sub");
-    if(animate&&!dragging)triggerGlide();
     if(mode==="sub"){
       if(subPos){
         hasCustomPos=true;customMode="sub";
@@ -2071,21 +2168,49 @@ watchRv();
         activity=ACTS[Math.floor(Math.random()*ACTS.length)];
         ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a===activity));
         lastActSwitch=performance.now();
-        if(activity==="drift")wake();
       }else if(hasCustomPos&&activity!=="drift"){
         // Never camp/BBQ on open ocean water if user custom-placed mascot off the island
         activity="drift";
         ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a==="drift"));
       }
     }
-    wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
-    if(animate){
-      wrap.classList.remove("mc-morph");void wrap.offsetWidth;wrap.classList.add("mc-morph");
-      clearTimeout(morphT);morphT=setTimeout(()=>wrap.classList.remove("mc-morph"),860);
-      if(!dragging){
-        say(mode==="sub"?"Lặn xuống đại dương bằng tàu ngầm cua thôi! 🚤🌊":ACT_MSGS[activity],3000);
+    wrap.classList.toggle("mc-drifting",mode==="swim"&&(activity==="drift"||activity==="boat")&&!dragging&&!hasCustomPos);
+    if(innerWidth>=1180){
+      if(hasCustomPos){
+        [dxVal,dyVal]=clampDrag(dxVal,dyVal);
+        applyPos();
+      }else if(mode==="swim"){
+        updateSurfacePos(performance.now());
+      }else{
+        const maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+        const p=Math.max(0,Math.min(1,scrollY/maxS));
+        axVal=16;
+        ayVal=-10-Math.sin(p*Math.PI)*18;
+        applyPos();
       }
     }
+    if(mode==="swim"&&(activity==="drift"||activity==="boat"))wake();
+    if(announce&&!dragging){
+      say(mode==="sub"?"Bụp! Biến hình vào tàu ngầm cua lặn sâu thôi 💨🚤":ACT_MSGS[activity],3000);
+    }
+  }
+
+  function setMode(next,animate){
+    if(next===targetMode&&next===mode)return;
+    targetMode=next;
+    clearTimeout(poofSwapT);
+    if(!animate||dragging){
+      applyModeImmediate(next,false);
+      return;
+    }
+    // Ninja smoke poof ("pụp!"): burst smoke at current spot, snap cleanly at peak, pop reveal at destination
+    clearTimeout(glideT);
+    wrap.classList.remove("mc-glide");
+    triggerPoof();
+    poofSwapT=setTimeout(()=>{
+      applyModeImmediate(targetMode,true);
+      triggerPoof();
+    },135);
   }
 
   function updateSurfacePos(nowTs){
@@ -2093,14 +2218,17 @@ watchRv();
     const {w,h,baseLeft,baseTop}=baseOrigin();
     const ir=islandEl?islandEl.getBoundingClientRect():null;
     const hr=horizonEl?horizonEl.getBoundingClientRect():null;
-    if(activity==="drift"){
+    if(activity==="drift"||activity==="boat"){
       const minX=ir?Math.min(innerWidth-w-40,ir.right+12):innerWidth*0.36;
       const maxX=innerWidth-w-22;
-      const t=(nowTs||performance.now())*0.00028+driftPhase;
+      const speed=activity==="boat"?0.00022:0.00030;
+      const t=swimClock*speed+driftPhase;
       const u=0.5+0.42*Math.sin(t)+0.08*Math.sin(t*2.3+1.2);
       const targetX=minX+(maxX-minX)*Math.max(0,Math.min(1,u));
       const seaY=hr?(hr.top+hr.height*0.52):innerHeight-120;
-      const targetY=Math.max(hr?hr.top+8:74,Math.min(innerHeight-h-14,seaY-h*0.84+Math.sin((nowTs||performance.now())*0.0022)*4));
+      const yLift=activity==="boat"?h*0.88:h*0.84;
+      const bobY=Math.sin((nowTs||performance.now())*0.0022)*(activity==="boat"?3:4);
+      const targetY=Math.max(hr?hr.top+8:74,Math.min(innerHeight-h-14,seaY-yLift+bobY));
       axVal=targetX-baseLeft;
       ayVal=targetY-baseTop;
       applyPos();
@@ -2117,9 +2245,9 @@ watchRv();
   function syncDive(){
     if(heroEl){
       const hb=heroEl.getBoundingClientRect().bottom;
-      const th=mode==="swim"?innerHeight*0.56:innerHeight*0.64;
+      const th=targetMode==="swim"?innerHeight*0.56:innerHeight*0.64;
       const next=hb<th?"sub":"swim";
-      if(next!==mode)setMode(next,true);
+      if(next!==targetMode)setMode(next,true);
     }
     if(innerWidth>=1180){
       if(hasCustomPos){
@@ -2143,6 +2271,8 @@ watchRv();
 
   function tick(){
     const now=performance.now();
+    const dt=Math.min(64,Math.max(0,now-lastTickTs));
+    lastTickTs=now;
     const bob=bgmActive?Math.sin(now*.009)*1.3+beatEnergy*5.2:Math.sin(now*.0024)*.85;
     const hatBob=bgmActive?beatEnergy*1.9:Math.sin(now*.0024-.6)*.35;
     cx+=(tx-cx)*.14;
@@ -2167,9 +2297,13 @@ watchRv();
     }else if(!wrap.classList.contains("mc-wave")&&!wrap.classList.contains("mc-cheer")&&clawL&&clawR){
       clawL.style.transform="";clawR.style.transform="";
     }
-    const driftingNow=mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos&&innerWidth>=1180;
-    if(driftingNow)updateSurfacePos(now);
-    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||Math.abs(cx-hx)>.005||Math.abs(cy-hy)>.005||(now-lastMove<1800)||bgmActive||dragging||driftingNow;
+    const sleeping=wrap.classList.contains("mc-sleep");
+    const cruisingNow=mode==="swim"&&(activity==="drift"||activity==="boat")&&!dragging&&!hasCustomPos&&innerWidth>=1180&&!(activity==="drift"&&sleeping);
+    if(cruisingNow){
+      swimClock+=dt;
+      updateSurfacePos(now);
+    }
+    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||Math.abs(cx-hx)>.005||Math.abs(cy-hy)>.005||(now-lastMove<1800)||bgmActive||dragging||cruisingNow;
     if(moving){raf=requestAnimationFrame(tick)}else{raf=0}
   }
   function wake(){if(!raf)raf=requestAnimationFrame(tick)}
@@ -2181,7 +2315,7 @@ watchRv();
     const pool=ACTS.filter(a=>a!==activity);
     const next=pool[Math.floor(Math.random()*pool.length)];
     setActivity(next,false);
-    if(next==="drift")wake();
+    if(next==="drift"||next==="boat")wake();
   },4000);
 
   addEventListener("pointermove",e=>{
@@ -2219,7 +2353,7 @@ watchRv();
       startDy=vr.top-baseTop;
       sx=e.clientX;sy=e.clientY;ox=0;oy=0;
       dxVal=startDx;dyVal=startDy;axVal=0;ayVal=0;
-      if(mode==="swim"&&activity!=="drift"){
+      if(mode==="swim"&&activity!=="drift"&&activity!=="boat"){
         activity="drift";
         ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a==="drift"));
       }
