@@ -467,7 +467,7 @@ button.more:hover::after{transform:translateX(4px)}
 /* Living Surface Activities on Hero Island & Open Sea (Campfire / BBQ / Fishing / Free Drift) */
 .mascot.mode-swim:not(.act-drift) .mc-swim-part{opacity:0;transform:scale(.85);pointer-events:none}
 .mascot.mode-swim:not(.act-drift) #mcRig{animation:mcIslandChill 3.8s ease-in-out infinite}
-.mascot.mode-swim:is(.act-fire,.act-bbq,.act-fish) #mcChar{transform:translateY(-20px) scale(.88)}
+.mascot.mode-swim:is(.act-fire,.act-bbq,.act-fish) #mcChar{transform:translateY(-16px) scale(.86)}
 @keyframes mcIslandChill{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
 .mc-act-prop{opacity:0;transform:scale(.82);transform-origin:92px 150px;transition:opacity .42s ease,transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .mascot.mode-swim.act-fire .mc-act-fire,
@@ -1082,6 +1082,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <linearGradient id="mcBuoyBackG" x1="92" y1="118" x2="92" y2="146" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e33e3c"/><stop offset="55%" stop-color="#9e1c28"/><stop offset="100%" stop-color="#5c121d"/></linearGradient>
 <linearGradient id="mcBuoyWhtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#f2f8fc"/><stop offset="80%" stop-color="#c4dae8"/><stop offset="100%" stop-color="#8ab0c8"/></linearGradient>
 <linearGradient id="mcBuoyWaterG" x1="92" y1="156" x2="92" y2="178" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#64d4e8" stop-opacity=".42"/><stop offset="55%" stop-color="#1892b8" stop-opacity=".28"/><stop offset="100%" stop-color="#0b5c7d" stop-opacity="0"/></linearGradient>
+<radialGradient id="mcFireGlowG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb347" stop-opacity=".48"/><stop offset="55%" stop-color="#ff7a24" stop-opacity=".18"/><stop offset="100%" stop-color="#ff6b22" stop-opacity="0"/></radialGradient>
 <linearGradient id="mcSubHullG" x1="32" y1="116" x2="156" y2="168" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffe57a"/><stop offset="45%" stop-color="#f7b731"/><stop offset="85%" stop-color="#e08312"/><stop offset="100%" stop-color="#b45909"/></linearGradient>
 <radialGradient id="mcSubDomeG" cx="34%" cy="28%" r="72%"><stop offset="0%" stop-color="#e8fbff" stop-opacity=".46"/><stop offset="55%" stop-color="#5be0f0" stop-opacity=".18"/><stop offset="100%" stop-color="#0d6b8a" stop-opacity=".32"/></radialGradient>
 <linearGradient id="mcBeamG" x1="38" y1="136" x2="-16" y2="136" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff4b8" stop-opacity=".85"/><stop offset="55%" stop-color="#7ef0ff" stop-opacity=".34"/><stop offset="100%" stop-color="#38d9e8" stop-opacity="0"/></linearGradient>
@@ -1133,6 +1134,24 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <g class="mc-sub-part">
 <ellipse cx="92" cy="124" rx="45" ry="15" fill="#10253a" stroke="#142234" stroke-width="2.2"/>
 <ellipse cx="92" cy="124" rx="40" ry="11" fill="#183854"/>
+</g>
+
+<!-- Island Seated Cross-Legged Lower Body (behind #mcChar so pink jersey drapes naturally over shorts) -->
+<g class="mc-act-prop mc-act-sand">
+<ellipse cx="92" cy="168" rx="44" ry="7.5" fill="rgba(98,58,28,.22)"/>
+</g>
+<g class="mc-act-prop mc-island-limbs">
+<!-- Back tucked leg (left leg tucked under right) -->
+<path d="M70 148 C61 151, 59 158, 69 162 L97 165 C102 165, 103 158, 96 156 L77 153 Z" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.8" stroke-linejoin="round"/>
+<ellipse cx="103" cy="162" rx="7.2" ry="4.5" transform="rotate(-12 103 162)" fill="#ffffff" stroke="#142234" stroke-width="1.8"/>
+<path d="M98 162.5 Q103 159.5 108 161.5" stroke="#38d9e8" stroke-width="1.9" stroke-linecap="round"/>
+<!-- Sporty Navy Beach Shorts (sleek waist tucked under jersey hem) -->
+<path d="M68 136 L116 136 L120 151 C120 155, 111 157, 101 155 L92 151 L83 155 C73 157, 64 155, 64 151 Z" fill="#1f3b5c" stroke="#142234" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M69.5 140 L67.5 151 M114.5 140 L116.5 151" stroke="rgba(255,255,255,.72)" stroke-width="1.6" stroke-linecap="round"/>
+<!-- Front tucked leg (right leg bent neatly across in front) -->
+<path d="M114 148 C123 151, 124 159, 114 163 L85 166 C80 166, 79 159, 86 157 L107 154 Z" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.8" stroke-linejoin="round"/>
+<ellipse cx="80" cy="163" rx="7.5" ry="4.6" transform="rotate(14 80 163)" fill="#ffffff" stroke="#142234" stroke-width="1.8"/>
+<path d="M75 162.5 Q80 160 85 163.5" stroke="#38d9e8" stroke-width="1.9" stroke-linecap="round"/>
 </g>
 
 <!-- Quân Cua Character (shifted +20, +15 into 184x186 canvas; inner #mcChar scales cleanly inside submarine dome) -->
@@ -1289,34 +1308,18 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <path d="M40 169 Q66 166 92 170 T144 169" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
 </g>
 
-<!-- Island Living Props & Full Sitting Body (Campfire / BBQ / Fishing on Hero Sandy Island) -->
-<g class="mc-act-prop mc-act-sand">
-<ellipse cx="92" cy="171" rx="52" ry="8.5" fill="rgba(98,58,28,.24)"/>
-</g>
+<!-- Island Foreground Hands & Living Props (Campfire / BBQ / Fishing on Hero Sandy Island) -->
 <g class="mc-act-prop mc-island-limbs">
-<!-- Sporty Navy Beach Shorts with white trim -->
-<path d="M62 135 L122 135 L126 151 C126 155, 114 156, 102 154 L92 149 L82 154 C70 156, 58 155, 58 151 Z" fill="#1d3b5c" stroke="#142234" stroke-width="2" stroke-linejoin="round"/>
-<path d="M63 138 L61 151 M121 138 L123 151" stroke="rgba(255,255,255,.78)" stroke-width="1.8" stroke-linecap="round"/>
-<!-- Two cute sitting legs bent comfortably on the sand -->
-<path d="M65 152 C57 156, 56 165, 67 167 L79 166 C82 162, 79 154, 73 152 Z" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.9" stroke-linejoin="round"/>
-<path d="M119 152 C127 156, 128 165, 117 167 L105 166 C102 162, 105 154, 111 152 Z" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.9" stroke-linejoin="round"/>
-<!-- Cute Beach Sneakers / Sandals -->
-<ellipse cx="75" cy="166" rx="11.5" ry="6.2" fill="#ffffff" stroke="#142234" stroke-width="1.9"/>
-<path d="M66 166.5 Q75 162.5 84 166.5" stroke="#38d9e8" stroke-width="2.2" stroke-linecap="round"/>
-<ellipse cx="109" cy="166" rx="11.5" ry="6.2" fill="#ffffff" stroke="#142234" stroke-width="1.9"/>
-<path d="M100 166.5 Q109 162.5 118 166.5" stroke="#38d9e8" stroke-width="2.2" stroke-linecap="round"/>
-<!-- Left Arm extending from pink sleeve to rest hand on knee -->
-<path d="M60 128 C53 135, 54 144, 64 147" stroke="#142234" stroke-width="10.5" stroke-linecap="round" fill="none"/>
-<path d="M60 128 C53 135, 54 144, 64 147" stroke="#f5b0c8" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-<ellipse cx="67" cy="148" rx="6.5" ry="4.8" transform="rotate(14 67 148)" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.6"/>
-<!-- Right Arm extending from pink sleeve forward to hold campfire/BBQ/fishing rod -->
-<path d="M124 128 C131 135, 129 143, 120 144" stroke="#142234" stroke-width="10.5" stroke-linecap="round" fill="none"/>
-<path d="M124 128 C131 135, 129 143, 120 144" stroke="#f5b0c8" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-<ellipse cx="117" cy="144" rx="6.5" ry="4.8" transform="rotate(-14 117 144)" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.6"/>
+<!-- Sleek left forearm & hand resting naturally on left knee -->
+<path d="M62 135 C59 142, 62 148, 68 150 L72 145 C68 143, 66 139, 67 135 Z" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.7" stroke-linejoin="round"/>
+<ellipse cx="72" cy="149" rx="5.2" ry="3.8" transform="rotate(14 72 149)" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.6"/>
+<!-- Sleek right forearm & hand reaching forward to hold BBQ skewer / fishing rod -->
+<path d="M122 135 C124 141, 121 146, 115 146 L113 141 C117 141, 118 138, 117 135 Z" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.7" stroke-linejoin="round"/>
+<ellipse cx="115" cy="144" rx="5.2" ry="3.8" transform="rotate(-12 115 144)" fill="url(#mcSkinG)" stroke="#142234" stroke-width="1.6"/>
 </g>
 <g class="mc-act-prop mc-act-fire">
 <!-- Warm radial firelight glow -->
-<circle cx="152" cy="156" r="24" fill="rgba(255,152,48,.28)"/>
+<circle cx="152" cy="156" r="32" fill="url(#mcFireGlowG)"/>
 <!-- Crossed wooden logs -->
 <path d="M136 168 L168 160" stroke="#6e3f21" stroke-width="5.2" stroke-linecap="round"/>
 <path d="M138 160 L168 169" stroke="#8a522d" stroke-width="5.2" stroke-linecap="round"/>
@@ -1330,7 +1333,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <g class="mc-act-prop mc-act-bbq">
 <!-- Quân Cua holding a sizzling BBQ skewer over the campfire -->
 <g class="mc-bbq-stick">
-<line x1="117" y1="144" x2="162" y2="130" stroke="#c89a64" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="115" y1="144" x2="162" y2="130" stroke="#c89a64" stroke-width="2.4" stroke-linecap="round"/>
 <!-- Sizzling grilled meat & pepper cubes -->
 <rect x="135" y="132" width="9" height="8" rx="3" transform="rotate(-18 139.5 136)" fill="#a63d28" stroke="#4a1810" stroke-width="1.2"/>
 <rect x="144" y="129" width="6.5" height="7" rx="2.5" transform="rotate(-18 147.2 132.5)" fill="#4ca64c" stroke="#1f4d1f" stroke-width="1.1"/>
@@ -1343,7 +1346,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <g class="mc-act-prop mc-act-fish">
 <!-- Curved bamboo fishing rod from right hand + taut line + bobbing red-white float -->
 <g class="mc-rod">
-<path d="M117 144 Q144 116, 178 104" stroke="#b88446" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M115 144 Q144 116, 178 104" stroke="#b88446" stroke-width="2.6" stroke-linecap="round" fill="none"/>
 <path d="M178 104 L180 168" stroke="rgba(240,250,255,.85)" stroke-width="1.1" stroke-dasharray="2 1" fill="none"/>
 <g class="mc-bobber">
 <circle cx="180" cy="169" r="4.2" fill="#ef4444" stroke="#1a2638" stroke-width="1.2"/>
