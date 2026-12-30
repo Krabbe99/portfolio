@@ -2081,6 +2081,10 @@ watchRv();
       // Automatically return smoothly to right-side submarine cruising lane when diving deeper
       axVal=hasCustomPos?0:16;
       if(!hasCustomPos){dxVal=0;dyVal=0}
+    }else if(hasCustomPos&&activity!=="drift"){
+      // Never camp/BBQ on open ocean water if user custom-placed mascot off the island
+      activity="drift";
+      ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a==="drift"));
     }
     if(animate){
       wrap.classList.remove("mc-morph");void wrap.offsetWidth;wrap.classList.add("mc-morph");
@@ -2126,6 +2130,10 @@ watchRv();
     }
     if(innerWidth>=1180){
       if(hasCustomPos){
+        if(mode==="swim"&&activity!=="drift"){
+          activity="drift";
+          ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a==="drift"));
+        }
         [dxVal,dyVal]=clampDrag(dxVal,dyVal);
         applyPos();
       }else if(mode==="swim"){
