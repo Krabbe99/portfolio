@@ -526,7 +526,8 @@ button.more:hover::after{transform:translateX(4px)}
 .mascot.dragged .mc-reset{display:inline-flex}
 
 @media(min-width:1180px){
-  .mascot{position:fixed;left:min(calc(50% + 544px),calc(100vw - 112px));right:auto;bottom:132px;margin:0;z-index:45;transform:translate3d(calc(var(--dx) + var(--ax)),calc(var(--dy) + var(--ay)),0);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+  .mascot{position:fixed;left:min(calc(50% + 544px),calc(100vw - 112px));right:auto;bottom:132px;margin:0;z-index:45;transform:translate3d(calc(var(--dx) + var(--ax)),calc(var(--dy) + var(--ay)),0);transition:none}
+  .mascot.mc-glide{transition:transform .72s cubic-bezier(.22,1,.36,1)}
   .mascot.mode-sub:not(.dragged):not(.dragging){--ax:12px}
   .mascot.dragging,.mascot.mc-drifting{transition:none}
   .mc-btn{width:108px;height:110px}
@@ -2025,13 +2026,21 @@ watchRv();
     drift:"Thả trôi tự do theo dòng nước biển mát rượi luôn 🛟🌊"
   };
   let axVal=0,activity=ACTS[Math.floor(Math.random()*ACTS.length)],driftPhase=Math.random()*6.28;
-  let lastActSwitch=performance.now();
+  let lastActSwitch=performance.now(),glideT=0;
+
+  function triggerGlide(){
+    wrap.classList.add("mc-glide");
+    clearTimeout(glideT);
+    glideT=setTimeout(()=>wrap.classList.remove("mc-glide"),760);
+  }
 
   function setActivity(next,announce){
+    const changed=next!==activity;
     activity=next;
     ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a===activity));
     wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
     lastActSwitch=performance.now();
+    if(changed&&!dragging&&!hasCustomPos)triggerGlide();
     if(announce&&mode==="swim")say(ACT_MSGS[activity],3200);
     syncDive();
   }
@@ -2039,8 +2048,10 @@ watchRv();
   function waterCeilingTop(h){
     if(horizonEl){
       const hr=horizonEl.getBoundingClientRect();
+      const ir=islandEl?islandEl.getBoundingClientRect():null;
       const seaLineY=hr.top+hr.height*0.44;
-      return Math.max(74,seaLineY-h*0.86);
+      const islTop=ir?ir.bottom-h*0.94:seaLineY-h*0.86;
+      return Math.max(74,Math.min(seaLineY-h*0.86,islTop));
     }
     return 74;
   }
@@ -2065,6 +2076,7 @@ watchRv();
     wrap.classList.toggle("mode-swim",mode==="swim");
     wrap.classList.toggle("mode-sub",mode==="sub");
     wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
+    if(animate&&!dragging)triggerGlide();
     if(mode==="sub"){
       // Automatically return smoothly to right-side submarine cruising lane when diving deeper
       axVal=hasCustomPos?0:16;
@@ -2085,7 +2097,6 @@ watchRv();
     const ir=islandEl?islandEl.getBoundingClientRect():null;
     const hr=horizonEl?horizonEl.getBoundingClientRect():null;
     if(activity==="drift"){
-      // Free organic drifting across open ocean surface (right of the island)
       const minX=ir?Math.min(innerWidth-w-40,ir.right+12):innerWidth*0.36;
       const maxX=innerWidth-w-22;
       const t=(nowTs||performance.now())*0.00028+driftPhase;
@@ -2097,7 +2108,6 @@ watchRv();
       ayVal=targetY-baseTop;
       applyPos();
     }else if(ir){
-      // Sitting on the sandy island: campfire / BBQ near palm center, fishing right at shoreline edge
       const frac=activity==="fish"?0.78:0.42;
       const targetX=Math.max(12,ir.left+ir.width*frac-w*0.5);
       const targetY=Math.min(innerHeight-h-12,ir.bottom-h*0.92);
@@ -2195,21 +2205,23 @@ watchRv();
   });
   btn.addEventListener("pointermove",e=>{
     if(pid!==e.pointerId)return;
-    const ox=e.clientX-sx,oy=e.clientY-sy;
+    let ox=e.clientX-sx,oy=e.clientY-sy;
     if(!movedDrag&&Math.hypot(ox,oy)>5){
       movedDrag=true;dragging=true;hasCustomPos=true;
-      // Fold current visual island/drift offset cleanly into dx/dy with zero jump
+      clearTimeout(glideT);
+      wrap.classList.remove("mc-glide","say","mc-drifting");
+      // Fold current visual position cleanly into dx/dy and reset pointer origin so grab has ZERO jump
       const vr=wrap.getBoundingClientRect();
       const {baseLeft,baseTop}=baseOrigin();
       startDx=vr.left-baseLeft;
       startDy=vr.top-baseTop;
+      sx=e.clientX;sy=e.clientY;ox=0;oy=0;
       dxVal=startDx;dyVal=startDy;axVal=0;ayVal=0;
       if(mode==="swim"&&activity!=="drift"){
         activity="drift";
         ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a==="drift"));
       }
       wrap.classList.add("dragging");
-      wrap.classList.remove("say","mc-drifting");
       applyPos();
       wake();
     }
