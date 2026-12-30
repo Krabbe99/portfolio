@@ -962,15 +962,6 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 
 <section id="work"><div class="wrap">
 <h2>Dự án nổi bật</h2><p class="sub">Tổng hợp video thương mại, bộ ảnh và thiết kế đồ họa — chọn nhóm để lọc.</p>
-<article id="danny-case" class="case-study" aria-labelledby="case-title">
-<header><p class="case-kicker">Danny Dzuy · Video ẩm thực</p><h3 id="case-title">Một miếng gà mở câu chuyện</h3></header>
-<div class="case-intro"><p><strong>Quay chính &amp; dựng hậu kỳ · Trương Anh Quân</strong><br>Mình quay phần trải nghiệm tại quán và dựng bản dọc bằng CapCut. Trong đoạn mở đầu, người xem thấy miếng gà trên tay Danny trước khi thấy trọn mâm cơm.</p>
-<p class="case-result"><strong>387,9 nghìn</strong><span>lượt xem tự nhiên trên TikTok Danny Dzuy</span></p></div>
-<div class="case-frames">
-<figure><img loading="lazy" width="340" height="606" src="assets/danny-case-hands.webp" alt="Tay Danny đang tách thịt khỏi miếng gà"><figcaption><small>0:00</small><b>Chi tiết món ăn</b>Miếng gà và động tác xé thịt chiếm phần lớn khung hình.</figcaption></figure>
-<figure><img loading="lazy" width="340" height="606" src="assets/danny-case-host.webp" alt="Danny cầm miếng gà, nhìn vào máy quay"><figcaption><small>0:02</small><b>Chuyển sang người kể</b>Khung hình mở ra để thấy nét mặt Danny khi anh nói về món ăn.</figcaption></figure>
-<figure><img loading="lazy" width="340" height="606" src="assets/danny-case-meal.webp" alt="Mâm cơm, đĩa gà và bát nước chấm nhìn từ trên xuống"><figcaption><small>0:10</small><b>Cho thấy cả phần ăn</b>Góc từ trên xuống đặt phần gà, cơm và nước chấm vào cùng một khuôn hình.</figcaption></figure></div>
-<div id="danny-case-action"></div></article>
 <div class="tabs" id="tabs"></div>
 <div class="tabs subtabs" id="subtabs"></div>
 <p class="subdesc" id="subdesc" hidden></p>
@@ -1442,7 +1433,6 @@ function projectButton(image, label, className="more") {
 $("stats").innerHTML=D.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[2]?projectButton(s[2],s[1]+" ↗","stat-link"):s[1]}</span></div>`).join("");
 $("pillars").innerHTML=D.pillars.map(x=>`<div class="pillar"><small>${x[0]}</small><strong>${x[1]}</strong><p>${x[2]}</p></div>`).join("");
 $("aboutText").innerHTML=D.about.map(p=>`<p>${p}</p>`).join("");
-$("danny-case-action").innerHTML=projectButton("assets/danny_com.webp","Xem video cơm gà đầy đủ","btn p");
 $("skillList").innerHTML=D.skills.map(group=>
   `<div class="sgroup"><h3>${group.g}</h3>${group.items.map(skill=>
     `<div class="skill-example"><strong>${skill.name}</strong><p>${skill.task}</p>${projectButton(skill.image,skill.example)}</div>`
