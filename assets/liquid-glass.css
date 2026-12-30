@@ -1,0 +1,220 @@
+/* Apple iOS 26 Liquid Glass Design System
+ * Translucent refractive surfaces, crisp specular inner rims, optical saturation,
+ * and smooth spring-like press physics across buttons, tabs, nav, cards, and modals.
+ */
+
+:root {
+  --lg-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 48%, rgba(240, 250, 255, 0.42) 100%);
+  --lg-surface-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 251, 255, 0.42) 55%, rgba(255, 255, 255, 0.58) 100%);
+  --lg-border: rgba(255, 255, 255, 0.62);
+  --lg-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1.5px rgba(10, 82, 118, 0.12);
+  --lg-shadow: 0 10px 28px rgba(8, 38, 64, 0.12), 0 2px 6px rgba(8, 38, 64, 0.06);
+  --lg-shadow-hover: 0 16px 36px rgba(8, 56, 92, 0.18), 0 4px 12px rgba(10, 126, 158, 0.14);
+  --lg-primary-bg: linear-gradient(140deg, rgba(16, 152, 186, 0.86) 0%, rgba(8, 114, 150, 0.82) 55%, rgba(18, 162, 194, 0.90) 100%);
+  --lg-primary-rim: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.58), inset 0 -1.5px 2px rgba(4, 46, 68, 0.28);
+  --lg-blur: blur(22px) saturate(195%);
+}
+
+:root[data-theme="dark"] {
+  --lg-surface: linear-gradient(145deg, rgba(28, 58, 88, 0.48) 0%, rgba(14, 34, 58, 0.34) 50%, rgba(34, 72, 108, 0.42) 100%);
+  --lg-surface-strong: linear-gradient(145deg, rgba(24, 52, 82, 0.66) 0%, rgba(12, 30, 52, 0.52) 55%, rgba(28, 62, 96, 0.58) 100%);
+  --lg-border: rgba(186, 232, 255, 0.26);
+  --lg-rim: inset 0 1.5px 1px rgba(220, 244, 255, 0.30), inset 0 -1px 1.5px rgba(2, 10, 22, 0.45);
+  --lg-shadow: 0 12px 32px rgba(2, 10, 24, 0.42), 0 2px 8px rgba(2, 10, 24, 0.24);
+  --lg-shadow-hover: 0 18px 40px rgba(4, 18, 38, 0.52), 0 0 24px rgba(56, 217, 232, 0.20);
+  --lg-primary-bg: linear-gradient(140deg, rgba(66, 224, 240, 0.88) 0%, rgba(26, 178, 206, 0.84) 55%, rgba(92, 234, 246, 0.90) 100%);
+  --lg-primary-rim: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.62), inset 0 -1.5px 2px rgba(4, 42, 60, 0.32);
+}
+
+/* Deep ocean sections (#about, #exp, #skills, #contact) always use dark liquid glass for contrast */
+:is(#about, #exp, #skills, #contact) {
+  --lg-surface: linear-gradient(145deg, rgba(24, 58, 86, 0.52) 0%, rgba(12, 34, 56, 0.40) 50%, rgba(28, 68, 98, 0.46) 100%);
+  --lg-surface-strong: linear-gradient(145deg, rgba(22, 54, 82, 0.66) 0%, rgba(12, 32, 54, 0.54) 55%, rgba(26, 62, 92, 0.60) 100%);
+  --lg-border: rgba(176, 228, 252, 0.24);
+  --lg-rim: inset 0 1.5px 1px rgba(215, 242, 255, 0.26), inset 0 -1px 1.5px rgba(2, 10, 22, 0.42);
+  --lg-shadow: 0 12px 30px rgba(2, 12, 26, 0.36);
+}
+
+/* 1. Sticky Floating Liquid Glass Header Bar */
+header.nav {
+  background: var(--lg-surface);
+  -webkit-backdrop-filter: blur(26px) saturate(210%);
+  backdrop-filter: blur(26px) saturate(210%);
+  border-bottom: 1px solid var(--lg-border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16), 0 8px 26px rgba(6, 28, 48, 0.10);
+}
+header.nav.scrolled {
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.22), 0 12px 34px rgba(6, 28, 48, 0.16);
+}
+
+/* 2. Liquid Glass Capsule Buttons (.btn, .mbtn, #theme, #btt, .avail, .beat-pill) */
+.btn {
+  border-radius: 999px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-strong);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-rim), var(--lg-shadow);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              background 0.28s ease,
+              border-color 0.28s ease;
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: var(--lg-rim), var(--lg-shadow-hover);
+  border-color: rgba(255, 255, 255, 0.82);
+}
+.btn:active {
+  transform: translateY(0) scale(0.965);
+}
+
+.btn.p {
+  background: var(--lg-primary-bg);
+  color: var(--accink);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: var(--lg-primary-rim), 0 12px 28px color-mix(in srgb, var(--acc) 32%, transparent);
+}
+.btn.p:hover {
+  box-shadow: var(--lg-primary-rim), 0 16px 36px color-mix(in srgb, var(--acc) 44%, transparent);
+}
+
+.mbtn,
+#theme,
+#btt,
+.avail,
+.beat-pill {
+  border-radius: 999px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-rim), 0 6px 18px rgba(8, 34, 58, 0.10);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease,
+              border-color 0.24s ease,
+              background 0.24s ease;
+}
+.mbtn:hover,
+#theme:hover,
+#btt:hover,
+.beat-pill:hover {
+  transform: translateY(-1.5px) scale(1.03);
+  border-color: color-mix(in srgb, var(--acc) 65%, #fff);
+  box-shadow: var(--lg-rim), 0 10px 24px color-mix(in srgb, var(--acc) 22%, transparent);
+}
+.mbtn:active,
+#theme:active,
+#btt:active,
+.beat-pill:active {
+  transform: scale(0.95);
+}
+.mbtn.on,
+.beat-pill.on {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--acc) 28%, rgba(255,255,255,0.45)), color-mix(in srgb, var(--acc) 16%, rgba(255,255,255,0.18)));
+  border-color: color-mix(in srgb, var(--acc) 75%, #fff);
+  box-shadow: var(--lg-rim), 0 0 22px color-mix(in srgb, var(--acc) 30%, transparent);
+}
+
+/* 3. Liquid Glass Filter Tabs & Sub-Tabs */
+.tabs .tab,
+.subtabs .tab {
+  border-radius: 999px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  box-shadow: var(--lg-rim), 0 6px 16px rgba(6, 30, 52, 0.09);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease,
+              background 0.24s ease,
+              border-color 0.24s ease,
+              color 0.22s ease;
+}
+.tabs .tab:hover,
+.subtabs .tab:hover {
+  transform: translateY(-1.5px);
+  border-color: color-mix(in srgb, var(--acc) 60%, #fff);
+}
+.tabs .tab:active,
+.subtabs .tab:active {
+  transform: scale(0.96);
+}
+.tabs .tab[aria-pressed="true"],
+.subtabs .tab[aria-pressed="true"] {
+  background: var(--lg-primary-bg);
+  color: var(--accink);
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow: var(--lg-primary-rim), 0 10px 24px color-mix(in srgb, var(--acc) 32%, transparent);
+}
+
+/* 4. Liquid Glass Project Cards, Skill Cards, About Pillars, ID Card & Depth Gauge */
+.card,
+.sgroup,
+.pillar,
+.id-card,
+#depthGauge {
+  border-radius: 22px;
+  background: var(--lg-surface-strong);
+  border: 1px solid var(--lg-border);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-rim), var(--lg-shadow);
+}
+.card:hover,
+.sgroup:hover,
+.pillar:hover {
+  border-color: color-mix(in srgb, var(--acc) 52%, rgba(255, 255, 255, 0.72));
+  box-shadow: var(--lg-rim), var(--lg-shadow-hover);
+}
+.id-card {
+  border-radius: 26px;
+}
+
+/* Liquid Glass Play & Gallery Buttons */
+.play,
+.gnav,
+.vmodal .x {
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  backdrop-filter: blur(16px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.52), 0 10px 26px rgba(0, 0, 0, 0.34);
+}
+.card .cover .lbl,
+.card .cover .vstat {
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Liquid Glass Contact Rows & Skill Chips */
+.chips span {
+  border-radius: 999px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.crow .ci {
+  border-radius: 14px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface);
+  box-shadow: var(--lg-rim);
+}
+
+/* Liquid Glass Modal Frame */
+.vmodal {
+  border-radius: 26px;
+  border: 1px solid rgba(200, 238, 255, 0.32);
+  background: linear-gradient(155deg, rgba(14, 28, 46, 0.86), rgba(8, 16, 30, 0.92));
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.26), 0 32px 84px rgba(0, 0, 0, 0.72);
+}
+.vmodal::backdrop {
+  background: rgba(4, 12, 24, 0.68);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}

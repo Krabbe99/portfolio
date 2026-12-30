@@ -1,30 +1,52 @@
+/* Realistic Natural Sky Fallback & Legibility Veil */
+.hero-shell {
+  background: linear-gradient(180deg, #1b6fc2 0%, #4da3e8 48%, #a6daf8 82%, #d8f1fd 100%);
+}
 .hero-sky {
-  background: #f4a43e url("painted-day.png") center top / cover no-repeat;
+  background: linear-gradient(180deg, #1b6fc2 0%, #4da3e8 48%, #a6daf8 82%, #d8f1fd 100%);
 }
 .hero-sky-night {
-  background: #17294d url("sky_starry_night.webp") center top / cover no-repeat;
+  background: linear-gradient(180deg, #040b1c 0%, #0a1b3d 42%, #132f5e 78%, #183d6a 100%);
 }
 .hero-sky::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 53% 49% at 29% 38%, #fff1d9eb 24%, #ffefd4aa 60%, transparent 100%),
-              linear-gradient(to top, #f7d8a8 0%, #ffdeb5c9 22%, transparent 44%);
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 56% 52% at 28% 40%, rgba(240, 250, 255, 0.52) 0%, rgba(232, 246, 255, 0.24) 55%, transparent 100%),
+    linear-gradient(to top, rgba(214, 240, 252, 0.36) 0%, transparent 32%);
 }
 :root[data-theme="dark"] .hero-sky::after {
-  background: radial-gradient(ellipse 55% 48% at 30% 38%, #08142ded 24%, #0a1836aa 62%, transparent 100%),
-              linear-gradient(to top, #102442 0%, #0b203ed9 22%, transparent 44%);
+  background:
+    radial-gradient(ellipse 56% 50% at 28% 40%, rgba(5, 14, 34, 0.62) 0%, rgba(7, 18, 42, 0.28) 58%, transparent 100%),
+    linear-gradient(to top, rgba(12, 32, 58, 0.44) 0%, transparent 34%);
 }
-.hero-copy::before, .hero-palm-corner { display: none; }
-@media(max-width:860px) {
-  .hero-sky::after { background: linear-gradient(165deg, #fff1dbf2 5%, #fff0dccc 32%, transparent 54%), linear-gradient(to top,#f5d6aa 2%,#ffe1c1dd 26%,transparent 46%); }
-  :root[data-theme="dark"] .hero-sky::after { background: linear-gradient(165deg,#09162ff2 5%,#101d3bde 32%,transparent 54%), linear-gradient(to top,#112540 2%,#122540e8 26%,transparent 46%); }
+.hero-copy::before { display: none; }
+.hero-palm-corner { display: block; opacity: 0.24; }
+:root[data-theme="dark"] .hero-palm-corner { opacity: 0.18; }
+
+@media (max-width: 860px) {
+  .hero-sky::after {
+    background:
+      linear-gradient(165deg, rgba(240, 250, 255, 0.62) 4%, rgba(232, 246, 255, 0.30) 40%, transparent 66%),
+      linear-gradient(to top, rgba(214, 240, 252, 0.34) 0%, transparent 32%);
+  }
+  :root[data-theme="dark"] .hero-sky::after {
+    background:
+      linear-gradient(165deg, rgba(5, 14, 34, 0.72) 4%, rgba(7, 18, 42, 0.36) 40%, transparent 66%),
+      linear-gradient(to top, rgba(12, 32, 58, 0.44) 0%, transparent 32%);
+  }
 }
 
-#skyVanGogh { position:absolute; inset:0; width:100%; height:100%; opacity:0; }
-.vg-webgl-on #skyVanGogh { opacity:1; }
-@media(prefers-reduced-motion: no-preference) {
-  .hero-sky:not(.vg-webgl-on) { animation: sky-drift 16s ease-in-out infinite alternate; }
-  @keyframes sky-drift { from {transform:scale(1.02)} to {transform:scale(1.055) translateX(-.5%)} }
+#skyVanGogh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 1;
 }
-@media(prefers-reduced-motion: reduce) { .vg-webgl-on #skyVanGogh { display:none; } }
+.vg-webgl-on #skyVanGogh { opacity: 1; }

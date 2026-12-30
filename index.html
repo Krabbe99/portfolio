@@ -6,6 +6,7 @@
 <meta name="claude:search" content="Trang portfolio của Trương Anh Quân, media designer chuyên dựng video và thiết kế đồ họa, dùng để gửi nhà tuyển dụng và khách hàng. Có phần giới thiệu, công cụ, dự án lọc theo nhóm, kinh nghiệm và liên hệ. Giao diện sáng/tối, xem tốt trên điện thoại. Giống một trang CV online hoặc personal website.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eaf6fb">
+<script>(()=>{try{const n=new Date(),h=n.getHours()+n.getMinutes()/60,dk=(h>=18.25||h<5.5);document.documentElement.dataset.theme=dk?"dark":"light";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dk?"#071626":"#eaf6fb";}catch(_){}})();</script>
 <meta name="description" content="Portfolio của Trương Anh Quân — Media Designer chuyên quay dựng video và thiết kế đồ họa. Tổng hợp các dự án tại Long Khoa Học, Xin Chào Việt Nam, Vivimoon, Ramen Mafia, Danny Dzuy.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071626'/%3E%3Cpath d='M17 26c-6-4-7-12-2-15 2 3 5 5 9 4 0 3-2 6-5 7M47 26c6-4 7-12 2-15-2 3-5 5-9 4 0 3 2 6 5 7' fill='none' stroke='%23ff9276' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='38' rx='17' ry='13' fill='%23e63b48'/%3E%3Cellipse cx='32' cy='36' rx='14' ry='9.5' fill='%23ff8a6b' opacity='.38'/%3E%3Ccircle cx='25' cy='34' r='3' fill='%23071626'/%3E%3Ccircle cx='39' cy='34' r='3' fill='%23071626'/%3E%3Ccircle cx='26' cy='33' r='1' fill='%237beaf5'/%3E%3Ccircle cx='40' cy='33' r='1' fill='%237beaf5'/%3E%3Cpath d='M26 42c3 3 9 3 12 0' fill='none' stroke='%23071626' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M15 38l-6 4M16 44l-5 6M49 38l6 4M48 44l5 6' fill='none' stroke='%23ff9276' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -781,8 +782,9 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 
 
 </style>
-<link rel="stylesheet" href="assets/painted-sky.css">
+<link rel="stylesheet" href="assets/painted-sky.css?v=real-1">
 <link rel="stylesheet" href="assets/portfolio-layout.css?v=dive-4">
+<link rel="stylesheet" href="assets/liquid-glass.css?v=1">
 </head>
 <body>
 <div class="page-led-stage" aria-hidden="true"><canvas id="oceanCanvas" class="page-led"></canvas></div>
@@ -2129,58 +2131,63 @@ watchRv();
     return Math.min(fIn,fOut);
   }
 
-  // ZONE 1 (0-200m Sunlight): Reef fish schools + Angelfish + Green Sea Turtle
+  // ZONE 1 (0-200m Sunlight): Diverse Colorful Reef Fish (Clownfish, Blue Tang, Butterflyfish, Chromis, Anthias) + Green Sea Turtle
   const fish=[];
   const schools=[
-    {n:6,dir:1,y:.25,spd:26,sz:12,dMin:.0,dMax:.38,ph:0,col:0},
-    {n:5,dir:-1,y:.56,spd:21,sz:14,dMin:.0,dMax:.44,ph:2.3,col:1},
-    {n:7,dir:1,y:.42,spd:28,sz:9,dMin:.16,dMax:.56,ph:4.1,col:2} // Mid-water sardine/lanternfish school
+    {n:6,dir:1,y:.22,spd:26,sz:12,dMin:.0,dMax:.38,ph:0,kind:"chromis"},
+    {n:5,dir:-1,y:.52,spd:22,sz:13,dMin:.0,dMax:.42,ph:2.1,kind:"anthias"},
+    {n:3,dir:1,y:.34,spd:17,sz:15,dMin:.0,dMax:.36,ph:0.9,kind:"clown"},
+    {n:3,dir:-1,y:.64,spd:19,sz:16,dMin:.0,dMax:.40,ph:3.4,kind:"tang"},
+    {n:7,dir:1,y:.44,spd:29,sz:10,dMin:.18,dMax:.58,ph:4.1,kind:"lantern"}
   ];
   schools.forEach((sc,si)=>{
     for(let i=0;i<sc.n;i++){
       fish.push({
-        x:((si*.31+i*.062)%1.1)-.05,
+        x:((si*.27+i*.068)%1.1)-.05,
         y:sc.y+(i%3-1)*.042+(Math.sin(i*2.1)*.018),
-        dir:sc.dir,spd:sc.spd*(.88+(i%3)*.11),sz:sc.sz*(.84+(i%4)*.12),
-        ph:sc.ph+i*1.1,dMin:sc.dMin,dMax:sc.dMax,
-        accent:sc.col===1&&i<2,lantern:sc.col===2
+        dir:sc.dir,spd:sc.spd*(.88+(i%3)*.11),sz:sc.sz*(.86+(i%4)*.11),
+        ph:sc.ph+i*1.15,dMin:sc.dMin,dMax:sc.dMax,kind:sc.kind
       });
     }
   });
-  fish.push({x:.16,y:.40,dir:1,spd:14,sz:24,ph:1.1,dMin:.0,dMax:.40,reef:true});
-  fish.push({x:.84,y:.66,dir:-1,spd:12,sz:21,ph:3.8,dMin:.02,dMax:.46,reef:true});
+  // Hero reef swimmers: Yellow Butterflyfish / Moorish Idol & extra Clownfish/Blue Tang pairs
+  fish.push({x:.16,y:.38,dir:1,spd:14,sz:24,ph:1.1,dMin:.0,dMax:.42,kind:"butterfly"});
+  fish.push({x:.84,y:.68,dir:-1,spd:13,sz:22,ph:3.8,dMin:.02,dMax:.46,kind:"butterfly"});
+  fish.push({x:.62,y:.28,dir:1,spd:16,sz:19,ph:2.4,dMin:.0,dMax:.38,kind:"tang"});
+  fish.push({x:.38,y:.74,dir:-1,spd:15,sz:18,ph:5.1,dMin:.0,dMax:.40,kind:"clown"});
 
-  const turtle={x:.78,y:.34,dir:-1,spd:13,sz:32,ph:.7};
+  const turtle={x:.78,y:.34,dir:-1,spd:13,sz:34,ph:.7};
 
-  // ZONE 2 (200-600m Reef Drop-off): Ocean Shark + Giant Manta Ray
-  const shark={x:.12,y:.30,dir:1,spd:18,sz:58,ph:1.4};
-  const manta={x:.82,y:.64,dir:-1,spd:12,sz:52,ph:.4};
+  // ZONE 2 (200-700m Reef Drop-off): Grey Reef Shark + Spotted Eagle Ray / Manta + Coral Octopus
+  const shark={x:.12,y:.30,dir:1,spd:18,sz:60,ph:1.4};
+  const manta={x:.82,y:.64,dir:-1,spd:12,sz:54,ph:.4};
+  const octopus={x:.24,y:.72,dir:1,spd:10,sz:28,ph:1.9};
 
-  // ZONE 3 (600-1,500m Twilight): Humpback Whale + Giant Squid + Bioluminescent Jellyfish
+  // ZONE 3 (600-1,500m Twilight): Humpback Whale + Ruby Giant Squid + Colorful Bioluminescent Jellyfish
   const whale={x:.20,y:.36,dir:1,spd:7.5,sz:118,ph:.3};
-  const squid={x:.82,y:.62,dir:-1,spd:14,sz:34,ph:2.1};
+  const squid={x:.82,y:.62,dir:-1,spd:14,sz:35,ph:2.1};
   const jellies=[
-    {x:.10,y:.66,sz:23,spd:.011,ph:0.4,tint:0},
-    {x:.89,y:.38,sz:26,spd:.009,ph:2.6,tint:1},
-    {x:.77,y:.84,sz:18,spd:.013,ph:4.8,tint:2},
-    {x:.16,y:.22,sz:17,spd:.010,ph:5.9,tint:0}
+    {x:.10,y:.66,sz:24,spd:.011,ph:0.4,tint:0},
+    {x:.89,y:.38,sz:27,spd:.009,ph:2.6,tint:1},
+    {x:.77,y:.84,sz:19,spd:.013,ph:4.8,tint:2},
+    {x:.16,y:.22,sz:18,spd:.010,ph:5.9,tint:0}
   ];
 
-  // ZONE 4 (1,500-3,500m Midnight): 2 Deep-Sea Anglerfish + 2 Bioluminescent Comb Jellies
+  // ZONE 4 (1,500-3,500m Midnight): 2 Deep-Sea Anglerfish + 2 Rainbow Bioluminescent Comb Jellies
   const anglers=[
-    {x:.14,y:.46,dir:1,spd:7.2,sz:32,ph:0.8},
-    {x:.86,y:.74,dir:-1,spd:6.4,sz:27,ph:3.7}
+    {x:.14,y:.46,dir:1,spd:7.2,sz:33,ph:0.8},
+    {x:.86,y:.74,dir:-1,spd:6.4,sz:28,ph:3.7}
   ];
   const combs=[
-    {x:.14,y:.78,sz:20,spd:.008,ph:1.1},
-    {x:.84,y:.28,sz:17,spd:.010,ph:4.2}
+    {x:.14,y:.78,sz:21,spd:.008,ph:1.1},
+    {x:.84,y:.28,sz:18,spd:.010,ph:4.2}
   ];
 
   // Rising micro-bubbles & Deep-sea marine snow / bioluminescent plankton
-  const bubbles=Array.from({length:20},(_,i)=>({
-    x:((i*.057+.04)%0.92)+.04,y:(i*.17)%1,r:1.1+(i%4)*.75,spd:.016+(i%5)*.005,ph:i*1.7
+  const bubbles=Array.from({length:22},(_,i)=>({
+    x:((i*.053+.04)%0.92)+.04,y:(i*.17)%1,r:1.1+(i%4)*.75,spd:.016+(i%5)*.005,ph:i*1.7
   }));
-  const motes=Array.from({length:34},(_,i)=>({
+  const motes=Array.from({length:36},(_,i)=>({
     x:((i*.073+.03)%0.94)+.03,y:((i*.131+.06)%0.88)+.06,r:1.0+(i%3)*.65,ph:i*1.35,spd:.42+(i%4)*.18,hue:i%3
   }));
 
@@ -2193,27 +2200,97 @@ watchRv();
   function drawFish(f,t,dark,alpha){
     const px=f.x*W,py=f.y*H+Math.sin(t*.0014+f.ph)*7;
     const wag=Math.sin(t*.0075+f.ph)*f.sz*.22,s=f.sz;
-    ctx.save();ctx.translate(px,py);ctx.scale(f.dir,1);
-    const col=f.accent
-      ?(dark?`rgba(255,156,112,${(alpha*1.15).toFixed(3)})`:`rgba(214,92,66,${(alpha*1.1).toFixed(3)})`)
-      :(dark?`rgba(132,232,248,${alpha.toFixed(3)})`:`rgba(12,84,116,${alpha.toFixed(3)})`);
-    ctx.fillStyle=col;
-    ctx.beginPath();
-    if(f.reef){
-      ctx.moveTo(s*.72,0);ctx.quadraticCurveTo(s*.18,-s*.58,-s*.55,-s*.16);
-      ctx.lineTo(-s*.55,s*.16);ctx.quadraticCurveTo(s*.18,s*.58,s*.72,0);
+    const k=f.kind;
+    ctx.save();
+    ctx.translate(px,py);
+    ctx.scale(f.dir,1);
+    ctx.globalAlpha=Math.min(.88,alpha*(dark?1.95:2.15));
+
+    if(k==="clown"){
+      // Vibrant Orange Clownfish with 3 crisp white & charcoal-black vertical bands
+      const bg=ctx.createLinearGradient(0,-s*.45,0,s*.45);
+      bg.addColorStop(0,"#ff8533");bg.addColorStop(1,"#e8491d");
+      // Tail & dorsal fins with black rim
+      ctx.fillStyle="#ff6f28";ctx.strokeStyle="#1b1414";ctx.lineWidth=Math.max(1,s*.07);
+      ctx.beginPath();ctx.moveTo(-s*.48,0);ctx.quadraticCurveTo(-s*.92,-s*.36+wag,-s*.88,wag*.5);ctx.quadraticCurveTo(-s*.92,s*.36+wag,-s*.48,0);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(s*.18,-s*.32);ctx.quadraticCurveTo(-s*.06,-s*.64,-s*.36,-s*.24);ctx.closePath();ctx.fill();ctx.stroke();
+      // Rounded body
+      ctx.fillStyle=bg;
+      ctx.beginPath();ctx.moveTo(s*.72,0);ctx.quadraticCurveTo(s*.22,-s*.46,-s*.54,-s*.14);ctx.lineTo(-s*.54,s*.14);ctx.quadraticCurveTo(s*.22,s*.46,s*.72,0);ctx.closePath();ctx.fill();
+      // White bands with black borders
+      ctx.save();ctx.clip();
+      ctx.fillStyle="#fff";ctx.strokeStyle="#1e1616";ctx.lineWidth=Math.max(1,s*.075);
+      [s*.30,-s*.06,-s*.42].forEach((bx,bi)=>{
+        const bw=bi===1?s*.18:s*.12;
+        ctx.beginPath();ctx.rect(bx-bw*.5,-s*.55,bw,s*1.1);ctx.fill();ctx.stroke();
+      });
+      ctx.restore();
+      // Glossy eye
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s*.46,-s*.08,s*.10,0,6.283);ctx.fill();
+      ctx.fillStyle="#111";ctx.beginPath();ctx.arc(s*.48,-s*.08,s*.055,0,6.283);ctx.fill();
+    }else if(k==="tang"){
+      // Royal Blue Tang (Dory) with black palette marking & bright sunshine-yellow wedge tail
+      ctx.fillStyle="#ffd43b";
+      ctx.beginPath();ctx.moveTo(-s*.44,0);ctx.lineTo(-s*.96,-s*.34+wag);ctx.quadraticCurveTo(-s*.80,wag*.4,-s*.96,s*.34+wag);ctx.closePath();ctx.fill();
+      const bg=ctx.createLinearGradient(0,-s*.45,0,s*.45);
+      bg.addColorStop(0,"#2578ff");bg.addColorStop(1,"#0e48b8");
+      ctx.fillStyle=bg;
+      ctx.beginPath();ctx.moveTo(s*.76,0);ctx.quadraticCurveTo(s*.20,-s*.52,-s*.54,-s*.14);ctx.lineTo(-s*.54,s*.14);ctx.quadraticCurveTo(s*.20,s*.52,s*.76,0);ctx.closePath();ctx.fill();
+      // Iconic black palette stripe on dorsal flank
+      ctx.fillStyle="#101a2e";
+      ctx.beginPath();ctx.moveTo(s*.46,-s*.10);ctx.quadraticCurveTo(s*.08,-s*.42,-s*.48,-s*.12);ctx.quadraticCurveTo(0,-s*.14,s*.16,s*.06);ctx.quadraticCurveTo(s*.36,0,s*.46,-s*.10);ctx.fill();
+      // Yellow pectoral accent
+      ctx.fillStyle="#ffd43b";
+      ctx.beginPath();ctx.moveTo(s*.16,s*.10);ctx.quadraticCurveTo(-s*.06,s*.34,-s*.16,s*.18);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s*.48,-s*.08,s*.09,0,6.283);ctx.fill();
+      ctx.fillStyle="#0b1220";ctx.beginPath();ctx.arc(s*.50,-s*.08,s*.05,0,6.283);ctx.fill();
+    }else if(k==="butterfly"){
+      // Golden Yellow Butterflyfish / Moorish Idol with bold vertical stripes & dorsal streamer
+      ctx.fillStyle="#ffd84d";
+      ctx.beginPath();ctx.moveTo(-s*.52,0);ctx.lineTo(-s*.94,-s*.28+wag);ctx.quadraticCurveTo(-s*.74,wag*.4,-s*.94,s*.28+wag);ctx.closePath();ctx.fill();
+      // Trailing Moorish Idol dorsal streamer
+      ctx.strokeStyle="#fff7d6";ctx.lineWidth=Math.max(1.2,s*.07);ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(s*.16,-s*.48);ctx.quadraticCurveTo(-s*.26,-s*.86,-s*.84,-s*.56+wag*.5);ctx.stroke();
+      const bg=ctx.createLinearGradient(0,-s*.55,0,s*.55);
+      bg.addColorStop(0,"#ffea61");bg.addColorStop(.55,"#ffd028");bg.addColorStop(1,"#f2a81d");
+      ctx.fillStyle=bg;
+      ctx.beginPath();ctx.moveTo(s*.76,0);ctx.quadraticCurveTo(s*.16,-s*.64,-s*.54,-s*.16);ctx.lineTo(-s*.54,s*.16);ctx.quadraticCurveTo(s*.16,s*.64,s*.76,0);ctx.closePath();ctx.fill();
+      ctx.save();ctx.clip();
+      ctx.fillStyle="#18202c";
+      ctx.fillRect(s*.26,-s*.65,s*.14,s*1.3);
+      ctx.fillRect(-s*.22,-s*.65,s*.20,s*1.3);
+      ctx.fillStyle="rgba(255,255,255,.85)";
+      ctx.fillRect(s*.04,-s*.65,s*.12,s*1.3);
+      ctx.restore();
+      ctx.fillStyle="#ffd84d";ctx.beginPath();ctx.arc(s*.35,-s*.08,s*.06,0,6.283);ctx.fill();
+    }else if(k==="anthias"){
+      // Coral-Gold Tropical Anthias
+      const bg=ctx.createLinearGradient(-s*.6,0,s*.7,0);
+      bg.addColorStop(0,"#ff9a3c");bg.addColorStop(.55,"#ff6b54");bg.addColorStop(1,"#ffbf47");
+      ctx.fillStyle=bg;
+      ctx.beginPath();ctx.moveTo(s*.75,0);ctx.quadraticCurveTo(s*.18,-s*.36,-s*.56,-s*.09);ctx.lineTo(-s*.56,s*.09);ctx.quadraticCurveTo(s*.18,s*.36,s*.75,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#ff844b";
+      ctx.beginPath();ctx.moveTo(-s*.48,0);ctx.lineTo(-s*.98,-s*.32+wag);ctx.quadraticCurveTo(-s*.74,wag*.45,-s*.98,s*.32+wag);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(s*.10,-s*.24);ctx.quadraticCurveTo(-s*.12,-s*.52,-s*.30,-s*.16);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#1b1b24";ctx.beginPath();ctx.arc(s*.46,-s*.06,s*.07,0,6.283);ctx.fill();
+    }else if(k==="chromis"){
+      // Shimmering Turquoise Blue-Green Chromis School
+      const bg=ctx.createLinearGradient(0,-s*.34,0,s*.34);
+      bg.addColorStop(0,"#38e8f8");bg.addColorStop(.55,"#0ea5d8");bg.addColorStop(1,"#b8f3ff");
+      ctx.fillStyle=bg;
+      ctx.beginPath();ctx.moveTo(s*.75,0);ctx.quadraticCurveTo(s*.18,-s*.34,-s*.56,-s*.08);ctx.lineTo(-s*.56,s*.08);ctx.quadraticCurveTo(s*.18,s*.34,s*.75,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#12b6e6";
+      ctx.beginPath();ctx.moveTo(-s*.48,0);ctx.lineTo(-s*.96,-s*.30+wag);ctx.quadraticCurveTo(-s*.74,wag*.45,-s*.96,s*.30+wag);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#0a2538";ctx.beginPath();ctx.arc(s*.46,-s*.05,s*.065,0,6.283);ctx.fill();
     }else{
-      ctx.moveTo(s*.75,0);ctx.quadraticCurveTo(s*.18,-s*.34,-s*.58,-s*.08);
-      ctx.lineTo(-s*.58,s*.08);ctx.quadraticCurveTo(s*.18,s*.34,s*.75,0);
-    }
-    ctx.closePath();ctx.fill();
-    ctx.beginPath();ctx.moveTo(-s*.50,0);ctx.lineTo(-s*.96,-s*.30+wag);
-    ctx.quadraticCurveTo(-s*.74,wag*.45,-s*.96,s*.30+wag);ctx.closePath();ctx.fill();
-    ctx.beginPath();ctx.moveTo(s*.08,-s*.22);ctx.quadraticCurveTo(-s*.12,-s*.52,-s*.30,-s*.15);ctx.closePath();ctx.fill();
-    if(f.lantern&&dark){
-      // Bioluminescent photophores along lanternfish belly
-      ctx.fillStyle=`rgba(130,248,255,${Math.min(.65,alpha*2.2).toFixed(3)})`;
-      for(let k=-2;k<=2;k++){ctx.beginPath();ctx.arc(k*s*.18,s*.12,1.1,0,6.283);ctx.fill()}
+      // Metallic Silver-Blue Lanternfish with glowing cyan photophores
+      const bg=ctx.createLinearGradient(0,-s*.32,0,s*.32);
+      bg.addColorStop(0,"#58a6d8");bg.addColorStop(1,"#c8ecff");
+      ctx.fillStyle=bg;
+      ctx.beginPath();ctx.moveTo(s*.75,0);ctx.quadraticCurveTo(s*.18,-s*.32,-s*.56,-s*.08);ctx.lineTo(-s*.56,s*.08);ctx.quadraticCurveTo(s*.18,s*.32,s*.75,0);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(-s*.48,0);ctx.lineTo(-s*.94,-s*.28+wag);ctx.quadraticCurveTo(-s*.72,wag*.4,-s*.94,s*.28+wag);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#7ef9ff";
+      for(let m=-2;m<=2;m++){ctx.beginPath();ctx.arc(m*s*.18,s*.12,1.25,0,6.283);ctx.fill()}
     }
     ctx.restore();
   }
@@ -2222,37 +2299,40 @@ watchRv();
     const px=turtle.x*W,py=turtle.y*H+Math.sin(t*.0011+turtle.ph)*10;
     const flap=Math.sin(t*.0026+turtle.ph),s=turtle.sz;
     ctx.save();ctx.translate(px,py);ctx.scale(turtle.dir,1);
-    const col=dark?`rgba(116,222,228,${alpha.toFixed(3)})`:`rgba(14,90,112,${alpha.toFixed(3)})`;
-    const hi=dark?`rgba(182,248,252,${(alpha*.55).toFixed(3)})`:`rgba(255,255,255,${(alpha*.45).toFixed(3)})`;
-    ctx.fillStyle=col;
-    // Front sweeping flipper
-    ctx.beginPath();
-    ctx.moveTo(s*.26,s*.05);
-    ctx.bezierCurveTo(s*.42,s*.36+flap*s*.24,s*.06,s*.72+flap*s*.30,-s*.18,s*.54+flap*s*.22);
-    ctx.bezierCurveTo(-s*.04,s*.32,s*.06,s*.16,s*.10,s*.06);
-    ctx.closePath();ctx.fill();
-    // Far upper flipper peeking over shell
+    ctx.globalAlpha=Math.min(.86,alpha*(dark?2.1:2.4));
+    // Sea-green patterned flippers & head
+    ctx.fillStyle="#3c8d68";
     ctx.beginPath();
     ctx.moveTo(s*.22,-s*.14);
     ctx.bezierCurveTo(s*.36,-s*.48-flap*s*.18,s*.05,-s*.64-flap*s*.22,-s*.08,-s*.36-flap*s*.14);
     ctx.closePath();ctx.fill();
-    // Hind flipper
     ctx.beginPath();
     ctx.moveTo(-s*.48,s*.06);
     ctx.quadraticCurveTo(-s*.84,s*.24-flap*s*.08,-s*.92,s*.02);
     ctx.quadraticCurveTo(-s*.74,-s*.06,-s*.48,-s*.04);
     ctx.closePath();ctx.fill();
-    // Head & neck
+    // Head
+    ctx.fillStyle="#4da67b";
     ctx.beginPath();
-    ctx.moveTo(s*.46,-s*.06);
-    ctx.quadraticCurveTo(s*.74,-s*.24,s*.94,-s*.08);
-    ctx.quadraticCurveTo(s*.98,s*.08,s*.76,s*.12);
-    ctx.quadraticCurveTo(s*.58,s*.12,s*.46,s*.06);
+    ctx.moveTo(s*.46,-s*.06);ctx.quadraticCurveTo(s*.74,-s*.24,s*.94,-s*.08);
+    ctx.quadraticCurveTo(s*.98,s*.08,s*.76,s*.12);ctx.quadraticCurveTo(s*.58,s*.12,s*.46,s*.06);
     ctx.closePath();ctx.fill();
-    // Domed carapace shell
+    ctx.fillStyle="#10221c";ctx.beginPath();ctx.arc(s*.78,-s*.04,s*.045,0,6.283);ctx.fill();
+    // Domed olive-emerald carapace with warm amber rim & scutes
+    const sg=ctx.createRadialGradient(-s*.06,-s*.10,s*.05,0,0,s*.58);
+    sg.addColorStop(0,"#5cb87e");sg.addColorStop(.55,"#2c7250");sg.addColorStop(.86,"#8c6b3b");sg.addColorStop(1,"#b99352");
+    ctx.fillStyle=sg;
     ctx.beginPath();ctx.ellipse(0,0,s*.56,s*.34,0,0,6.283);ctx.fill();
-    ctx.strokeStyle=hi;ctx.lineWidth=1.1;
-    ctx.beginPath();ctx.ellipse(-s*.02,-s*.02,s*.36,s*.19,0,0,6.283);ctx.stroke();
+    ctx.strokeStyle="rgba(244,218,158,.58)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.ellipse(-s*.02,-s*.02,s*.34,s*.18,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-s*.34,0);ctx.lineTo(s*.32,0);ctx.moveTo(-s*.12,-s*.20);ctx.lineTo(-s*.12,s*.18);ctx.moveTo(s*.14,-s*.20);ctx.lineTo(s*.14,s*.18);ctx.stroke();
+    // Front sweeping flipper in foreground
+    ctx.fillStyle="#4aa378";
+    ctx.beginPath();
+    ctx.moveTo(s*.26,s*.05);
+    ctx.bezierCurveTo(s*.42,s*.36+flap*s*.24,s*.06,s*.72+flap*s*.30,-s*.18,s*.54+flap*s*.22);
+    ctx.bezierCurveTo(-s*.04,s*.32,s*.06,s*.16,s*.10,s*.06);
+    ctx.closePath();ctx.fill();
     ctx.restore();
   }
 
@@ -2260,23 +2340,23 @@ watchRv();
     const px=shark.x*W,py=shark.y*H+Math.sin(t*.0009+shark.ph)*10;
     const sw=Math.sin(t*.0042+shark.ph)*shark.sz*.12,s=shark.sz;
     ctx.save();ctx.translate(px,py);ctx.scale(shark.dir,1);
-    ctx.fillStyle=dark?`rgba(92,188,224,${alpha.toFixed(3)})`:`rgba(12,72,102,${alpha.toFixed(3)})`;
-    // Streamlined shark fuselage
+    ctx.globalAlpha=Math.min(.82,alpha*(dark?2.0:2.2));
+    // Counter-shaded slate-blue dorsal to pale pearl belly
+    const bg=ctx.createLinearGradient(0,-s*.26,0,s*.24);
+    bg.addColorStop(0,"#3e6682");bg.addColorStop(.52,"#6893b0");bg.addColorStop(.68,"#cde2f0");bg.addColorStop(1,"#e6f3fa");
+    ctx.fillStyle=bg;
     ctx.beginPath();
     ctx.moveTo(s*1.02,s*.03);
     ctx.bezierCurveTo(s*.78,-s*.16,s*.28,-s*.24,-s*.26,-s*.14);
-    ctx.lineTo(-s*.74,-s*.04+sw*.45);
-    ctx.lineTo(-s*.74,s*.05+sw*.45);
+    ctx.lineTo(-s*.74,-s*.04+sw*.45);ctx.lineTo(-s*.74,s*.05+sw*.45);
     ctx.bezierCurveTo(-s*.28,s*.14,s*.22,s*.20,s*.68,s*.14);
     ctx.quadraticCurveTo(s*.88,s*.12,s*1.02,s*.03);
     ctx.closePath();ctx.fill();
-    // Prominent curved dorsal fin
+    // Dorsal, pectoral, rear & heterocercal tail fins
+    ctx.fillStyle="#3a607a";
     ctx.beginPath();ctx.moveTo(s*.16,-s*.18);ctx.quadraticCurveTo(s*.02,-s*.56,-s*.16,-s*.52);ctx.quadraticCurveTo(-s*.08,-s*.30,-s*.12,-s*.16);ctx.closePath();ctx.fill();
-    // Pectoral fin
     ctx.beginPath();ctx.moveTo(s*.36,s*.12);ctx.quadraticCurveTo(s*.18,s*.46,-s*.02,s*.42);ctx.quadraticCurveTo(s*.12,s*.22,s*.16,s*.14);ctx.closePath();ctx.fill();
-    // Small rear pelvic/second dorsal fins
     ctx.beginPath();ctx.moveTo(-s*.44,-s*.09+sw*.2);ctx.lineTo(-s*.54,-s*.20+sw*.25);ctx.lineTo(-s*.58,-s*.06+sw*.25);ctx.closePath();ctx.fill();
-    // Asymmetric heterocercal crescent tail fin
     ctx.beginPath();
     ctx.moveTo(-s*.70,sw*.45);
     ctx.quadraticCurveTo(-s*.92,-s*.36+sw,-s*1.16,-s*.46+sw);
@@ -2284,6 +2364,10 @@ watchRv();
     ctx.quadraticCurveTo(-s*.96,s*.22+sw*.8,-s*1.06,s*.30+sw);
     ctx.quadraticCurveTo(-s*.84,s*.18+sw*.6,-s*.70,s*.05+sw*.45);
     ctx.closePath();ctx.fill();
+    // 5 gill slits + dark eye
+    ctx.strokeStyle="rgba(22,42,58,.65)";ctx.lineWidth=1.1;
+    for(let g=0;g<4;g++){const gx=s*(.42+g*.045);ctx.beginPath();ctx.moveTo(gx,-s*.03);ctx.lineTo(gx-s*.01,s*.07);ctx.stroke()}
+    ctx.fillStyle="#0c1b29";ctx.beginPath();ctx.arc(s*.76,-s*.02,s*.028,0,6.283);ctx.fill();
     ctx.restore();
   }
 
@@ -2291,7 +2375,10 @@ watchRv();
     const px=manta.x*W,py=manta.y*H+Math.sin(t*.0008)*14;
     const flap=Math.sin(t*.0024+manta.ph)*11,s=manta.sz;
     ctx.save();ctx.translate(px,py);ctx.scale(manta.dir,1);
-    ctx.fillStyle=dark?`rgba(86,196,224,${alpha.toFixed(3)})`:`rgba(14,76,108,${alpha.toFixed(3)})`;
+    ctx.globalAlpha=Math.min(.82,alpha*(dark?2.1:2.2));
+    const mg=ctx.createLinearGradient(0,-s*.8,0,s*.8);
+    mg.addColorStop(0,"#1c4e75");mg.addColorStop(.5,"#2a6e9c");mg.addColorStop(1,"#163e5e");
+    ctx.fillStyle=mg;
     ctx.beginPath();
     ctx.moveTo(s*.68,0);
     ctx.bezierCurveTo(s*.45,-s*.16,s*.15,-s*.72,-s*.06,-s*.88+flap);
@@ -2301,6 +2388,39 @@ watchRv();
     ctx.bezierCurveTo(-s*.36,s*.18,-s*.22,s*.46,-s*.06,s*.88-flap*.55);
     ctx.bezierCurveTo(s*.15,s*.72,s*.45,s*.16,s*.68,0);
     ctx.closePath();ctx.fill();
+    // Spotted Eagle Ray bright white/sky-blue dorsal spots
+    ctx.fillStyle="rgba(216,244,255,.72)";
+    [[-.05,-.32],[-.12,-.14],[.08,-.18],[.02,.18],[-.14,.14],[-.04,.34],[.22,-.08],[.22,.08],[-.26,0]].forEach(([ox,oy])=>{
+      ctx.beginPath();ctx.arc(s*ox,s*oy,s*.036,0,6.283);ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawOctopus(t,dark,alpha){
+    const px=octopus.x*W,py=octopus.y*H+Math.sin(t*.0014+octopus.ph)*12;
+    const pulse=Math.sin(t*.0032+octopus.ph),s=octopus.sz;
+    ctx.save();ctx.translate(px,py);ctx.scale(octopus.dir,1);
+    ctx.globalAlpha=Math.min(.84,alpha*(dark?2.1:2.2));
+    // 6 undulating coral-terracotta tentacles
+    ctx.strokeStyle="#d95342";ctx.lineCap="round";
+    for(let k=-2.5;k<=2.5;k+=1){
+      const len=s*(1.15-Math.abs(k)*.10);
+      const w=Math.sin(t*.004+octopus.ph+k*.9)*s*.22;
+      ctx.lineWidth=Math.max(1.8,s*.12-Math.abs(k)*.012);
+      ctx.beginPath();ctx.moveTo(-s*.18,k*s*.08);
+      ctx.bezierCurveTo(-s*.18-len*.45,k*s*.18+w,-s*.18-len*.78,k*s*.14-w,-s*.18-len,k*s*.22+pulse*s*.10);
+      ctx.stroke();
+    }
+    // Rounded coral-red bulbous mantle with peach spots
+    const og=ctx.createRadialGradient(s*.18,-s*.12,s*.04,s*.06,0,s*.48);
+    og.addColorStop(0,"#ff8a6b");og.addColorStop(.55,"#e05642");og.addColorStop(1,"#a83228");
+    ctx.fillStyle=og;
+    ctx.beginPath();ctx.ellipse(s*.12,-s*.04,s*.42,s*.30,-0.16,0,6.283);ctx.fill();
+    ctx.fillStyle="rgba(255,204,178,.58)";
+    ctx.beginPath();ctx.arc(s*.22,-s*.12,s*.055,0,6.283);ctx.arc(s*.06,-s*.16,s*.04,0,6.283);ctx.arc(s*.32,-s*.02,s*.04,0,6.283);ctx.fill();
+    // Expressive golden eye
+    ctx.fillStyle="#ffe07a";ctx.beginPath();ctx.arc(-s*.06,s*.04,s*.075,0,6.283);ctx.fill();
+    ctx.fillStyle="#181214";ctx.beginPath();ctx.ellipse(-s*.06,s*.04,s*.045,s*.022,0,0,6.283);ctx.fill();
     ctx.restore();
   }
 
@@ -2308,24 +2428,28 @@ watchRv();
     const px=whale.x*W,py=whale.y*H+Math.sin(t*.0006+whale.ph)*12;
     const tail=Math.sin(t*.0017+whale.ph)*whale.sz*.08,s=whale.sz;
     ctx.save();ctx.translate(px,py);ctx.scale(whale.dir,1);
-    ctx.fillStyle=dark?`rgba(62,148,196,${alpha.toFixed(3)})`:`rgba(12,68,100,${alpha.toFixed(3)})`;
-    // Massive humpback body
+    ctx.globalAlpha=Math.min(.72,alpha*(dark?2.0:2.1));
+    const wg=ctx.createLinearGradient(0,-s*.28,0,s*.28);
+    wg.addColorStop(0,"#1f486e");wg.addColorStop(.55,"#356994");wg.addColorStop(.78,"#8cb8d6");wg.addColorStop(1,"#c8e2f2");
+    ctx.fillStyle=wg;
     ctx.beginPath();
     ctx.moveTo(s*.92,s*.02);
     ctx.bezierCurveTo(s*.82,-s*.22,s*.24,-s*.28,-s*.26,-s*.14);
-    ctx.quadraticCurveTo(-s*.36,-s*.21,-s*.42,-s*.13); // dorsal hump
+    ctx.quadraticCurveTo(-s*.36,-s*.21,-s*.42,-s*.13);
     ctx.bezierCurveTo(-s*.66,-s*.09,-s*.88,-s*.05,-s*1.04,-s*.02+tail);
     ctx.lineTo(-s*1.04,s*.05+tail);
     ctx.bezierCurveTo(-s*.74,s*.10,-s*.44,s*.17,-s*.10,s*.22);
     ctx.bezierCurveTo(s*.36,s*.28,s*.84,s*.22,s*.92,s*.02);
     ctx.closePath();ctx.fill();
-    // Iconic long humpback pectoral fin
+    // Long humpback pectoral fin with pale inner edge
+    ctx.fillStyle="#78a9c9";
     ctx.beginPath();
     ctx.moveTo(s*.26,s*.16);
     ctx.bezierCurveTo(s*.08,s*.42,-s*.18,s*.58,-s*.36,s*.56);
     ctx.bezierCurveTo(-s*.18,s*.40,s*.02,s*.24,s*.08,s*.16);
     ctx.closePath();ctx.fill();
     // Tail fluke
+    ctx.fillStyle="#244f76";
     ctx.beginPath();
     ctx.moveTo(-s*1.00,tail);
     ctx.quadraticCurveTo(-s*1.16,-s*.22+tail*1.3,-s*1.32,-s*.20+tail*1.4);
@@ -2340,17 +2464,15 @@ watchRv();
     const px=squid.x*W,py=squid.y*H+Math.sin(t*.0012+squid.ph)*11;
     const pulse=Math.sin(t*.0032+squid.ph),s=squid.sz;
     ctx.save();ctx.translate(px,py);ctx.scale(squid.dir,1);
-    const col=dark?`rgba(190,152,255,${alpha.toFixed(3)})`:`rgba(28,88,126,${alpha.toFixed(3)})`;
-    ctx.fillStyle=col;ctx.strokeStyle=col;
-    // Diamond tail fins
+    ctx.globalAlpha=Math.min(.82,alpha*(dark?2.0:2.1));
+    const sqg=ctx.createLinearGradient(-s*.4,0,s*.95,0);
+    sqg.addColorStop(0,"#a855f7");sqg.addColorStop(.5,"#e05275");sqg.addColorStop(1,"#ff8598");
+    ctx.fillStyle=sqg;ctx.strokeStyle="#e66b8a";
     ctx.beginPath();ctx.moveTo(s*.95,0);ctx.lineTo(s*.52,-s*.30);ctx.lineTo(s*.32,0);ctx.lineTo(s*.52,s*.30);ctx.closePath();ctx.fill();
-    // Torpedo mantle
     ctx.beginPath();ctx.moveTo(s*.92,0);ctx.quadraticCurveTo(s*.36,-s*.24,-s*.16,-s*.17);ctx.lineTo(-s*.16,s*.17);ctx.quadraticCurveTo(s*.36,s*.24,s*.92,0);ctx.closePath();ctx.fill();
-    // Head + large deep-sea eye glint
     ctx.beginPath();ctx.ellipse(-s*.26,0,s*.18,s*.15,0,0,6.283);ctx.fill();
-    if(dark){ctx.fillStyle=`rgba(140,244,255,${Math.min(.6,alpha*2).toFixed(3)})`;ctx.beginPath();ctx.arc(-s*.28,-s*.04,s*.05,0,6.283);ctx.fill()}
-    // Trailing wavy arms & 2 longer feeding tentacles
-    ctx.lineWidth=1.4;
+    ctx.fillStyle="#7ef9ff";ctx.beginPath();ctx.arc(-s*.28,-s*.04,s*.055,0,6.283);ctx.fill();
+    ctx.lineWidth=1.5;
     for(let k=-2;k<=2;k++){
       const len=(Math.abs(k)===1?1.15:.75)*s;
       const w=Math.sin(t*.0038+squid.ph+k)*s*.14;
@@ -2364,23 +2486,21 @@ watchRv();
   function drawJelly(j,t,dark,alpha){
     const px=j.x*W+Math.sin(t*.0009+j.ph)*16,py=j.y*H;
     const pulse=Math.sin(t*.0022+j.ph),rx=j.sz*(1+pulse*.11),ry=j.sz*(.74-pulse*.09);
-    const a=Math.min(.42,alpha*(1+beatEnergy*.4));
+    const a=Math.min(.68,alpha*(1.6+beatEnergy*.45));
     ctx.save();ctx.translate(px,py);
-    const pal=j.tint===1?["255,148,128","255,196,176","230,96,92","255,170,152"]
-             :j.tint===2?["164,132,255","214,196,255","112,84,224","188,164,255"]
-             :["72,226,245","168,246,255","36,168,204","126,236,250"];
-    if(dark){
-      const ag=ctx.createRadialGradient(0,-ry*.15,2,0,0,rx*2.1);
-      ag.addColorStop(0,`rgba(${pal[0]},${(a*.65).toFixed(3)})`);ag.addColorStop(1,`rgba(${pal[0]},0)`);
-      ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,rx*2.1,0,6.283);ctx.fill();
-    }
+    const pal=j.tint===1?["255,126,158","255,204,220","224,72,118","255,168,192"]
+             :j.tint===2?["168,132,255","222,204,255","116,78,232","194,168,255"]
+             :["64,228,248","184,248,255","28,166,210","128,238,252"];
+    const ag=ctx.createRadialGradient(0,-ry*.15,2,0,0,rx*2.1);
+    ag.addColorStop(0,`rgba(${pal[0]},${(a*.55).toFixed(3)})`);ag.addColorStop(1,`rgba(${pal[0]},0)`);
+    ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,rx*2.1,0,6.283);ctx.fill();
     const dg=ctx.createRadialGradient(-rx*.25,-ry*.35,1,0,0,rx*1.15);
-    if(dark){dg.addColorStop(0,`rgba(${pal[1]},${(a*1.15).toFixed(3)})`);dg.addColorStop(1,`rgba(${pal[2]},${(a*.38).toFixed(3)})`)}
-    else{dg.addColorStop(0,`rgba(255,255,255,${(a*1.1).toFixed(3)})`);dg.addColorStop(1,`rgba(14,110,145,${(a*.55).toFixed(3)})`)}
+    dg.addColorStop(0,`rgba(${pal[1]},${Math.min(.92,a*1.2).toFixed(3)})`);
+    dg.addColorStop(1,`rgba(${pal[2]},${(a*.52).toFixed(3)})`);
     ctx.fillStyle=dg;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,Math.PI,0);
     ctx.quadraticCurveTo(rx*.5,ry*.28,0,ry*.16);ctx.quadraticCurveTo(-rx*.5,ry*.28,-rx,0);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=dark?`rgba(${pal[3]},${(a*.85).toFixed(3)})`:`rgba(14,110,145,${(a*.52).toFixed(3)})`;
-    ctx.lineWidth=1.2;
+    ctx.strokeStyle=`rgba(${pal[3]},${(a*.88).toFixed(3)})`;
+    ctx.lineWidth=1.35;
     for(let k=-1.5;k<=1.5;k+=1){
       const ox=k*rx*.34,w1=Math.sin(t*.0028+j.ph+k)*5,w2=Math.cos(t*.0022+j.ph-k)*6;
       ctx.beginPath();ctx.moveTo(ox,ry*.12);
@@ -2394,9 +2514,10 @@ watchRv();
     const wag=Math.sin(t*.0048+ag.ph)*ag.sz*.16,s=ag.sz;
     const lurePulse=.78+.22*Math.sin(t*.0038+ag.ph)+beatEnergy*.3;
     ctx.save();ctx.translate(px,py);ctx.scale(ag.dir,1);
-    const bodyCol=dark?`rgba(52,116,156,${(alpha*1.15).toFixed(3)})`:`rgba(16,66,96,${alpha.toFixed(3)})`;
-    ctx.fillStyle=bodyCol;
-    // Rounded abyssal anglerfish body & underbite jaw
+    ctx.globalAlpha=Math.min(.84,alpha*(dark?1.95:2.1));
+    const bg=ctx.createRadialGradient(s*.18,-s*.06,s*.05,0,0,s*.75);
+    bg.addColorStop(0,"#5a4a68");bg.addColorStop(.6,"#34304a");bg.addColorStop(1,"#1c1e33");
+    ctx.fillStyle=bg;
     ctx.beginPath();
     ctx.moveTo(s*.68,s*.16);
     ctx.quadraticCurveTo(s*.56,-s*.46,-s*.08,-s*.42);
@@ -2405,49 +2526,43 @@ watchRv();
     ctx.quadraticCurveTo(-s*.42,s*.46,s*.16,s*.44);
     ctx.quadraticCurveTo(s*.54,s*.42,s*.74,s*.24);
     ctx.lineTo(s*.36,s*.16);ctx.closePath();ctx.fill();
-    // Tail fin
     ctx.beginPath();ctx.moveTo(-s*.64,s*.03);ctx.lineTo(-s*1.04,-s*.24+wag);ctx.quadraticCurveTo(-s*.92,wag*.4,-s*1.04,s*.28+wag);ctx.closePath();ctx.fill();
-    // Tiny needle teeth silhouette
-    ctx.strokeStyle=dark?`rgba(168,236,250,${(alpha*1.2).toFixed(3)})`:`rgba(235,248,255,${(alpha*.9).toFixed(3)})`;
-    ctx.lineWidth=1;
+    // Glowing pale eye & needle fangs
+    ctx.fillStyle="#c8f4ff";ctx.beginPath();ctx.arc(s*.34,-s*.12,s*.065,0,6.283);ctx.fill();
+    ctx.fillStyle="#0d1424";ctx.beginPath();ctx.arc(s*.36,-s*.12,s*.03,0,6.283);ctx.fill();
+    ctx.strokeStyle="#e0f8ff";ctx.lineWidth=1.1;
     ctx.beginPath();
-    ctx.moveTo(s*.44,s*.18);ctx.lineTo(s*.47,s*.10);ctx.moveTo(s*.54,s*.20);ctx.lineTo(s*.57,s*.11);ctx.moveTo(s*.64,s*.22);ctx.lineTo(s*.67,s*.13);
+    ctx.moveTo(s*.44,s*.18);ctx.lineTo(s*.47,s*.09);ctx.moveTo(s*.54,s*.20);ctx.lineTo(s*.57,s*.10);ctx.moveTo(s*.64,s*.22);ctx.lineTo(s*.67,s*.12);
     ctx.stroke();
-    // Curved illicium stalk + glowing bioluminescent esca lure!
+    // Bioluminescent esca lure
     const lx=s*.92+Math.sin(t*.0026+ag.ph)*3,ly=-s*.22+Math.cos(t*.0026+ag.ph)*3;
-    ctx.strokeStyle=dark?`rgba(120,236,255,${(alpha*1.15).toFixed(3)})`:`rgba(16,86,118,${alpha.toFixed(3)})`;
-    ctx.lineWidth=1.4;
+    ctx.strokeStyle="#7ef2ff";ctx.lineWidth=1.4;
     ctx.beginPath();ctx.moveTo(s*.26,-s*.36);ctx.bezierCurveTo(s*.56,-s*.82,s*.96,-s*.64,lx,ly);ctx.stroke();
-    const lg=ctx.createRadialGradient(lx,ly,0,lx,ly,s*.78);
-    if(dark){
-      lg.addColorStop(0,`rgba(190,255,255,${Math.min(.85,alpha*2.4*lurePulse).toFixed(3)})`);
-      lg.addColorStop(.32,`rgba(56,226,245,${Math.min(.48,alpha*1.3*lurePulse).toFixed(3)})`);
-      lg.addColorStop(1,"rgba(56,217,232,0)");
-    }else{
-      lg.addColorStop(0,`rgba(255,248,200,${Math.min(.75,alpha*2.1).toFixed(3)})`);
-      lg.addColorStop(1,"rgba(255,214,120,0)");
-    }
-    ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lx,ly,s*.78,0,6.283);ctx.fill();
-    ctx.fillStyle=dark?"#e8ffff":"#fff5cc";ctx.beginPath();ctx.arc(lx,ly,2.4,0,6.283);ctx.fill();
+    const lg=ctx.createRadialGradient(lx,ly,0,lx,ly,s*.85);
+    lg.addColorStop(0,`rgba(196,255,255,${Math.min(.92,lurePulse).toFixed(3)})`);
+    lg.addColorStop(.32,`rgba(56,232,250,${Math.min(.55,lurePulse*.6).toFixed(3)})`);
+    lg.addColorStop(1,"rgba(56,217,232,0)");
+    ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lx,ly,s*.85,0,6.283);ctx.fill();
+    ctx.fillStyle="#f0ffff";ctx.beginPath();ctx.arc(lx,ly,2.6,0,6.283);ctx.fill();
     ctx.restore();
   }
 
   function drawCombJelly(c,t,dark,alpha){
     const px=c.x*W+Math.sin(t*.0008+c.ph)*14,py=c.y*H,s=c.sz;
     ctx.save();ctx.translate(px,py);
+    ctx.globalAlpha=Math.min(.78,alpha*2.1);
     const g=ctx.createRadialGradient(0,0,2,0,0,s*1.2);
-    g.addColorStop(0,dark?`rgba(130,242,255,${(alpha*.45).toFixed(3)})`:`rgba(255,255,255,${(alpha*.55).toFixed(3)})`);
-    g.addColorStop(1,dark?`rgba(56,180,224,${(alpha*.18).toFixed(3)})`:`rgba(14,110,145,${(alpha*.24).toFixed(3)})`);
+    g.addColorStop(0,"rgba(156,244,255,0.45)");
+    g.addColorStop(1,"rgba(56,180,224,0.16)");
     ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,s*.68,s,0,0,6.283);ctx.fill();
-    // 4 shimmering bioluminescent cilia comb rows
+    // 4 rainbow-iridescent bioluminescent cilia comb rows
     for(let row=-1;row<=1;row+=.66){
       for(let k=-3;k<=3;k++){
-        const sh=.35+.65*Math.sin(t*.006-k*.65+c.ph+row);
+        const hue=((t*.08+k*28+row*40)%360+360)%360;
+        const sh=.45+.55*Math.sin(t*.006-k*.65+c.ph+row);
         const cy=k*s*.24,cx=row*s*.46*Math.sqrt(Math.max(.1,1-(cy/s)*(cy/s)));
-        ctx.fillStyle=dark
-          ?(Math.abs(row)>.5?`rgba(255,156,138,${(alpha*1.5*sh).toFixed(3)})`:`rgba(96,246,255,${(alpha*1.6*sh).toFixed(3)})`)
-          :`rgba(255,255,255,${(alpha*1.1*sh).toFixed(3)})`;
-        ctx.beginPath();ctx.arc(cx,cy,1.4,0,6.283);ctx.fill();
+        ctx.fillStyle=`hsla(${hue|0},95%,72%,${sh.toFixed(2)})`;
+        ctx.beginPath();ctx.arc(cx,cy,1.65,0,6.283);ctx.fill();
       }
     }
     ctx.restore();
@@ -2458,7 +2573,6 @@ watchRv();
     const show=scrollY>160;
     dgEl.classList.toggle("show",show);
     if(!show)return;
-    // Map scroll depth to realistic scientific ocean depth (0m -> 4,000m)
     const meters=waterTop>40?0:Math.round(Math.pow(depth,depthPower)*floorMeters/10)*10;
     const zone=waterTop>40?"Mặt biển"
       :meters<200?"Tầng sáng"
@@ -2490,14 +2604,12 @@ watchRv();
     const heroH=heroEl?heroEl.offsetHeight:0;
     if(waterTop>0)sy=scrollY; else sy+=(scrollY-sy)*.16;
     const depth=waterTop>0?0:Math.max(0,Math.min(1,(sy-heroH)/Math.max(1,maxS-heroH)));
-    const dark=isDark(),base=Math.max(W,H);
+    const dark=isDark();
     const targetDark=dark?1:0;
     darkMix+=(targetDark-darkMix)*Math.min(1,dt*4.5);
     if(Math.abs(targetDark-darkMix)<.002)darkMix=targetDark;
     updateDepthGauge(depth,waterTop);
 
-    // Anchor color to the document so both sides of a section boundary
-    // share the same water color, including after a project filter changes.
     const surface=scrollY+(heroRect?heroRect.bottom:0);
     const column=Math.max(1,document.documentElement.scrollHeight-surface);
     const metersAt=y=>floorMeters*Math.pow(Math.max(0,Math.min(1,(scrollY+y-surface)/column)),depthPower);
@@ -2535,7 +2647,7 @@ watchRv();
       ctx.restore();
     }
 
-    // 3. Zone 1-2: Swimming Fish Schools & Reef Swimmers
+    // 3. Zone 1-2: Diverse Colorful Fish Schools & Reef Swimmers
     for(const f of fish){
       f.x+=(f.dir*f.spd*dt)/Math.max(420,W);
       if(f.dir>0&&f.x>1.14)f.x=-.14;
@@ -2544,60 +2656,65 @@ watchRv();
       if(vis<.02)continue;
       const py=f.y*H+Math.sin(t*.0014+f.ph)*7;
       const surfFade=waterTop>0?Math.max(0,Math.min(1,(py-waterTop-10)/32)):1;
-      if(vis*surfFade>.02)drawFish(f,t,dark,(dark?.27:.22)*vis*surfFade);
+      if(vis*surfFade>.02)drawFish(f,t,dark,(dark?.32:.30)*vis*surfFade);
     }
 
-    // 4. Zone 1 (0-200m): Green Sea Turtle
+    // 4. Zone 1 (0-200m): Full-Color Green Sea Turtle
     turtle.x+=(turtle.dir*turtle.spd*dt)/Math.max(480,W);
     if(turtle.x<-.18){turtle.x=1.18;turtle.y=.24+Math.random()*.28}
-    const tVis=zoneVis(depth,0,.32);
+    const tVis=zoneVis(depth,0,.36);
     if(tVis>.02){
       const tpy=turtle.y*H,tsf=waterTop>0?Math.max(0,Math.min(1,(tpy-waterTop-20)/36)):1;
-      if(tVis*tsf>.02)drawTurtle(t,dark,(dark?.24:.18)*tVis*tsf);
+      if(tVis*tsf>.02)drawTurtle(t,dark,(dark?.30:.28)*tVis*tsf);
     }
 
-    // 5. Zone 2 (200-600m): Ocean Reef Shark & Giant Manta Ray
+    // 5. Zone 2 (200-700m): Grey Reef Shark, Spotted Eagle Ray & Coral Octopus
     shark.x+=(shark.dir*shark.spd*dt)/Math.max(520,W);
     if(shark.x>1.24){shark.x=-.24;shark.y=.22+Math.random()*.32}
-    const shVis=zoneVis(depth,.14,.52);
-    if(shVis>.02)drawShark(t,dark,(dark?.22:.16)*shVis);
+    const shVis=zoneVis(depth,.14,.56);
+    if(shVis>.02)drawShark(t,dark,(dark?.28:.24)*shVis);
 
     manta.x+=(manta.dir*manta.spd*dt)/Math.max(520,W);
     if(manta.x<-.26){manta.x=1.26;manta.y=.48+Math.random()*.30}
-    const mVis=zoneVis(depth,.18,.58);
-    if(mVis>.02)drawManta(t,dark,(dark?.19:.15)*mVis);
+    const mVis=zoneVis(depth,.18,.60);
+    if(mVis>.02)drawManta(t,dark,(dark?.26:.24)*mVis);
 
-    // 6. Zone 3 (600-1,500m Twilight): Majestic Whale + Giant Squid + Bioluminescent Jellyfish
+    octopus.x+=(octopus.dir*octopus.spd*dt)/Math.max(500,W);
+    if(octopus.x>1.20){octopus.x=-.20;octopus.y=.54+Math.random()*.28}
+    const ocVis=zoneVis(depth,.20,.64);
+    if(ocVis>.02)drawOctopus(t,dark,(dark?.30:.26)*ocVis);
+
+    // 6. Zone 3 (600-1,500m Twilight): Majestic Whale + Ruby Giant Squid + Colorful Jellyfish
     whale.x+=(whale.dir*whale.spd*dt)/Math.max(640,W);
     if(whale.x>1.34){whale.x=-.34;whale.y=.26+Math.random()*.26}
-    const wVis=zoneVis(depth,.38,.76);
-    if(wVis>.02)drawWhale(t,dark,(dark?.21:.14)*wVis);
+    const wVis=zoneVis(depth,.38,.78);
+    if(wVis>.02)drawWhale(t,dark,(dark?.28:.22)*wVis);
 
     squid.x+=(squid.dir*squid.spd*dt)/Math.max(480,W);
     if(squid.x<-.22){squid.x=1.22;squid.y=.42+Math.random()*.36}
     const sqVis=zoneVis(depth,.44,.84);
-    if(sqVis>.02)drawSquid(t,dark,(dark?.25:.17)*sqVis);
+    if(sqVis>.02)drawSquid(t,dark,(dark?.30:.24)*sqVis);
 
-    const jVis=zoneVis(depth,.36,1.1);
+    const jVis=zoneVis(depth,.34,1.1);
     for(const j of jellies){
       j.y-=j.spd*dt;
       if(j.y<-.18)j.y=1.18;
-      if(jVis>.02)drawJelly(j,t,dark,(dark?.32:.22)*jVis);
+      if(jVis>.02)drawJelly(j,t,dark,(dark?.34:.28)*jVis);
     }
 
-    // 7. Zone 4 (1,500-3,500m Midnight): Deep-Sea Anglerfish + Bioluminescent Comb Jellies
+    // 7. Zone 4 (1,500-3,500m Midnight): Deep-Sea Anglerfish + Rainbow Bioluminescent Comb Jellies
     const agVis=zoneVis(depth,.62,1.1);
     for(const ag of anglers){
       ag.x+=(ag.dir*ag.spd*dt)/Math.max(540,W);
       if(ag.dir>0&&ag.x>1.18)ag.x=-.18;
       if(ag.dir<0&&ag.x<-.18)ag.x=1.18;
-      if(agVis>.02)drawAngler(ag,t,dark,(dark?.32:.19)*agVis);
+      if(agVis>.02)drawAngler(ag,t,dark,(dark?.36:.26)*agVis);
     }
     const cbVis=zoneVis(depth,.60,1.1);
     for(const c of combs){
       c.y-=c.spd*dt;
       if(c.y<-.15)c.y=1.15;
-      if(cbVis>.02)drawCombJelly(c,t,dark,(dark?.30:.20)*cbVis);
+      if(cbVis>.02)drawCombJelly(c,t,dark,(dark?.34:.26)*cbVis);
     }
 
     // 8. Rising Micro-Bubbles (strongest in upper/mid ocean, subtle surface fade)
@@ -2651,7 +2768,7 @@ watchRv();
   if(running)raf=requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/painted-sky.js?v=current-5"></script>
-<script src="assets/ocean-horizon.js?v=1"></script>
+<script src="assets/painted-sky.js?v=real-1"></script>
+<script src="assets/ocean-horizon.js?v=2"></script>
 </body>
 </html>

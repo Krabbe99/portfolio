@@ -1,284 +1,551 @@
-(()=>{
-  const cv=document.getElementById("skyVanGogh"),heroEl=document.querySelector(".hero-shell"),skyEl=document.querySelector(".hero-sky");
-  if(!cv||!heroEl)return;
-  const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  const gl=cv.getContext("webgl",{alpha:true,antialias:false,powerPreference:"high-performance"});
-  if(!gl)return;
+/* Realistic Real-Time Atmospheric Sky Engine
+ * - Syncs Sun / Moon celestial arc & atmospheric palette with real local clock
+ * - Dawn / Morning / Midday / Golden Hour Sunset / Twilight / Starry Night
+ * - Photorealistic Sun bloom, real-phase Lunar disc with craters, twinkling stars & shooting stars
+ * - Multi-layer volumetric drifting clouds lit by current Sun/Moon angle
+ * - Occasional gliding seabird flocks in daytime / golden hour
+ * - Exports window.__skyState so ocean-horizon.js reflects live sky & sun/moon glint
+ */
+(() => {
+  const cv = document.getElementById("skyVanGogh");
+  const heroEl = document.querySelector(".hero-shell");
+  const skyEl = document.querySelector(".hero-sky");
+  if (!cv || !heroEl) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
 
-  const vsSrc=`
-    attribute vec2 aPos;
-    varying vec2 vUv;
-    void main(){
-      vUv=aPos*0.5+0.5;
-      vUv.y=1.0-vUv.y;
-      gl_Position=vec4(aPos,0.0,1.0);
-    }`;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let W = 0, H = 0, dpr = 1, raf = 0, visible = true, running = !document.hidden;
+  let nightMix = document.documentElement.dataset.theme === "dark" ? 1 : 0;
 
-  const fsSrc=`
-    precision highp float;
-    varying vec2 vUv;
-    uniform sampler2D uDayTex;
-    uniform sampler2D uNightTex;
-    uniform float uTime;
-    uniform float uNight;
-    uniform float uBeat;
-    uniform vec2 uRes;
-    uniform vec2 uDaySize;
-    uniform vec2 uNightSize;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const lerpRGB = (c1, c2, t) => [
+    lerp(c1[0], c2[0], t),
+    lerp(c1[1], c2[1], t),
+    lerp(c1[2], c2[2], t)
+  ];
+  const rgbStr = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a.toFixed(3)})`;
 
-    vec2 coverUv(vec2 uv, float imgAsp, float vpAsp){
-      vec2 s=vec2(1.0);
-      if(vpAsp>imgAsp){ s.y=imgAsp/vpAsp; }
-      else{ s.x=vpAsp/imgAsp; }
-      return vec2((uv.x-0.5)*s.x+0.5, uv.y*s.y);
-    }
+  // Deterministic PRNG for stars, clouds & craters
+  let seed = 42071;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-    // All coordinates below are in painting-height units so the flow stays
-    // attached to the brushwork when the hero crops the image on mobile.
-    vec2 eddy(vec2 offset, float radius) {
-      vec2 d = offset / radius;
-      float r2 = dot(d,d);
-      return vec2(-d.y,d.x) / (1.0 + 2.6*r2*r2);
-    }
-
-    vec2 starSpin(vec2 p, vec2 center, float radius, float dir) {
-      vec2 d = (p - center) / radius;
-      float r2 = dot(d,d);
-      return dir * vec2(-d.y,d.x) * exp(-r2 * 1.9);
-    }
-
-    vec2 paintVelocity(vec2 p, float aspect, vec2 a, vec2 b, vec2 radii, float isNight) {
-      float x = p.x/aspect;
-      vec2 uv = vec2(x,p.y);
-      vec2 join = mix(a,b,0.52);
-      // Strong sweeping S-shaped wind current flowing across the sky & through both spirals
-      float phase = (x-join.x/aspect)*6.2;
-      float centerY = join.y-0.14*sin(phase);
-      float distanceY = (p.y-centerY)/0.29;
-      float ribbon = 1.0/(1.0+distanceY*distanceY);
-      vec2 tangent = normalize(vec2(1.0,-0.868*cos(phase)/aspect));
-      vec2 v = tangent*(0.015+0.044*ribbon);
-
-      // Iconic central double vortices (counter-rotating)
-      v -= 0.135*eddy(p-a,radii.x);
-      v += 0.105*eddy(p-b,radii.y);
-
-      // Rotating halos on the Moon/Sun orb, Venus, and major Starry Night stars (Wallpaper Engine feel)
-      vec2 metric = vec2(aspect, 1.0);
-      v += 0.088*starSpin(p, vec2(0.90, 0.24)*metric, 0.155, -1.0); // Crescent Moon / Sun orb
-      v += 0.082*starSpin(p, vec2(0.35, 0.74)*metric, 0.115, -1.0); // Bright Venus star
-      v += 0.072*starSpin(p, vec2(0.61, 0.13)*metric, 0.090,  1.0); // Upper-right star
-      v += 0.068*starSpin(p, vec2(0.71, 0.33)*metric, 0.082, -1.0); // Mid-right star
-      v += 0.068*starSpin(p, vec2(0.24, 0.24)*metric, 0.085, -1.0); // Left-mid star
-      v += 0.064*starSpin(p, vec2(0.10, 0.08)*metric, 0.080,  1.0); // Top-left star
-      v += 0.060*starSpin(p, vec2(0.35, 0.08)*metric, 0.075, -1.0); // Top-center star
-
-      // Protect the dark cypress tree in 1889 Starry Night so it sways gently instead of smearing
-      float cxMask = smoothstep(0.12,0.17,uv.x)*(1.0-smoothstep(0.24,0.30,uv.x))*smoothstep(0.14,0.34,uv.y);
-      float treeKeep = 1.0 - cxMask * 0.85 * isNight;
-
-      // Taper displacement cleanly at frame edges
-      vec2 edge = min(uv,1.0-uv);
-      return v * treeKeep * smoothstep(0.0,0.04,min(edge.x,edge.y)) *
-               (1.0-smoothstep(0.84,0.99,uv.y));
-    }
-
-    vec2 upstream(vec2 p, float age, float aspect, vec2 a, vec2 b, vec2 radii, float isNight) {
-      vec2 mid = p-0.5*age*paintVelocity(p,aspect,a,b,radii,isNight);
-      return p-age*paintVelocity(mid,aspect,a,b,radii,isNight);
-    }
-
-    vec3 paintedSky(sampler2D paint, vec2 size, float vpAspect, vec2 largeCenter,
-                    vec2 smallCenter, vec2 radii, float isNight) {
-      float aspect=size.x/size.y;
-      vec2 metric=vec2(aspect,1.0);
-      vec2 p=coverUv(vUv,aspect,vpAspect)*metric;
-      vec2 a=largeCenter*metric, b=smallCenter*metric;
-      // Smooth dual-phase advection with gentle speed boost on music beat
-      const float duration=2.25;
-      float tClock=uTime*(1.0+uBeat*0.18)/duration;
-      float first=fract(tClock);
-      float second=fract(first+0.5);
-      vec2 u=upstream(p,(first-0.5)*duration,aspect,a,b,radii,isNight)/metric;
-      vec2 v=upstream(p,(second-0.5)*duration,aspect,a,b,radii,isNight)/metric;
-      float weight=smoothstep(0.06,0.94,1.0-abs(2.0*first-1.0));
-      return mix(texture2D(paint,v).rgb,texture2D(paint,u).rgb,weight);
-    }
-
-    // Soft 4-point starlight flare & halo pulse for key Starry Night stars
-    float starFlare(vec2 uv, vec2 pos, float asp, float rad, float phase) {
-      vec2 d = uv - pos; d.x *= asp;
-      float r = length(d);
-      float pulse = 0.65 + 0.35 * sin(uTime * 2.3 + phase);
-      float core = exp(-(r*r) / (rad*rad*0.18)) * pulse;
-      float crossRay = (exp(-abs(d.y)/(rad*0.09))*exp(-abs(d.x)/(rad*0.85))
-                      + exp(-abs(d.x)/(rad*0.09))*exp(-abs(d.y)/(rad*0.85))) * 0.45 * pulse;
-      return core + crossRay;
-    }
-
-    // Drifting golden stardust motes carried along the sky wind (Wallpaper Engine sparkle)
-    float stardust(vec2 uv, float asp, float t) {
-      float acc = 0.0;
-      for (int i = 0; i < 16; i++) {
-        float fi = float(i);
-        float px = fract(sin(fi*127.1)*43758.5453 + t*(0.018 + mod(fi,5.0)*0.005));
-        float py = fract(sin(fi*269.5)*18273.1234 + sin(px*6.283 + fi)*0.045);
-        py *= 0.80;
-        vec2 d = uv - vec2(px, py); d.x *= asp;
-        float tw = 0.35 + 0.65 * pow(0.5 + 0.5*sin(t*(2.4 + mod(fi,4.0)*0.6) + fi*2.1), 2.0);
-        acc += exp(-dot(d,d) / 0.000018) * tw;
-      }
-      return acc;
-    }
-
-    // Occasional delicate shooting star gliding across the upper night sky
-    float shootingStar(vec2 uv, float asp, float t) {
-      float cycle = mod(t, 9.5);
-      if (cycle > 1.1) return 0.0;
-      float p = cycle / 1.1;
-      vec2 start = vec2(0.18, 0.07);
-      vec2 dir = normalize(vec2(0.92, 0.24));
-      vec2 head = start + dir * (p * 0.52);
-      vec2 rel = uv - head;
-      float along = dot(rel, dir);
-      float perp = abs(rel.x * (-dir.y) + rel.y * dir.x) * asp;
-      float tail = smoothstep(-0.14, 0.0, along) * (1.0 - smoothstep(0.0, 0.012, along));
-      float fade = sin(p * 3.14159);
-      return exp(-perp * 420.0) * tail * fade;
-    }
-
-    void main(){
-      float vpAsp=uRes.x/max(1.0,uRes.y);
-      vec3 col=vec3(0.0);
-      if(uNight<0.995)
-        col=paintedSky(uDayTex,uDaySize,vpAsp,vec2(0.473,0.416),vec2(0.687,0.587),vec2(0.275,0.150),0.0);
-      if(uNight>0.005){
-        vec3 night=paintedSky(uNightTex,uNightSize,vpAsp,vec2(0.484,0.500),vec2(0.681,0.690),vec2(0.328,0.163),1.0);
-        col=uNight>=0.995?night:mix(col,night,uNight);
-      }
-
-      // Luminous golden star flares on key painting stars & crescent moon
-      float nightAsp = uNightSize.x/max(1.0,uNightSize.y);
-      vec2 uvN = coverUv(vUv, nightAsp, vpAsp);
-      float flares = 0.0;
-      flares += starFlare(uvN, vec2(0.90, 0.24), nightAsp, 0.085, 0.4) * 0.55;
-      flares += starFlare(uvN, vec2(0.35, 0.74), nightAsp, 0.068, 1.7) * 0.70;
-      flares += starFlare(uvN, vec2(0.61, 0.13), nightAsp, 0.052, 2.9) * 0.65;
-      flares += starFlare(uvN, vec2(0.71, 0.33), nightAsp, 0.048, 4.1) * 0.60;
-      flares += starFlare(uvN, vec2(0.24, 0.24), nightAsp, 0.050, 5.2) * 0.60;
-      flares += starFlare(uvN, vec2(0.10, 0.08), nightAsp, 0.046, 3.5) * 0.55;
-
-      // Flowing golden stardust + shooting star (richer in Dark Starry Night, warm sunlit motes in Day)
-      float dust = stardust(vUv, vpAsp, uTime);
-      float meteor = shootingStar(vUv, vpAsp, uTime) * uNight;
-
-      // Warm Visual LED twinkle on bright painted stars & creamy wind highlights
-      float luma=dot(col, vec3(0.299,0.587,0.114));
-      float twinkle=0.5+0.5*sin(uTime*2.6 + vUv.x*14.0 - vUv.y*9.0);
-      float starGlow=smoothstep(0.54, 0.90, luma)*(0.10 + 0.16*twinkle + uBeat*0.20);
-      vec3 glowTint=mix(vec3(1.0,0.94,0.72), vec3(1.0,0.88,0.46), uNight);
-
-      col += glowTint * starGlow;
-      col += vec3(1.0, 0.90, 0.56) * flares * mix(0.28, 0.52, uNight) * (1.0 + uBeat*0.4);
-      col += vec3(1.0, 0.95, 0.76) * dust * mix(0.32, 0.68, uNight);
-      col += vec3(0.92, 0.97, 1.0) * meteor * 0.85;
-
-      // Rich museum oil-paint contrast & vivid saturation
-      col=pow(clamp(col, 0.0, 1.0), vec3(1.01));
-      float g=dot(col, vec3(0.299,0.587,0.114));
-      col=mix(vec3(g), col, mix(1.08, 1.15, uNight));
-
-      gl_FragColor=vec4(col, 1.0);
-    }`;
-
-  function compile(type,src){
-    const s=gl.createShader(type);
-    gl.shaderSource(s,src);gl.compileShader(s);
-    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}
-    return s;
-  }
-  const vs=compile(gl.VERTEX_SHADER,vsSrc),fs=compile(gl.FRAGMENT_SHADER,fsSrc);
-  if(!vs||!fs)return;
-  const prog=gl.createProgram();
-  gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
-  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;
-  gl.useProgram(prog);
-
-  const buf=gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
-  const aPos=gl.getAttribLocation(prog,"aPos");
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
-
-  const uDayTex=gl.getUniformLocation(prog,"uDayTex");
-  const uNightTex=gl.getUniformLocation(prog,"uNightTex");
-  const uTime=gl.getUniformLocation(prog,"uTime");
-  const uNight=gl.getUniformLocation(prog,"uNight");
-  const uBeat=gl.getUniformLocation(prog,"uBeat");
-  const uRes=gl.getUniformLocation(prog,"uRes");
-  const uDaySize=gl.getUniformLocation(prog,"uDaySize");
-  const uNightSize=gl.getUniformLocation(prog,"uNightSize");
-
-  let readyCount=0,dayW=1600,dayH=900,nightW=1600,nightH=886;
-  function loadTex(url,unit,onDim){
-    const tex=gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0+unit);
-    gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([220,96,24,255]));
-    const img=new Image();
-    img.crossOrigin="anonymous";
-    img.onload=()=>{
-      gl.activeTexture(gl.TEXTURE0+unit);
-      gl.bindTexture(gl.TEXTURE_2D,tex);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
-      onDim(img.naturalWidth||1600,img.naturalHeight||900);
-      readyCount++;
-      if(readyCount>=2&&skyEl&&!motion.matches)skyEl.classList.add("vg-webgl-on");
-      start();
+  // Starfield (155 realistic stars with magnitude & spectral color temperature)
+  const stars = Array.from({ length: 155 }, () => {
+    const temp = rnd();
+    const col = temp < 0.22 ? [196, 224, 255] : temp < 0.78 ? [246, 250, 255] : [255, 232, 196];
+    return {
+      x: rnd(),
+      y: Math.pow(rnd(), 1.35) * 0.76,
+      r: 0.45 + Math.pow(rnd(), 3.2) * 1.65,
+      a: 0.28 + rnd() * 0.72,
+      tw: 1.1 + rnd() * 2.8,
+      ph: rnd() * Math.PI * 2,
+      col
     };
-    img.src=url;
+  });
+
+  // Lunar maria / crater features (normalized to moon radius)
+  const craters = [
+    { x: -0.26, y: -0.22, r: 0.26, a: 0.14 },
+    { x:  0.14, y: -0.18, r: 0.22, a: 0.11 },
+    { x: -0.12, y:  0.14, r: 0.30, a: 0.12 },
+    { x:  0.28, y:  0.18, r: 0.18, a: 0.10 },
+    { x: -0.38, y:  0.08, r: 0.14, a: 0.13 },
+    { x:  0.02, y: -0.40, r: 0.15, a: 0.09 },
+    { x:  0.34, y: -0.32, r: 0.11, a: 0.08 },
+    { x: -0.04, y:  0.38, r: 0.16, a: 0.09 }
+  ];
+
+  // Multi-layer volumetric cumulus & cirrus clouds
+  const clouds = [];
+  const cloudLayers = [
+    { count: 5, yMin: 0.06, yMax: 0.24, scMin: 0.65, scMax: 1.05, spd: 0.0024, depth: 0.28, puffs: 7 }, // High wispy
+    { count: 6, yMin: 0.14, yMax: 0.42, scMin: 0.90, scMax: 1.45, spd: 0.0046, depth: 0.62, puffs: 9 }, // Mid cumulus
+    { count: 4, yMin: 0.26, yMax: 0.56, scMin: 1.15, scMax: 1.75, spd: 0.0072, depth: 0.95, puffs: 10 } // Near lush
+  ];
+  for (const L of cloudLayers) {
+    for (let i = 0; i < L.count; i++) {
+      const puffs = [];
+      const baseW = 110 + rnd() * 90;
+      for (let p = 0; p < L.puffs; p++) {
+        const u = (p / (L.puffs - 1)) * 2 - 1; // -1..1
+        const arch = Math.cos(u * Math.PI * 0.5);
+        puffs.push({
+          ox: u * baseW * 0.52 + (rnd() - 0.5) * 16,
+          oy: -arch * (18 + rnd() * 18) + (rnd() - 0.5) * 7,
+          rx: (24 + arch * 28 + rnd() * 12),
+          ry: (15 + arch * 18 + rnd() * 8)
+        });
+      }
+      clouds.push({
+        x: (i / L.count) + (rnd() - 0.5) * 0.18,
+        y: lerp(L.yMin, L.yMax, rnd()),
+        scale: lerp(L.scMin, L.scMax, rnd()),
+        spd: L.spd * (0.8 + rnd() * 0.4),
+        depth: L.depth,
+        alpha: 0.55 + L.depth * 0.35,
+        puffs
+      });
+    }
   }
-  loadTex("assets/painted-day.png",0,(w,h)=>{dayW=w;dayH=h});
-  loadTex("assets/sky_starry_night.webp?v=2",1,(w,h)=>{nightW=w;nightH=h});
-  gl.uniform1i(uDayTex,0);
-  gl.uniform1i(uNightTex,1);
 
-  let raf=0,visible=true,running=!document.hidden;
-  let nightMix=document.documentElement.dataset.theme==="dark"?1:0;
-
-  function resize(){
-    const dpr=Math.min(devicePixelRatio||1,1.6);
-    const w=heroEl.clientWidth||innerWidth,h=heroEl.clientHeight||680;
-    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-    gl.viewport(0,0,cv.width,cv.height);
+  // Occasional realistic gliding seabird flocks
+  let birds = [];
+  let nextFlockAt = 3.5; // First flock appears shortly after load!
+  function spawnFlock(t) {
+    const dir = rnd() < 0.65 ? 1 : -1;
+    const count = 2 + Math.floor(rnd() * 4); // 2-5 birds
+    const baseY = 0.14 + rnd() * 0.30;
+    const baseSpd = (0.024 + rnd() * 0.014) * dir;
+    const startX = dir > 0 ? -0.06 : 1.06;
+    const flock = [];
+    for (let i = 0; i < count; i++) {
+      flock.push({
+        x: startX - dir * (i * 0.026 + rnd() * 0.015),
+        y: baseY + (i % 2 === 0 ? -1 : 1) * (i * 0.014 + rnd() * 0.008),
+        dir,
+        spd: baseSpd * (0.94 + rnd() * 0.12),
+        size: (0.72 + rnd() * 0.44) * (1 - i * 0.06),
+        flapSpd: 4.6 + rnd() * 1.6,
+        ph: rnd() * Math.PI * 2,
+        glideCycle: 3.5 + rnd() * 3.0
+      });
+    }
+    birds = birds.concat(flock);
+    nextFlockAt = t + 14 + rnd() * 12;
   }
 
-  function frame(ts){
-    if(!running||!visible||motion.matches||readyCount<2){raf=0;return}
-    const targetNight=document.documentElement.dataset.theme==="dark"?1:0;
-    nightMix+=(targetNight-nightMix)*.06;
-    const beat=typeof beatEnergy==="number"&&bgmActive?beatEnergy:0;
-    gl.uniform1f(uTime,ts*.001);
-    gl.uniform1f(uNight,nightMix);
-    gl.uniform1f(uBeat,beat);
-    gl.uniform2f(uRes,cv.width,cv.height);
-    gl.uniform2f(uDaySize,dayW,dayH);
-    gl.uniform2f(uNightSize,nightW,nightH);
-    gl.drawArrays(gl.TRIANGLES,0,6);
-    raf=requestAnimationFrame(frame);
+  // Compute realistic lunar phase (0 = new, 0.5 = full, 1 = new) from current Date
+  function getMoonPhase(now) {
+    const synodic = 29.53058867;
+    const knownNew = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const days = (now.getTime() - knownNew) / 86400000;
+    return ((days % synodic) + synodic) % synodic / synodic;
   }
 
-  function start(){if(!raf&&running&&visible&&!motion.matches&&readyCount>=2)raf=requestAnimationFrame(frame)}
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()},{threshold:0}).observe(heroEl);
-  document.addEventListener("visibilitychange",()=>{running=!document.hidden;if(running)start()});
-  motion.addEventListener("change",()=>{if(skyEl)skyEl.classList.toggle("vg-webgl-on",!motion.matches&&readyCount>=2);start()});
-  cv.addEventListener("webglcontextlost",()=>{running=false;skyEl.classList.remove("vg-webgl-on")});
+  // Real-time daytime sky palette keyframes (hour 5.5 -> 18.25)
+  const dayKeyframes = [
+    { h: 5.5,  zen: [34, 62, 118],  mid: [142, 116, 146], hor: [255, 168, 112], sun: [255, 178, 96],  glint: [255, 196, 128], clHi: [255, 224, 192], clSh: [148, 122, 148] }, // Dawn
+    { h: 6.8,  zen: [42, 112, 192], mid: [118, 176, 228], hor: [252, 214, 172], sun: [255, 224, 152], glint: [255, 226, 170], clHi: [255, 246, 232], clSh: [164, 186, 212] }, // Early sunrise
+    { h: 9.5,  zen: [26, 108, 196], mid: [86, 168, 235],  hor: [204, 236, 252], sun: [255, 248, 218], glint: [255, 244, 206], clHi: [255, 255, 255], clSh: [164, 196, 224] }, // Crisp morning
+    { h: 12.5, zen: [18, 98, 188],  mid: [72, 160, 234],  hor: [198, 234, 252], sun: [255, 252, 232], glint: [255, 248, 218], clHi: [255, 255, 255], clSh: [158, 192, 222] }, // Bright midday
+    { h: 15.8, zen: [30, 104, 186], mid: [96, 166, 226],  hor: [228, 232, 236], sun: [255, 238, 188], glint: [255, 232, 178], clHi: [255, 250, 242], clSh: [162, 184, 208] }, // Afternoon
+    { h: 17.3, zen: [44, 84, 154],  mid: [182, 134, 132], hor: [255, 166, 98],  sun: [255, 176, 86],  glint: [255, 184, 110], clHi: [255, 220, 176], clSh: [148, 112, 128] }, // Golden hour
+    { h: 18.25,zen: [24, 46, 98],   mid: [108, 76, 116],  hor: [236, 126, 86],  sun: [255, 132, 72],  glint: [248, 152, 104], clHi: [255, 186, 146], clSh: [96, 76, 108] }    // Sunset rim
+  ];
+
+  function sampleDayPalette(hour) {
+    const h = clamp(hour, 5.5, 18.25);
+    let i = 1;
+    while (i < dayKeyframes.length - 1 && h > dayKeyframes[i].h) i++;
+    const a = dayKeyframes[i - 1], b = dayKeyframes[i];
+    const f = clamp((h - a.h) / Math.max(0.001, b.h - a.h), 0, 1);
+    return {
+      zen: lerpRGB(a.zen, b.zen, f),
+      mid: lerpRGB(a.mid, b.mid, f),
+      hor: lerpRGB(a.hor, b.hor, f),
+      sun: lerpRGB(a.sun, b.sun, f),
+      glint: lerpRGB(a.glint, b.glint, f),
+      clHi: lerpRGB(a.clHi, b.clHi, f),
+      clSh: lerpRGB(a.clSh, b.clSh, f)
+    };
+  }
+
+  const nightPal = {
+    zen: [4, 11, 28],
+    mid: [10, 26, 58],
+    hor: [22, 52, 92],
+    moon: [232, 242, 255],
+    glint: [188, 220, 252],
+    clHi: [76, 104, 144],
+    clSh: [14, 28, 52]
+  };
+
+  function getCelestialArc(hour, isNight) {
+    // True sky arc: rises East (left ~14%), peaks Zenith (~52%, 14% top), sets West (right ~86%)
+    let p;
+    if (!isNight) {
+      // If user manually toggled Light Mode while it's actually night, show natural 10:30 AM sun
+      const dh = (hour >= 5.5 && hour <= 18.25) ? hour : 10.5;
+      p = clamp((dh - 5.5) / (18.25 - 5.5), 0.04, 0.96);
+    } else {
+      // Night arc: 18:15 -> 05:30 (11.25h span). If toggled Dark Mode during daytime, show 21:45 moon
+      let nh;
+      if (hour >= 18.25) nh = hour - 18.25;
+      else if (hour < 5.5) nh = hour + (24 - 18.25);
+      else nh = 3.5; // ~21:45
+      p = clamp(nh / 11.25, 0.08, 0.92);
+    }
+    const angle = (p - 0.5) * Math.PI * 0.88; // -79deg to +79deg
+    const elev = Math.cos(angle); // 0.19 at horizon -> 1.0 at zenith
+    const nx = 0.52 + Math.sin(angle) * 0.38;
+    const ny = 0.72 - elev * 0.58;
+    return { nx, ny, elev, p };
+  }
+
+  function drawCloud(c, t, pal, bodyX, bodyY, nm) {
+    const cx = (((c.x + t * c.spd) % 1.32) + 1.32) % 1.32 - 0.16;
+    const px = cx * W;
+    const py = c.y * H;
+    const sc = c.scale * (W < 720 ? 0.68 : 1.0);
+
+    // Direction toward sun/moon for realistic rim illumination
+    const dx = bodyX - px;
+    const dy = bodyY - py;
+    const dist = Math.hypot(dx, dy) || 1;
+    const lx = (dx / dist) * 10 * sc;
+    const ly = (dy / dist) * 6 * sc;
+    const proximity = clamp(1 - dist / (W * 0.55), 0, 1);
+
+    ctx.save();
+    ctx.translate(px, py);
+
+    // Soft shaded base puffs
+    for (const pf of c.puffs) {
+      const rx = pf.rx * sc, ry = pf.ry * sc;
+      const gx = pf.ox * sc - lx * 0.25;
+      const gy = pf.oy * sc + ry * 0.22;
+      const g = ctx.createRadialGradient(gx, gy - ry * 0.3, rx * 0.12, gx, gy, rx * 1.15);
+      const aBase = c.alpha * lerp(0.54, 0.28, nm);
+      g.addColorStop(0, rgbStr(pal.clSh, aBase * 0.85));
+      g.addColorStop(0.65, rgbStr(pal.clSh, aBase * 0.42));
+      g.addColorStop(1, rgbStr(pal.clSh, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(gx, gy, rx * 1.1, ry * 0.92, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Lit volumetric top puffs (silver/gold rim towards Sun/Moon)
+    for (const pf of c.puffs) {
+      const rx = pf.rx * sc, ry = pf.ry * sc;
+      const gx = pf.ox * sc + lx * 0.22;
+      const gy = pf.oy * sc + ly * 0.16;
+      const g = ctx.createRadialGradient(gx + lx * 0.2, gy - ry * 0.32, rx * 0.08, gx, gy, rx * 1.05);
+      const aHi = c.alpha * lerp(0.84, 0.34, nm) * (1 + proximity * 0.22);
+      g.addColorStop(0, rgbStr(pal.clHi, Math.min(0.95, aHi)));
+      g.addColorStop(0.58, rgbStr(pal.clHi, Math.min(0.75, aHi * 0.52)));
+      g.addColorStop(1, rgbStr(pal.clHi, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(gx, gy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawBird(b, t, nm) {
+    const px = b.x * W;
+    const py = b.y * H + Math.sin(t * 1.4 + b.ph) * 4;
+    const s = b.size * (W < 720 ? 9 : 12.5);
+    // Natural glide-then-flap rhythm
+    const cyc = (t + b.ph) % b.glideCycle;
+    const flapping = cyc < b.glideCycle * 0.58;
+    const wing = flapping ? Math.sin(t * b.flapSpd + b.ph) : 0.18 * Math.sin(t * 1.5 + b.ph);
+    const wingY = -wing * s * 0.62;
+    const tipY = wingY + (flapping ? -wing * s * 0.32 : -s * 0.12);
+
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.scale(b.dir, 1);
+    const a = (1 - nm * 0.72) * 0.68;
+    ctx.strokeStyle = `rgba(${lerp(36, 180, nm) | 0},${lerp(56, 205, nm) | 0},${lerp(82, 235, nm) | 0},${a.toFixed(3)})`;
+    ctx.lineWidth = Math.max(1.2, s * 0.13);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    // Realistic gull M-wing silhouette
+    ctx.beginPath();
+    ctx.moveTo(-s * 1.15, tipY * 0.9);
+    ctx.quadraticCurveTo(-s * 0.55, wingY - s * 0.18, 0, 0);
+    ctx.quadraticCurveTo(s * 0.52, wingY - s * 0.22, s * 1.05, tipY);
+    ctx.stroke();
+    // Subtle sleek body stroke
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath();
+    ctx.ellipse(0, 0.5, s * 0.22, s * 0.08, -0.08, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSun(sx, sy, sunRGB, elev, alpha) {
+    if (alpha <= 0.01) return;
+    const r = W < 720 ? 22 : 30;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Wide atmospheric Mie scattering bloom
+    const outerR = r * (6.2 + (1 - elev) * 3.0);
+    const gOut = ctx.createRadialGradient(sx, sy, r * 0.4, sx, sy, outerR);
+    gOut.addColorStop(0, rgbStr(sunRGB, 0.44));
+    gOut.addColorStop(0.28, rgbStr(sunRGB, 0.18));
+    gOut.addColorStop(0.65, rgbStr(sunRGB, 0.05));
+    gOut.addColorStop(1, rgbStr(sunRGB, 0));
+    ctx.fillStyle = gOut;
+    ctx.beginPath();
+    ctx.arc(sx, sy, outerR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Inner bright solar corona
+    const gIn = ctx.createRadialGradient(sx, sy, r * 0.2, sx, sy, r * 2.4);
+    gIn.addColorStop(0, "rgba(255,255,250,0.98)");
+    gIn.addColorStop(0.42, rgbStr(sunRGB, 0.72));
+    gIn.addColorStop(1, rgbStr(sunRGB, 0));
+    ctx.fillStyle = gIn;
+    ctx.beginPath();
+    ctx.arc(sx, sy, r * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp solar disc
+    const discG = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
+    discG.addColorStop(0, "rgba(255,255,252,1)");
+    discG.addColorStop(0.75, "rgba(255,251,232,0.96)");
+    discG.addColorStop(1, rgbStr(sunRGB, 0.85));
+    ctx.fillStyle = discG;
+    ctx.beginPath();
+    ctx.arc(sx, sy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawMoon(mx, my, phase, alpha) {
+    if (alpha <= 0.01) return;
+    const r = W < 720 ? 20 : 27;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Soft silver-blue lunar atmospheric halo
+    const halo = ctx.createRadialGradient(mx, my, r * 0.7, mx, my, r * 5.2);
+    halo.addColorStop(0, "rgba(210,232,255,0.34)");
+    halo.addColorStop(0.35, "rgba(148,192,245,0.12)");
+    halo.addColorStop(1, "rgba(100,150,220,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(mx, my, r * 5.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clipped lunar disc with realistic maria craters
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(mx, my, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    const mG = ctx.createRadialGradient(mx - r * 0.28, my - r * 0.28, r * 0.1, mx, my, r * 1.1);
+    mG.addColorStop(0, "#fdfefe");
+    mG.addColorStop(0.55, "#e2ecf8");
+    mG.addColorStop(1, "#b4c8e2");
+    ctx.fillStyle = mG;
+    ctx.fillRect(mx - r, my - r, r * 2, r * 2);
+
+    // Subtle shaded craters / lunar maria
+    for (const cr of craters) {
+      const cg = ctx.createRadialGradient(
+        mx + cr.x * r, my + cr.y * r, 0,
+        mx + cr.x * r, my + cr.y * r, cr.r * r
+      );
+      cg.addColorStop(0, `rgba(96,118,148,${cr.a})`);
+      cg.addColorStop(1, "rgba(96,118,148,0)");
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(mx + cr.x * r, my + cr.y * r, cr.r * r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Real-time lunar phase shadow (keep at least a crisp waxing/waning crescent visible even near new moon)
+    const adjPhase = Math.abs(phase - 0.5) > 0.44 ? 0.14 : phase;
+    const illum = 0.5 * (1 - Math.cos(adjPhase * Math.PI * 2)); // 0..1
+    if (illum < 0.96) {
+      const waxing = adjPhase < 0.5;
+      const offset = (waxing ? -1 : 1) * (0.35 + illum * 1.35) * r;
+      ctx.fillStyle = "rgba(8, 20, 46, 0.84)";
+      ctx.beginPath();
+      ctx.arc(mx + offset, my - r * 0.08, r * 1.04, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 1.6);
+    W = heroEl.clientWidth || innerWidth;
+    H = heroEl.clientHeight || 680;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(performance.now());
+  }
+
+  let lastTs = 0;
+  function draw(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) * 0.001) : 0.016;
+    lastTs = ts;
+    const t = motion.matches ? 12.0 : ts * 0.001;
+
+    const targetNight = document.documentElement.dataset.theme === "dark" ? 1 : 0;
+    nightMix += (targetNight - nightMix) * (motion.matches ? 1 : 0.065);
+    const nm = nightMix;
+
+    const now = new Date();
+    const hour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+    const dayHour = (hour >= 5.5 && hour <= 18.25) ? hour : 10.5;
+    const dp = sampleDayPalette(dayHour);
+
+    const zen = lerpRGB(dp.zen, nightPal.zen, nm);
+    const mid = lerpRGB(dp.mid, nightPal.mid, nm);
+    const hor = lerpRGB(dp.hor, nightPal.hor, nm);
+    const glint = lerpRGB(dp.glint, nightPal.glint, nm);
+    const clPal = {
+      clHi: lerpRGB(dp.clHi, nightPal.clHi, nm),
+      clSh: lerpRGB(dp.clSh, nightPal.clSh, nm)
+    };
+
+    // 1. Physical Sky Atmospheric Gradient
+    const skyG = ctx.createLinearGradient(0, 0, 0, H);
+    skyG.addColorStop(0.0, rgbStr(zen));
+    skyG.addColorStop(0.46, rgbStr(mid));
+    skyG.addColorStop(0.84, rgbStr(hor));
+    skyG.addColorStop(1.0, rgbStr(lerpRGB(hor, [216, 240, 252], (1 - nm) * 0.25)));
+    ctx.fillStyle = skyG;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Night Sky: Subtle Milky Way Haze + Realistic Twinkling Stars + Occasional Shooting Star
+    if (nm > 0.08) {
+      ctx.save();
+      ctx.globalAlpha = nm;
+
+      // Delicate Milky Way band diagonal across upper sky
+      ctx.save();
+      ctx.translate(W * 0.52, H * 0.26);
+      ctx.rotate(-0.32);
+      const mw = ctx.createRadialGradient(0, 0, 10, 0, 0, W * 0.48);
+      mw.addColorStop(0, "rgba(148, 192, 248, 0.085)");
+      mw.addColorStop(0.45, "rgba(110, 154, 224, 0.038)");
+      mw.addColorStop(1, "rgba(60, 100, 180, 0)");
+      ctx.scale(1.6, 0.34);
+      ctx.fillStyle = mw;
+      ctx.beginPath();
+      ctx.arc(0, 0, W * 0.48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Twinkling stars
+      for (const st of stars) {
+        const tw = 0.55 + 0.45 * Math.sin(t * st.tw + st.ph);
+        const a = st.a * tw * nm;
+        const sx = st.x * W, sy = st.y * H;
+        ctx.fillStyle = rgbStr(st.col, a);
+        ctx.beginPath();
+        ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (st.r > 1.45 && tw > 0.78) {
+          ctx.fillStyle = rgbStr(st.col, a * 0.28);
+          ctx.beginPath();
+          ctx.arc(sx, sy, st.r * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Delicate shooting star every ~11s
+      if (!motion.matches) {
+        const cyc = t % 11.5;
+        if (cyc < 0.95) {
+          const p = cyc / 0.95;
+          const x0 = W * 0.22 + p * W * 0.38;
+          const y0 = H * 0.08 + p * H * 0.14;
+          const len = W * 0.095;
+          const sg = ctx.createLinearGradient(x0, y0, x0 - len, y0 - len * 0.36);
+          const fa = Math.sin(p * Math.PI) * nm * 0.85;
+          sg.addColorStop(0, `rgba(240,248,255,${fa.toFixed(3)})`);
+          sg.addColorStop(1, "rgba(180,220,255,0)");
+          ctx.strokeStyle = sg;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x0 - len, y0 - len * 0.36);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 3. True Celestial Positions (Sun & Moon synced with real local time)
+    const sunArc = getCelestialArc(hour, false);
+    const moonArc = getCelestialArc(hour, true);
+    const sunX = sunArc.nx * W, sunY = sunArc.ny * H;
+    const moonX = moonArc.nx * W, moonY = moonArc.ny * H;
+
+    // Warm horizon glow under the sun
+    if (nm < 0.96) {
+      const hg = ctx.createRadialGradient(sunX, H * 0.86, 10, sunX, H * 0.86, W * 0.52);
+      hg.addColorStop(0, rgbStr(dp.sun, (1 - nm) * 0.28));
+      hg.addColorStop(1, rgbStr(dp.sun, 0));
+      ctx.fillStyle = hg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // 4. High Cirrus Clouds (behind sun/moon for depth)
+    const activeX = lerp(sunX, moonX, nm);
+    const activeY = lerp(sunY, moonY, nm);
+    for (const c of clouds) {
+      if (c.depth < 0.4) drawCloud(c, t, clPal, activeX, activeY, nm);
+    }
+
+    // 5. Photorealistic Sun & Real-Phase Moon
+    drawSun(sunX, sunY, dp.sun, sunArc.elev, clamp(1 - nm * 1.25, 0, 1));
+    drawMoon(moonX, moonY, getMoonPhase(now), clamp((nm - 0.12) * 1.2, 0, 1));
+
+    // 6. Mid & Near Volumetric Cumulus Clouds (drifting gently in front)
+    for (const c of clouds) {
+      if (c.depth >= 0.4) drawCloud(c, t, clPal, activeX, activeY, nm);
+    }
+
+    // 7. Occasional Realistic Seabirds Gliding Across the Sky (Daytime / Golden Hour)
+    if (!motion.matches && nm < 0.65) {
+      if (t >= nextFlockAt) spawnFlock(t);
+      for (let i = birds.length - 1; i >= 0; i--) {
+        const b = birds[i];
+        b.x += b.spd * dt;
+        drawBird(b, t, nm);
+        if ((b.dir > 0 && b.x > 1.12) || (b.dir < 0 && b.x < -0.12)) {
+          birds.splice(i, 1);
+        }
+      }
+    }
+
+    // 8. Export live sky state for ocean-horizon.js reflection sync!
+    window.__skyState = {
+      horizonRGB: hor,
+      zenithRGB: zen,
+      glintRGB: glint,
+      bodyXNorm: lerp(sunArc.nx, moonArc.nx, nm),
+      nightMix: nm
+    };
+
+    if (skyEl && !skyEl.classList.contains("vg-webgl-on")) {
+      skyEl.classList.add("vg-webgl-on");
+    }
+  }
+
+  function frame(ts) {
+    if (!running || !visible || motion.matches) { raf = 0; return; }
+    draw(ts);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (!raf && running && visible && !motion.matches) raf = requestAnimationFrame(frame);
+    else if (motion.matches) draw(performance.now());
+  }
+
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0 }).observe(heroEl);
+  new MutationObserver(() => { if (motion.matches) draw(performance.now()); else start(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) { lastTs = 0; start(); } });
+  motion.addEventListener("change", start);
   new ResizeObserver(resize).observe(heroEl);
   resize();
+  start();
 })();
-
