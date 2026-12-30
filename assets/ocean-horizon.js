@@ -95,16 +95,25 @@
     ctx.fillStyle = seaG;
     ctx.fillRect(0, hy - 2, W, seaH + 3);
 
-    // 3. Live Sun / Moon Glitter Path on the Water (follows actual celestial X position!)
-    const reflW = W * 0.30;
-    const reflG = ctx.createRadialGradient(reflX, hy + seaH * 0.14, 4, reflX, hy + seaH * 0.44, reflW);
-    reflG.addColorStop(0.0, rgbA(glintCol, lerp(0.54, 0.38, nm)));
-    reflG.addColorStop(0.42, rgbA(glintCol, lerp(0.22, 0.16, nm)));
-    reflG.addColorStop(1.0, rgbA(glintCol, 0.0));
-    ctx.fillStyle = reflG;
-    ctx.fillRect(0, hy - 1, W, seaH + 2);
+    // 3. Perspective Sun / Moon Glitter Path directly underneath the live Sun / Moon X position
+    const topW = W * 0.06;
+    const botW = W * 0.24;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(reflX - topW, hy - 1);
+    ctx.lineTo(reflX + topW, hy - 1);
+    ctx.lineTo(reflX + botW, H + 2);
+    ctx.lineTo(reflX - botW, H + 2);
+    ctx.closePath();
+    const pathG = ctx.createLinearGradient(0, hy, 0, H);
+    pathG.addColorStop(0.0, rgbA(glintCol, lerp(0.58, 0.44, nm)));
+    pathG.addColorStop(0.45, rgbA(glintCol, lerp(0.28, 0.20, nm)));
+    pathG.addColorStop(1.0, rgbA(glintCol, lerp(0.08, 0.05, nm)));
+    ctx.fillStyle = pathG;
+    ctx.fill();
+    ctx.restore();
 
-    // 4. 3D Perspective Wave Troughs & Specular Highlights
+    // 4. 3D Perspective Wave Troughs & Specular Highlights (concentrated directly below Sun/Moon)
     ctx.lineCap = "round";
     for (let i = 0; i < wavelets.length; i++) {
       const wv = wavelets[i];
@@ -114,8 +123,10 @@
       const halfL = wv.len * W * 0.5;
       const shimmer = 0.5 + 0.5 * Math.sin(t * (2.2 + wv.z * 1.4) + wv.ph);
 
-      const distRefl = Math.abs(x - reflX) / (W * 0.28);
-      const inGlint = Math.max(0, 1 - distRefl * distRefl);
+      // Perspective corridor width directly below the Sun/Moon (narrow at horizon, wider near viewer)
+      const corridorW = W * lerp(0.08, 0.22, wv.persp);
+      const distRefl = Math.abs(x - reflX) / corridorW;
+      const inGlint = Math.exp(-distRefl * distRefl * 1.55);
 
       const troughA = (0.07 + wv.persp * 0.15) * wv.amp;
       ctx.strokeStyle = rgba([14, 68, 102], [4, 18, 36], nm, troughA);
@@ -125,16 +136,16 @@
       ctx.quadraticCurveTo(x, y + 0.4, x + halfL, y + 1.2 + wv.persp * 1.4);
       ctx.stroke();
 
-      const crestBase = (0.14 + (1 - wv.persp) * 0.20 + shimmer * 0.20) * wv.amp;
-      const crestA = Math.min(0.90, crestBase + inGlint * (0.36 + shimmer * 0.34));
-      const warmMix = Math.min(1, inGlint * 0.92 + (1 - wv.persp) * 0.30);
+      const crestBase = (0.10 + (1 - wv.persp) * 0.14 + shimmer * 0.14) * wv.amp;
+      const crestA = Math.min(0.95, crestBase + inGlint * (0.52 + shimmer * 0.36));
+      const warmMix = Math.min(1, inGlint * 1.05);
       const crestCol = [
-        lerp(lerp(222, 132, nm), glintCol[0], warmMix),
-        lerp(lerp(244, 210, nm), glintCol[1], warmMix),
-        lerp(lerp(255, 248, nm), glintCol[2], warmMix)
+        lerp(lerp(205, 118, nm), glintCol[0], warmMix),
+        lerp(lerp(236, 198, nm), glintCol[1], warmMix),
+        lerp(lerp(252, 242, nm), glintCol[2], warmMix)
       ];
       ctx.strokeStyle = rgbA(crestCol, crestA);
-      ctx.lineWidth = 0.7 + wv.persp * 1.65;
+      ctx.lineWidth = 0.7 + wv.persp * 1.65 + inGlint * 0.65;
       ctx.beginPath();
       ctx.moveTo(x - halfL * 0.92, y);
       ctx.quadraticCurveTo(x, y - 0.6 - wv.persp * 0.9, x + halfL * 0.92, y);

@@ -464,6 +464,33 @@ button.more:hover::after{transform:translateX(4px)}
 .mc-rip2{transform-box:fill-box;transform-origin:center;animation:mcRipple 2.8s ease-out 1.4s infinite}
 @keyframes mcRipple{0%{transform:scale(.82);opacity:.72}100%{transform:scale(1.28);opacity:0}}
 
+/* Living Surface Activities on Hero Island & Open Sea (Campfire / BBQ / Fishing / Free Drift) */
+.mascot.mode-swim:not(.act-drift) .mc-swim-part{opacity:0;transform:scale(.85);pointer-events:none}
+.mascot.mode-swim:not(.act-drift) #mcRig{animation:mcIslandChill 3.8s ease-in-out infinite}
+@keyframes mcIslandChill{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.mc-act-prop{opacity:0;transform:scale(.82);transform-origin:92px 150px;transition:opacity .42s ease,transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.mascot.mode-swim.act-fire .mc-act-fire,
+.mascot.mode-swim.act-bbq .mc-act-fire,
+.mascot.mode-swim.act-bbq .mc-act-bbq,
+.mascot.mode-swim.act-fish .mc-act-fish,
+.mascot.mode-swim:is(.act-fire,.act-bbq,.act-fish) .mc-act-sand{opacity:1;transform:none}
+.mc-flame-a{transform-box:fill-box;transform-origin:50% 100%;animation:mcFlameA .62s ease-in-out infinite alternate}
+.mc-flame-b{transform-box:fill-box;transform-origin:50% 100%;animation:mcFlameB .48s ease-in-out infinite alternate}
+@keyframes mcFlameA{0%{transform:scale(.92,1.06) skewX(-4deg)}100%{transform:scale(1.08,.90) skewX(5deg)}}
+@keyframes mcFlameB{0%{transform:scale(1.06,.92) skewX(4deg)}100%{transform:scale(.90,1.12) skewX(-5deg)}}
+.mc-spark1{animation:mcSparkUp 1.5s ease-out infinite}
+.mc-spark2{animation:mcSparkUp 1.8s ease-out .6s infinite}
+@keyframes mcSparkUp{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(6px,-22px) scale(.2)}}
+.mc-bbq-stick{transform-origin:112px 136px;animation:mcBbqSway 2.4s ease-in-out infinite}
+@keyframes mcBbqSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.mc-steam1{animation:mcSteamUp 2.1s ease-out infinite}
+.mc-steam2{animation:mcSteamUp 2.1s ease-out .95s infinite}
+@keyframes mcSteamUp{0%{opacity:0;transform:translateY(4px)}35%{opacity:.78}100%{opacity:0;transform:translate(-3px,-16px)}}
+.mc-rod{transform-origin:114px 134px;animation:mcRodFlex 3.2s ease-in-out infinite}
+@keyframes mcRodFlex{0%,100%{transform:rotate(0deg)}45%{transform:rotate(2.2deg)}55%{transform:rotate(-1.8deg)}}
+.mc-bobber{animation:mcBobDip 2.2s ease-in-out infinite}
+@keyframes mcBobDip{0%,100%{transform:translateY(0)}48%{transform:translateY(3.5px)}56%{transform:translateY(-1.5px)}}
+
 /* Mode 2: Underwater Mini Crab Submarine + Spinning Propeller + Headlight Beam */
 .mc-sub-part{transform-origin:92px 128px;opacity:0;transform:translateY(34px) scale(.72);transition:transform .68s cubic-bezier(.22,1.28,.42,1),opacity .46s ease;pointer-events:none}
 .mascot.mode-sub .mc-sub-part{opacity:1;transform:translateY(0) scale(1)}
@@ -499,7 +526,7 @@ button.more:hover::after{transform:translateX(4px)}
 @media(min-width:1180px){
   .mascot{position:fixed;left:min(calc(50% + 544px),calc(100vw - 112px));right:auto;bottom:132px;margin:0;z-index:45;transform:translate3d(calc(var(--dx) + var(--ax)),calc(var(--dy) + var(--ay)),0);transition:transform .55s cubic-bezier(.22,1,.36,1)}
   .mascot.mode-sub:not(.dragged):not(.dragging){--ax:12px}
-  .mascot.dragging{transition:none}
+  .mascot.dragging,.mascot.mc-drifting{transition:none}
   .mc-btn{width:108px;height:110px}
 }
 @media(min-width:1360px){
@@ -1260,6 +1287,52 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <path d="M40 169 Q66 166 92 170 T144 169" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
 </g>
 
+<!-- Island Living Props (Campfire / BBQ / Fishing on Hero Sandy Island) -->
+<g class="mc-act-prop mc-act-sand">
+<ellipse cx="92" cy="166" rx="46" ry="8" fill="rgba(98,58,28,.24)"/>
+</g>
+<g class="mc-act-prop mc-act-fire">
+<!-- Warm radial firelight glow -->
+<circle cx="138" cy="152" r="26" fill="rgba(255,152,48,.28)"/>
+<!-- Crossed wooden logs -->
+<path d="M120 164 L154 156" stroke="#6e3f21" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M122 156 L154 165" stroke="#8a522d" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M124 166 L150 166" stroke="#4f2c16" stroke-width="4.5" stroke-linecap="round"/>
+<!-- Flickering multi-layer flames -->
+<path class="mc-flame-a" d="M137 160 C124 157, 123 142, 134 134 C132 141, 138 142, 139 128 C148 136, 152 153, 137 160 Z" fill="#ff6b22"/>
+<path class="mc-flame-b" d="M137 159 C129 156, 129 146, 137 137 C144 145, 145 155, 137 159 Z" fill="#ffd23f"/>
+<circle class="mc-spark1" cx="132" cy="134" r="1.8" fill="#ffe066"/>
+<circle class="mc-spark2" cx="143" cy="131" r="1.5" fill="#ff922b"/>
+</g>
+<g class="mc-act-prop mc-act-bbq">
+<!-- Quân Cua holding a sizzling BBQ skewer over the campfire -->
+<g class="mc-bbq-stick">
+<line x1="106" y1="145" x2="148" y2="128" stroke="#c89a64" stroke-width="2.6" stroke-linecap="round"/>
+<!-- Hand gripping stick -->
+<ellipse cx="109" cy="144" rx="6.2" ry="4.5" transform="rotate(-18 109 144)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.5"/>
+<!-- Sizzling grilled meat & pepper cubes -->
+<rect x="122" y="131" width="9" height="8" rx="3" transform="rotate(-22 126.5 135)" fill="#a63d28" stroke="#4a1810" stroke-width="1.2"/>
+<rect x="131" y="128" width="6.5" height="7" rx="2.5" transform="rotate(-22 134.2 131.5)" fill="#4ca64c" stroke="#1f4d1f" stroke-width="1.1"/>
+<rect x="137" y="125" width="9" height="8" rx="3" transform="rotate(-22 141.5 129)" fill="#c94b2c" stroke="#4a1810" stroke-width="1.2"/>
+</g>
+<!-- Rising aromatic BBQ steam wisps -->
+<path class="mc-steam1" d="M132 122 Q129 116 133 111" stroke="rgba(255,255,255,.78)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+<path class="mc-steam2" d="M142 119 Q145 113 141 108" stroke="rgba(255,255,255,.68)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</g>
+<g class="mc-act-prop mc-act-fish">
+<!-- Curved bamboo fishing rod + taut line + bobbing red-white float -->
+<g class="mc-rod">
+<ellipse cx="112" cy="144" rx="6.5" ry="4.6" transform="rotate(-14 112 144)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.5"/>
+<path d="M110 145 Q138 118, 174 106" stroke="#b88446" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M174 106 L176 164" stroke="rgba(240,250,255,.82)" stroke-width="1.1" stroke-dasharray="2 1" fill="none"/>
+<g class="mc-bobber">
+<circle cx="176" cy="165" r="4.2" fill="#ef4444" stroke="#1a2638" stroke-width="1.2"/>
+<path d="M172 165 A4.2 4.2 0 0 0 180 165 Z" fill="#ffffff"/>
+<ellipse cx="176" cy="169" rx="7.5" ry="2.2" stroke="rgba(230,252,255,.85)" stroke-width="1.2" fill="none"/>
+</g>
+</g>
+</g>
+
 <!-- Submarine Translucent Glass Cockpit Dome (Mode 2: Underwater Dive) -->
 <g class="mc-sub-dome">
 <path d="M42 122 C38 46, 58 26, 92 26 C126 26, 146 46, 142 122 Z" fill="url(#mcSubDomeG)" stroke="#7beaf5" stroke-width="2.2"/>
@@ -1909,6 +1982,7 @@ watchRv();
   function applyPos(){
     wrap.style.setProperty("--dx",dxVal.toFixed(1)+"px");
     wrap.style.setProperty("--dy",dyVal.toFixed(1)+"px");
+    wrap.style.setProperty("--ax",axVal.toFixed(1)+"px");
     wrap.style.setProperty("--ay",ayVal.toFixed(1)+"px");
     if(innerWidth>=1180){
       const r=wrap.getBoundingClientRect();
@@ -1919,24 +1993,47 @@ watchRv();
   }
 
   const horizonEl=document.querySelector(".hero-horizon");
+  const islandEl=document.querySelector(".hero-island");
+  const ACTS=["fire","bbq","fish","drift"];
+  const ACT_MSGS={
+    fire:"Đốt lửa trại trên đảo Hang Cua chill tí nào 🔥🏝️",
+    bbq:"Đang nướng thịt BBQ thơm phức, chờ chín rồi ăn nha 🍖🔥",
+    fish:"Ngồi câu cá bên mép đảo, hôm nay kiểu gì cũng dính cá to 🎣🐟",
+    drift:"Thả trôi tự do theo dòng nước biển mát rượi luôn 🛟🌊"
+  };
+  let axVal=0,activity=ACTS[Math.floor(Math.random()*ACTS.length)],driftPhase=Math.random()*6.28;
+  let lastActSwitch=performance.now();
+
+  function setActivity(next,announce){
+    activity=next;
+    ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a===activity));
+    wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
+    lastActSwitch=performance.now();
+    if(announce&&mode==="swim")say(ACT_MSGS[activity],3200);
+    syncDive();
+  }
+
   function waterCeilingTop(h){
     if(horizonEl){
       const hr=horizonEl.getBoundingClientRect();
-      // Horizon sea line sits at ~44% of .hero-horizon; lifebuoy waterline is ~86% down the mascot box
       const seaLineY=hr.top+hr.height*0.44;
       return Math.max(74,seaLineY-h*0.86);
     }
     return 74;
   }
 
-  function clampDrag(nx,ny){
+  function baseOrigin(){
     const r=wrap.getBoundingClientRect();
     const w=r.width||btn.offsetWidth||122,h=r.height||btn.offsetHeight||124;
-    const baseLeft=r.left-dxVal,baseTop=r.top-(dyVal+ayVal);
-    const minDx=12-baseLeft,maxDx=innerWidth-12-w-baseLeft;
+    return {w,h,baseLeft:r.left-(dxVal+axVal),baseTop:r.top-(dyVal+ayVal)};
+  }
+
+  function clampDrag(nx,ny){
+    const {w,h,baseLeft,baseTop}=baseOrigin();
+    const minDx=12-baseLeft-axVal,maxDx=innerWidth-12-w-baseLeft-axVal;
     const minTop=waterCeilingTop(h);
     const maxTop=Math.max(minTop,innerHeight-16-h);
-    const minDy=minTop-baseTop,maxDy=maxTop-baseTop;
+    const minDy=minTop-baseTop-ayVal,maxDy=maxTop-baseTop-ayVal;
     return [Math.max(minDx,Math.min(maxDx,nx)),Math.max(minDy,Math.min(maxDy,ny))];
   }
 
@@ -1945,12 +2042,46 @@ watchRv();
     mode=next;
     wrap.classList.toggle("mode-swim",mode==="swim");
     wrap.classList.toggle("mode-sub",mode==="sub");
+    wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
+    if(mode==="sub"){
+      // Automatically return smoothly to right-side submarine cruising lane when diving deeper
+      axVal=16;
+      if(!hasCustomPos){dxVal=0;dyVal=0}
+    }
     if(animate){
       wrap.classList.remove("mc-morph");void wrap.offsetWidth;wrap.classList.add("mc-morph");
       clearTimeout(morphT);morphT=setTimeout(()=>wrap.classList.remove("mc-morph"),860);
       if(!dragging){
-        say(mode==="sub"?"Lặn xuống đại dương bằng tàu ngầm cua thôi! 🚤🌊":"Ngoi lên mặt biển đeo phao chill nào! 🛟☀️",2900);
+        say(mode==="sub"?"Lặn xuống đại dương bằng tàu ngầm cua thôi! 🚤🌊":ACT_MSGS[activity],3000);
       }
+    }
+  }
+
+  function updateSurfacePos(nowTs){
+    if(innerWidth<1180||dragging||hasCustomPos||mode!=="swim")return;
+    const {w,h,baseLeft,baseTop}=baseOrigin();
+    const ir=islandEl?islandEl.getBoundingClientRect():null;
+    const hr=horizonEl?horizonEl.getBoundingClientRect():null;
+    if(activity==="drift"){
+      // Free organic drifting across open ocean surface (right of the island)
+      const minX=ir?Math.min(innerWidth-w-40,ir.right+12):innerWidth*0.36;
+      const maxX=innerWidth-w-22;
+      const t=(nowTs||performance.now())*0.00028+driftPhase;
+      const u=0.5+0.42*Math.sin(t)+0.08*Math.sin(t*2.3+1.2);
+      const targetX=minX+(maxX-minX)*Math.max(0,Math.min(1,u));
+      const seaY=hr?(hr.top+hr.height*0.52):innerHeight-120;
+      const targetY=Math.min(innerHeight-h-14,seaY-h*0.84+Math.sin((nowTs||performance.now())*0.0022)*4);
+      axVal=targetX-baseLeft;
+      ayVal=targetY-baseTop;
+      applyPos();
+    }else if(ir){
+      // Sitting on the sandy island: campfire / BBQ near palm center, fishing at right shoreline edge
+      const frac=activity==="fish"?0.68:0.42;
+      const targetX=Math.max(12,ir.left+ir.width*frac-w*0.5);
+      const targetY=Math.min(innerHeight-h-12,ir.bottom-h*0.92);
+      axVal=targetX-baseLeft;
+      ayVal=targetY-baseTop;
+      applyPos();
     }
   }
 
@@ -1965,10 +2096,13 @@ watchRv();
       if(hasCustomPos){
         [dxVal,dyVal]=clampDrag(dxVal,dyVal);
         applyPos();
+      }else if(mode==="swim"){
+        updateSurfacePos(performance.now());
       }else{
         const maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
         const p=Math.max(0,Math.min(1,scrollY/maxS));
-        ayVal=mode==="swim"?0:(-10-Math.sin(p*Math.PI)*18);
+        axVal=16;
+        ayVal=-10-Math.sin(p*Math.PI)*18;
         applyPos();
       }
     }
@@ -2000,10 +2134,21 @@ watchRv();
     }else if(!wrap.classList.contains("mc-wave")&&!wrap.classList.contains("mc-cheer")&&clawL&&clawR){
       clawL.style.transform="";clawR.style.transform="";
     }
-    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||Math.abs(cx-hx)>.005||Math.abs(cy-hy)>.005||(now-lastMove<1800)||bgmActive||dragging;
+    const driftingNow=mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos&&innerWidth>=1180;
+    if(driftingNow)updateSurfacePos(now);
+    const moving=Math.abs(tx-cx)>.005||Math.abs(ty-cy)>.005||Math.abs(cx-hx)>.005||Math.abs(cy-hy)>.005||(now-lastMove<1800)||bgmActive||dragging||driftingNow;
     if(moving){raf=requestAnimationFrame(tick)}else{raf=0}
   }
   function wake(){if(!raf)raf=requestAnimationFrame(tick)}
+
+  // Periodically switch living surface activity when relaxing at top hero (~24s)
+  setInterval(()=>{
+    if(document.hidden||dragging||hasCustomPos||mode!=="swim"||innerWidth<1180)return;
+    if(performance.now()-lastActSwitch<24000)return;
+    const next=ACTS[(ACTS.indexOf(activity)+1)%ACTS.length];
+    setActivity(next,false);
+    if(next==="drift")wake();
+  },4000);
 
   addEventListener("pointermove",e=>{
     resetSleep();
@@ -2030,9 +2175,11 @@ watchRv();
     if(pid!==e.pointerId)return;
     const ox=e.clientX-sx,oy=e.clientY-sy;
     if(!movedDrag&&Math.hypot(ox,oy)>5){
-      movedDrag=true;dragging=true;hasCustomPos=true;ayVal=0;
+      movedDrag=true;dragging=true;hasCustomPos=true;
+      // Switch to lifebuoy when manually dragged in ocean surface mode
+      if(mode==="swim"&&activity!=="drift")setActivity("drift",false);
       wrap.classList.add("dragging");
-      wrap.classList.remove("say");
+      wrap.classList.remove("say","mc-drifting");
       wake();
     }
     if(dragging){
@@ -2052,27 +2199,28 @@ watchRv();
       wrap.classList.remove("dragging");
       wrap.classList.add("dragged");
       wrap.style.setProperty("--tilt","0deg");
-      try{localStorage.setItem("quan_mascot_pos_v1",JSON.stringify({dx:dxVal,dy:dyVal}))}catch(_){}
-      say("Đã lưu vị trí này! Tải lại trang mình vẫn đứng đúng đây (bấm ↺ để về mặc định) 🦀",3200);
+      try{localStorage.setItem("quan_mascot_pos_v2",JSON.stringify({dx:dxVal,dy:dyVal}))}catch(_){}
+      say("Đã lưu vị trí này! Tải lại trang mình vẫn đứng đúng đây (bấm ↺ để về tự động) 🦀",3200);
     }
   }
   btn.addEventListener("pointerup",endDrag);
   btn.addEventListener("pointercancel",endDrag);
 
   function resetPosition(){
-    hasCustomPos=false;dxVal=0;dyVal=0;
-    try{localStorage.removeItem("quan_mascot_pos_v1")}catch(_){}
+    hasCustomPos=false;dxVal=0;dyVal=0;axVal=0;ayVal=0;
+    try{localStorage.removeItem("quan_mascot_pos_v2")}catch(_){}
     wrap.classList.remove("dragged");
-    syncDive();applyPos();
+    setActivity(activity,false);
+    syncDive();applyPos();wake();
     triggerWave();
-    say("Quân Cua bơi về lại góc mặc định rồi nè 🦀✨",2500);
+    say("Quân Cua quay lại chế độ sinh hoạt tự nhiên rồi nè 🦀✨",2600);
   }
   if(resetBtn)resetBtn.addEventListener("click",e=>{e.stopPropagation();resetPosition()});
   btn.addEventListener("dblclick",()=>{if(hasCustomPos)resetPosition()});
 
   /* Restore saved custom drag position if user previously placed mascot */
   try{
-    const saved=JSON.parse(localStorage.getItem("quan_mascot_pos_v1")||"null");
+    const saved=JSON.parse(localStorage.getItem("quan_mascot_pos_v2")||"null");
     if(saved&&typeof saved.dx==="number"&&typeof saved.dy==="number"&&innerWidth>=1180){
       hasCustomPos=true;ayVal=0;
       [dxVal,dyVal]=clampDrag(saved.dx,saved.dy);
@@ -2083,10 +2231,20 @@ watchRv();
   btn.addEventListener("click",()=>{
     if(movedDrag){movedDrag=false;return}
     resetSleep();
-    const list=mode==="sub"?subMsgs:swimMsgs;
-    say(list[mi++%list.length],3300);
+    if(mode==="swim"&&!hasCustomPos){
+      const next=ACTS[(ACTS.indexOf(activity)+1)%ACTS.length];
+      setActivity(next,true);
+      if(next==="drift")wake();
+    }else{
+      const list=mode==="sub"?subMsgs:swimMsgs;
+      say(list[mi++%list.length],3300);
+    }
     triggerWave();
   });
+
+  // Initialize random living activity on load (campfire / BBQ / fishing / drifting)
+  setActivity(activity,false);
+  if(activity==="drift")wake();
 
   /* Context reactions: hover Showreel / project cards, toggle theme, scroll dive */
   const workEl=$("work");
@@ -2812,6 +2970,6 @@ watchRv();
 })();
 </script>
 <script src="assets/painted-sky.js?v=real-2"></script>
-<script src="assets/ocean-horizon.js?v=2"></script>
+<script src="assets/ocean-horizon.js?v=3"></script>
 </body>
 </html>
