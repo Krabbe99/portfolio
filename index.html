@@ -782,7 +782,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 
 
 </style>
-<link rel="stylesheet" href="assets/painted-sky.css?v=real-1">
+<link rel="stylesheet" href="assets/painted-sky.css?v=real-2">
 <link rel="stylesheet" href="assets/portfolio-layout.css?v=dive-4">
 <link rel="stylesheet" href="assets/liquid-glass.css?v=1">
 </head>
@@ -1049,8 +1049,10 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <linearGradient id="mcLensG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".38"/><stop offset="42%" stop-color="#ccf5ff" stop-opacity=".10"/><stop offset="100%" stop-color="#0a1f33" stop-opacity=".14"/></linearGradient>
 <linearGradient id="mcIrisG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#121826"/><stop offset="58%" stop-color="#222a3e"/><stop offset="100%" stop-color="#2e6b84"/></linearGradient>
 <linearGradient id="mcSilverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#d8e2ec"/><stop offset="100%" stop-color="#8496a8"/></linearGradient>
-<linearGradient id="mcBuoyRedG" x1="34" y1="126" x2="150" y2="168" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff7a6b"/><stop offset="46%" stop-color="#ef4343"/><stop offset="100%" stop-color="#b51f2b"/></linearGradient>
-<linearGradient id="mcBuoyWhtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#e4f2f8"/><stop offset="100%" stop-color="#b8d0dc"/></linearGradient>
+<linearGradient id="mcBuoyRedG" x1="92" y1="132" x2="92" y2="170" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff8a75"/><stop offset="28%" stop-color="#f2443d"/><stop offset="68%" stop-color="#c9212c"/><stop offset="90%" stop-color="#8f1622"/><stop offset="100%" stop-color="#692a3c"/></linearGradient>
+<linearGradient id="mcBuoyBackG" x1="92" y1="118" x2="92" y2="146" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e33e3c"/><stop offset="55%" stop-color="#9e1c28"/><stop offset="100%" stop-color="#5c121d"/></linearGradient>
+<linearGradient id="mcBuoyWhtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#f2f8fc"/><stop offset="80%" stop-color="#c4dae8"/><stop offset="100%" stop-color="#8ab0c8"/></linearGradient>
+<linearGradient id="mcBuoyWaterG" x1="92" y1="156" x2="92" y2="178" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#64d4e8" stop-opacity=".42"/><stop offset="55%" stop-color="#1892b8" stop-opacity=".28"/><stop offset="100%" stop-color="#0b5c7d" stop-opacity="0"/></linearGradient>
 <linearGradient id="mcSubHullG" x1="32" y1="116" x2="156" y2="168" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffe57a"/><stop offset="45%" stop-color="#f7b731"/><stop offset="85%" stop-color="#e08312"/><stop offset="100%" stop-color="#b45909"/></linearGradient>
 <radialGradient id="mcSubDomeG" cx="34%" cy="28%" r="72%"><stop offset="0%" stop-color="#e8fbff" stop-opacity=".46"/><stop offset="55%" stop-color="#5be0f0" stop-opacity=".18"/><stop offset="100%" stop-color="#0d6b8a" stop-opacity=".32"/></radialGradient>
 <linearGradient id="mcBeamG" x1="38" y1="136" x2="-16" y2="136" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff4b8" stop-opacity=".85"/><stop offset="55%" stop-color="#7ef0ff" stop-opacity=".34"/><stop offset="100%" stop-color="#38d9e8" stop-opacity="0"/></linearGradient>
@@ -1059,11 +1061,12 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <g id="mcRig">
 <circle cx="92" cy="96" r="68" fill="url(#mcAuraG)"/>
 
-<!-- Surface Water Ripples (Swim Mode) -->
+<!-- Surface Water Ripples & Soft Ocean Reflection (Swim Mode) -->
 <g class="mc-swim-part">
-<ellipse cx="92" cy="158" rx="64" ry="12" fill="rgba(56,217,232,.22)"/>
-<ellipse class="mc-rip1" cx="92" cy="158" rx="66" ry="12.5" stroke="rgba(224,250,255,.78)" stroke-width="2" fill="none"/>
-<ellipse class="mc-rip2" cx="92" cy="158" rx="66" ry="12.5" stroke="rgba(123,234,245,.62)" stroke-width="1.6" fill="none"/>
+<ellipse cx="92" cy="164" rx="68" ry="13.5" fill="url(#mcBuoyWaterG)"/>
+<ellipse cx="92" cy="165" rx="52" ry="7" fill="rgba(16,44,68,.24)"/>
+<ellipse class="mc-rip1" cx="92" cy="163" rx="66" ry="11.5" stroke="rgba(232,252,255,.82)" stroke-width="1.8" fill="none"/>
+<ellipse class="mc-rip2" cx="92" cy="164" rx="68" ry="12.5" stroke="rgba(123,234,245,.58)" stroke-width="1.4" fill="none"/>
 </g>
 
 <!-- Submarine Headlight Beam & Exhaust Bubbles (Sub Mode) -->
@@ -1088,10 +1091,13 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </g>
 </g>
 
-<!-- Lifebuoy Back Rim (behind Quân Cua) -->
+<!-- Lifebuoy Back Rim (3D shaded inflatable ring behind Quân Cua) -->
 <g class="mc-swim-part">
-<path d="M40 143 C44 128, 66 123, 92 123 C118 123, 140 128, 144 143" fill="none" stroke="#142234" stroke-width="19" stroke-linecap="round"/>
-<path d="M40 143 C44 128, 66 123, 92 123 C118 123, 140 128, 144 143" fill="none" stroke="#c82935" stroke-width="14.5" stroke-linecap="round"/>
+<path d="M36 144 C40 125, 64 120, 92 120 C120 120, 144 125, 148 144" fill="none" stroke="#142234" stroke-width="21" stroke-linecap="round"/>
+<path d="M36 144 C40 125, 64 120, 92 120 C120 120, 144 125, 148 144" fill="none" stroke="url(#mcBuoyBackG)" stroke-width="17" stroke-linecap="round"/>
+<path d="M44 134 C54 124, 72 121, 92 121 C112 121, 130 124, 140 134" fill="none" stroke="rgba(255,220,210,.36)" stroke-width="3" stroke-linecap="round"/>
+<!-- Dark interior cavity shadow where Quân Cua sits inside the tube -->
+<ellipse cx="92" cy="144" rx="44" ry="12" fill="rgba(16,28,44,.42)"/>
 </g>
 
 <!-- Submarine Cockpit Interior Rim (behind Quân Cua) -->
@@ -1222,17 +1228,36 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 </g>
 </g>
 
-<!-- Lifebuoy Front Ring (Mode 1: Surface Swimming) -->
+<!-- Lifebuoy Front Ring (Mode 1: Realistic 3D Floating Tube + Hands + Water Immersion) -->
 <g class="mc-swim-part">
-<path d="M36 142 C36 161, 61 168, 92 168 C123 168, 148 161, 148 142 C148 136, 142 135, 136 138 C128 144, 112 148, 92 148 C72 148, 56 144, 48 138 C42 135, 36 136, 36 142 Z" fill="url(#mcBuoyRedG)" stroke="#142234" stroke-width="2.4" stroke-linejoin="round"/>
-<!-- Crisp white safety stripes on the lifebuoy -->
-<path d="M52 141 C49 148, 51 157, 56 162 L70 165 C65 159, 64 150, 66 144 Z" fill="url(#mcBuoyWhtG)" stroke="#142234" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M132 141 C135 148, 133 157, 128 162 L114 165 C119 159, 120 150, 118 144 Z" fill="url(#mcBuoyWhtG)" stroke="#142234" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M84 148 L83 167.5 L101 167.5 L100 148 Z" fill="url(#mcBuoyWhtG)" stroke="#142234" stroke-width="1.6" stroke-linejoin="round"/>
-<!-- Glossy highlight & grab rope loops -->
-<path d="M44 146 C55 153, 73 156, 92 156 C111 156, 129 153, 140 146" stroke="rgba(255,255,255,.46)" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M35 146 C29 152, 33 161, 43 162 M149 146 C155 152, 151 161, 141 162" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M47 161 Q70 173 92 169 Q114 173 137 161" stroke="#e2eef4" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+<!-- Plump 3D inflatable tube body -->
+<path d="M32 142 C32 164, 58 171, 92 171 C126 171, 152 164, 152 142 C152 134, 145 133, 138 137 C129 144, 113 148, 92 148 C71 148, 55 144, 46 137 C39 133, 32 134, 32 142 Z" fill="url(#mcBuoyRedG)" stroke="#1a2638" stroke-width="2" stroke-linejoin="round"/>
+<!-- 3D curved white safety panels with cylindrical shading -->
+<path d="M51 140 C48 148, 50 159, 55 165 L70 168.5 C65 161, 64 151, 66 144 Z" fill="url(#mcBuoyWhtG)" stroke="#1a2638" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M133 140 C136 148, 134 159, 129 165 L114 168.5 C119 161, 120 151, 118 144 Z" fill="url(#mcBuoyWhtG)" stroke="#1a2638" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M84 148 L82.5 170.5 L101.5 170.5 L100 148 Z" fill="url(#mcBuoyWhtG)" stroke="#1a2638" stroke-width="1.35" stroke-linejoin="round"/>
+<!-- Soft glossy inflatable vinyl highlight along top curve -->
+<path d="M40 144 C53 152, 72 155, 92 155 C112 155, 131 152, 144 144" stroke="rgba(255,255,255,.56)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M48 142 C60 148, 76 151, 92 151 C108 151, 124 148, 136 142" stroke="rgba(255,255,255,.28)" stroke-width="1.5" stroke-linecap="round"/>
+<!-- Subtle ocean cyan bounce light on tube underside -->
+<path d="M46 164 C62 169, 78 170, 92 170 C106 170, 122 169, 138 164" stroke="rgba(116,232,248,.48)" stroke-width="2.2" stroke-linecap="round"/>
+<!-- Realistic grab rope & fabric/plastic rope brackets -->
+<path d="M33 146 C26 153, 31 163, 45 164 Q68 174 92 171 Q116 174 139 164 C153 163, 158 153, 151 146" stroke="#b9c9d6" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+<path d="M33 146 C26 153, 31 163, 45 164 Q68 174 92 171 Q116 174 139 164 C153 163, 158 153, 151 146" stroke="#f7f4ec" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="4 2.2" fill="none"/>
+<rect x="41" y="159.5" width="7" height="5" rx="2" transform="rotate(14 44.5 162)" fill="#e8eff5" stroke="#1a2638" stroke-width="1.1"/>
+<rect x="88.5" y="167" width="7" height="4.8" rx="2" fill="#e8eff5" stroke="#1a2638" stroke-width="1.1"/>
+<rect x="136" y="159.5" width="7" height="5" rx="2" transform="rotate(-14 139.5 162)" fill="#e8eff5" stroke="#1a2638" stroke-width="1.1"/>
+<!-- Quân Cua's two hands resting naturally on the lifebuoy rim -->
+<g>
+<ellipse cx="62" cy="147.5" rx="8.2" ry="5.2" transform="rotate(12 62 147.5)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7"/>
+<path d="M58.5 148.5 L59.5 151.5 M62 149 L62.6 152 M65.5 148.5 L65.8 151.2" stroke="#c98b6c" stroke-width="1.1" stroke-linecap="round"/>
+<ellipse cx="122" cy="147.5" rx="8.2" ry="5.2" transform="rotate(-12 122 147.5)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7"/>
+<path d="M125.5 148.5 L124.5 151.5 M122 149 L121.4 152 M118.5 148.5 L118.2 151.2" stroke="#c98b6c" stroke-width="1.1" stroke-linecap="round"/>
+</g>
+<!-- Foreground translucent ocean waterline & foam hugging the bottom of the lifebuoy -->
+<path d="M26 164 Q48 160 70 165 T114 165 T158 164 L158 176 L26 176 Z" fill="rgba(42,162,202,.28)"/>
+<path d="M28 164 Q50 160 72 165 T116 165 T156 164" stroke="rgba(235,252,255,.86)" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M40 169 Q66 166 92 170 T144 169" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
 </g>
 
 <!-- Submarine Translucent Glass Cockpit Dome (Mode 2: Underwater Dive) -->
@@ -2768,7 +2793,7 @@ watchRv();
   if(running)raf=requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/painted-sky.js?v=real-1"></script>
+<script src="assets/painted-sky.js?v=real-2"></script>
 <script src="assets/ocean-horizon.js?v=2"></script>
 </body>
 </html>

@@ -164,24 +164,23 @@
   };
 
   function getCelestialArc(hour, isNight) {
-    // True sky arc: rises East (left ~14%), peaks Zenith (~52%, 14% top), sets West (right ~86%)
+    // True sky arc synced to local time: East (left 16%) -> Zenith (center 50%) -> West (right 86%)
+    // Positioned cleanly in the open upper sky band (15%-36% height) so it's never hidden behind cards or header
     let p;
     if (!isNight) {
-      // If user manually toggled Light Mode while it's actually night, show natural 10:30 AM sun
       const dh = (hour >= 5.5 && hour <= 18.25) ? hour : 10.5;
       p = clamp((dh - 5.5) / (18.25 - 5.5), 0.04, 0.96);
     } else {
-      // Night arc: 18:15 -> 05:30 (11.25h span). If toggled Dark Mode during daytime, show 21:45 moon
       let nh;
       if (hour >= 18.25) nh = hour - 18.25;
       else if (hour < 5.5) nh = hour + (24 - 18.25);
-      else nh = 3.5; // ~21:45
+      else nh = 3.5;
       p = clamp(nh / 11.25, 0.08, 0.92);
     }
-    const angle = (p - 0.5) * Math.PI * 0.88; // -79deg to +79deg
-    const elev = Math.cos(angle); // 0.19 at horizon -> 1.0 at zenith
-    const nx = 0.52 + Math.sin(angle) * 0.38;
-    const ny = 0.72 - elev * 0.58;
+    const angle = (p - 0.5) * Math.PI * 0.86;
+    const elev = Math.cos(angle);
+    const nx = 0.50 + Math.sin(angle) * 0.36;
+    const ny = 0.37 - elev * 0.22; // 0.15 at noon/midnight, 0.33 near sunrise/sunset — always in clear upper sky!
     return { nx, ny, elev, p };
   }
 
@@ -191,7 +190,6 @@
     const py = c.y * H;
     const sc = c.scale * (W < 720 ? 0.68 : 1.0);
 
-    // Direction toward sun/moon for realistic rim illumination
     const dx = bodyX - px;
     const dy = bodyY - py;
     const dist = Math.hypot(dx, dy) || 1;
@@ -202,15 +200,14 @@
     ctx.save();
     ctx.translate(px, py);
 
-    // Soft shaded base puffs
     for (const pf of c.puffs) {
       const rx = pf.rx * sc, ry = pf.ry * sc;
       const gx = pf.ox * sc - lx * 0.25;
       const gy = pf.oy * sc + ry * 0.22;
       const g = ctx.createRadialGradient(gx, gy - ry * 0.3, rx * 0.12, gx, gy, rx * 1.15);
-      const aBase = c.alpha * lerp(0.54, 0.28, nm);
-      g.addColorStop(0, rgbStr(pal.clSh, aBase * 0.85));
-      g.addColorStop(0.65, rgbStr(pal.clSh, aBase * 0.42));
+      const aBase = c.alpha * lerp(0.50, 0.26, nm);
+      g.addColorStop(0, rgbStr(pal.clSh, aBase * 0.82));
+      g.addColorStop(0.65, rgbStr(pal.clSh, aBase * 0.40));
       g.addColorStop(1, rgbStr(pal.clSh, 0));
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -218,15 +215,14 @@
       ctx.fill();
     }
 
-    // Lit volumetric top puffs (silver/gold rim towards Sun/Moon)
     for (const pf of c.puffs) {
       const rx = pf.rx * sc, ry = pf.ry * sc;
       const gx = pf.ox * sc + lx * 0.22;
       const gy = pf.oy * sc + ly * 0.16;
       const g = ctx.createRadialGradient(gx + lx * 0.2, gy - ry * 0.32, rx * 0.08, gx, gy, rx * 1.05);
-      const aHi = c.alpha * lerp(0.84, 0.34, nm) * (1 + proximity * 0.22);
-      g.addColorStop(0, rgbStr(pal.clHi, Math.min(0.95, aHi)));
-      g.addColorStop(0.58, rgbStr(pal.clHi, Math.min(0.75, aHi * 0.52)));
+      const aHi = c.alpha * lerp(0.80, 0.32, nm) * (1 + proximity * 0.22);
+      g.addColorStop(0, rgbStr(pal.clHi, Math.min(0.92, aHi)));
+      g.addColorStop(0.58, rgbStr(pal.clHi, Math.min(0.72, aHi * 0.50)));
       g.addColorStop(1, rgbStr(pal.clHi, 0));
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -241,7 +237,6 @@
     const px = b.x * W;
     const py = b.y * H + Math.sin(t * 1.4 + b.ph) * 4;
     const s = b.size * (W < 720 ? 9 : 12.5);
-    // Natural glide-then-flap rhythm
     const cyc = (t + b.ph) % b.glideCycle;
     const flapping = cyc < b.glideCycle * 0.58;
     const wing = flapping ? Math.sin(t * b.flapSpd + b.ph) : 0.18 * Math.sin(t * 1.5 + b.ph);
@@ -251,18 +246,16 @@
     ctx.save();
     ctx.translate(px, py);
     ctx.scale(b.dir, 1);
-    const a = (1 - nm * 0.72) * 0.68;
-    ctx.strokeStyle = `rgba(${lerp(36, 180, nm) | 0},${lerp(56, 205, nm) | 0},${lerp(82, 235, nm) | 0},${a.toFixed(3)})`;
-    ctx.lineWidth = Math.max(1.2, s * 0.13);
+    const a = (1 - nm * 0.72) * 0.72;
+    ctx.strokeStyle = `rgba(${lerp(32, 180, nm) | 0},${lerp(52, 205, nm) | 0},${lerp(78, 235, nm) | 0},${a.toFixed(3)})`;
+    ctx.lineWidth = Math.max(1.25, s * 0.13);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    // Realistic gull M-wing silhouette
     ctx.beginPath();
     ctx.moveTo(-s * 1.15, tipY * 0.9);
     ctx.quadraticCurveTo(-s * 0.55, wingY - s * 0.18, 0, 0);
     ctx.quadraticCurveTo(s * 0.52, wingY - s * 0.22, s * 1.05, tipY);
     ctx.stroke();
-    // Subtle sleek body stroke
     ctx.fillStyle = ctx.strokeStyle;
     ctx.beginPath();
     ctx.ellipse(0, 0.5, s * 0.22, s * 0.08, -0.08, 0, Math.PI * 2);
@@ -270,39 +263,62 @@
     ctx.restore();
   }
 
-  function drawSun(sx, sy, sunRGB, elev, alpha) {
+  function drawSun(sx, sy, sunRGB, elev, alpha, t) {
     if (alpha <= 0.01) return;
-    const r = W < 720 ? 22 : 30;
+    const r = W < 720 ? 25 : 35;
     ctx.save();
     ctx.globalAlpha = alpha;
 
-    // Wide atmospheric Mie scattering bloom
-    const outerR = r * (6.2 + (1 - elev) * 3.0);
-    const gOut = ctx.createRadialGradient(sx, sy, r * 0.4, sx, sy, outerR);
-    gOut.addColorStop(0, rgbStr(sunRGB, 0.44));
-    gOut.addColorStop(0.28, rgbStr(sunRGB, 0.18));
-    gOut.addColorStop(0.65, rgbStr(sunRGB, 0.05));
+    // Subtle rotating crepuscular sunbeams
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(t * 0.035);
+    const raysN = 12;
+    for (let i = 0; i < raysN; i++) {
+      const ang = (i / raysN) * Math.PI * 2;
+      const len = r * (3.6 + (i % 2) * 1.4);
+      const rg = ctx.createLinearGradient(0, 0, Math.cos(ang) * len, Math.sin(ang) * len);
+      rg.addColorStop(0, "rgba(255, 240, 172, 0.26)");
+      rg.addColorStop(0.55, "rgba(255, 224, 130, 0.08)");
+      rg.addColorStop(1, "rgba(255, 210, 110, 0)");
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(ang - 0.07) * len, Math.sin(ang - 0.07) * len);
+      ctx.lineTo(Math.cos(ang + 0.07) * len, Math.sin(ang + 0.07) * len);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Wide warm golden atmospheric scattering bloom
+    const outerR = r * (6.0 + (1 - elev) * 2.5);
+    const gOut = ctx.createRadialGradient(sx, sy, r * 0.45, sx, sy, outerR);
+    gOut.addColorStop(0, "rgba(255, 224, 118, 0.56)");
+    gOut.addColorStop(0.26, "rgba(255, 198, 92, 0.24)");
+    gOut.addColorStop(0.62, rgbStr(sunRGB, 0.07));
     gOut.addColorStop(1, rgbStr(sunRGB, 0));
     ctx.fillStyle = gOut;
     ctx.beginPath();
     ctx.arc(sx, sy, outerR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Inner bright solar corona
-    const gIn = ctx.createRadialGradient(sx, sy, r * 0.2, sx, sy, r * 2.4);
-    gIn.addColorStop(0, "rgba(255,255,250,0.98)");
-    gIn.addColorStop(0.42, rgbStr(sunRGB, 0.72));
-    gIn.addColorStop(1, rgbStr(sunRGB, 0));
+    // Inner bright golden solar corona
+    const gIn = ctx.createRadialGradient(sx, sy, r * 0.25, sx, sy, r * 2.3);
+    gIn.addColorStop(0, "rgba(255, 255, 244, 1)");
+    gIn.addColorStop(0.45, "rgba(255, 226, 118, 0.84)");
+    gIn.addColorStop(1, "rgba(255, 186, 72, 0)");
     ctx.fillStyle = gIn;
     ctx.beginPath();
-    ctx.arc(sx, sy, r * 2.4, 0, Math.PI * 2);
+    ctx.arc(sx, sy, r * 2.3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Crisp solar disc
-    const discG = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
-    discG.addColorStop(0, "rgba(255,255,252,1)");
-    discG.addColorStop(0.75, "rgba(255,251,232,0.96)");
-    discG.addColorStop(1, rgbStr(sunRGB, 0.85));
+    // Crisp luminous golden-white solar disc
+    const discG = ctx.createRadialGradient(sx - r * 0.12, sy - r * 0.12, 0, sx, sy, r);
+    discG.addColorStop(0, "#ffffff");
+    discG.addColorStop(0.62, "#fff5c2");
+    discG.addColorStop(0.88, "#ffd45c");
+    discG.addColorStop(1, "#ffae34");
     ctx.fillStyle = discG;
     ctx.beginPath();
     ctx.arc(sx, sy, r, 0, Math.PI * 2);
@@ -313,18 +329,18 @@
 
   function drawMoon(mx, my, phase, alpha) {
     if (alpha <= 0.01) return;
-    const r = W < 720 ? 20 : 27;
+    const r = W < 720 ? 24 : 33;
     ctx.save();
     ctx.globalAlpha = alpha;
 
-    // Soft silver-blue lunar atmospheric halo
-    const halo = ctx.createRadialGradient(mx, my, r * 0.7, mx, my, r * 5.2);
-    halo.addColorStop(0, "rgba(210,232,255,0.34)");
-    halo.addColorStop(0.35, "rgba(148,192,245,0.12)");
-    halo.addColorStop(1, "rgba(100,150,220,0)");
+    // Luminous silver-blue lunar atmospheric halo
+    const halo = ctx.createRadialGradient(mx, my, r * 0.7, mx, my, r * 5.6);
+    halo.addColorStop(0, "rgba(224, 240, 255, 0.44)");
+    halo.addColorStop(0.32, "rgba(156, 202, 252, 0.18)");
+    halo.addColorStop(1, "rgba(100, 150, 220, 0)");
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(mx, my, r * 5.2, 0, Math.PI * 2);
+    ctx.arc(mx, my, r * 5.6, 0, Math.PI * 2);
     ctx.fill();
 
     // Clipped lunar disc with realistic maria craters
@@ -334,33 +350,32 @@
     ctx.clip();
 
     const mG = ctx.createRadialGradient(mx - r * 0.28, my - r * 0.28, r * 0.1, mx, my, r * 1.1);
-    mG.addColorStop(0, "#fdfefe");
-    mG.addColorStop(0.55, "#e2ecf8");
-    mG.addColorStop(1, "#b4c8e2");
+    mG.addColorStop(0, "#ffffff");
+    mG.addColorStop(0.55, "#e6f0fc");
+    mG.addColorStop(1, "#b4cbe6");
     ctx.fillStyle = mG;
     ctx.fillRect(mx - r, my - r, r * 2, r * 2);
 
-    // Subtle shaded craters / lunar maria
     for (const cr of craters) {
       const cg = ctx.createRadialGradient(
         mx + cr.x * r, my + cr.y * r, 0,
         mx + cr.x * r, my + cr.y * r, cr.r * r
       );
-      cg.addColorStop(0, `rgba(96,118,148,${cr.a})`);
-      cg.addColorStop(1, "rgba(96,118,148,0)");
+      cg.addColorStop(0, `rgba(90,114,148,${(cr.a * 1.25).toFixed(3)})`);
+      cg.addColorStop(1, "rgba(90,114,148,0)");
       ctx.fillStyle = cg;
       ctx.beginPath();
       ctx.arc(mx + cr.x * r, my + cr.y * r, cr.r * r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Real-time lunar phase shadow (keep at least a crisp waxing/waning crescent visible even near new moon)
-    const adjPhase = Math.abs(phase - 0.5) > 0.44 ? 0.14 : phase;
-    const illum = 0.5 * (1 - Math.cos(adjPhase * Math.PI * 2)); // 0..1
+    // Real-time lunar phase shadow (always keeps at least a crisp crescent visible)
+    const adjPhase = Math.abs(phase - 0.5) > 0.44 ? 0.16 : phase;
+    const illum = 0.5 * (1 - Math.cos(adjPhase * Math.PI * 2));
     if (illum < 0.96) {
       const waxing = adjPhase < 0.5;
-      const offset = (waxing ? -1 : 1) * (0.35 + illum * 1.35) * r;
-      ctx.fillStyle = "rgba(8, 20, 46, 0.84)";
+      const offset = (waxing ? -1 : 1) * (0.38 + illum * 1.32) * r;
+      ctx.fillStyle = "rgba(8, 20, 46, 0.86)";
       ctx.beginPath();
       ctx.arc(mx + offset, my - r * 0.08, r * 1.04, 0, Math.PI * 2);
       ctx.fill();
@@ -487,21 +502,24 @@
       ctx.fillRect(0, 0, W, H);
     }
 
-    // 4. High Cirrus Clouds (behind sun/moon for depth)
+    // 4. High & Mid Clouds (behind Sun/Moon so celestial bodies shine unobstructed)
     const activeX = lerp(sunX, moonX, nm);
     const activeY = lerp(sunY, moonY, nm);
     for (const c of clouds) {
-      if (c.depth < 0.4) drawCloud(c, t, clPal, activeX, activeY, nm);
+      if (c.depth < 0.85) drawCloud(c, t, clPal, activeX, activeY, nm);
     }
 
     // 5. Photorealistic Sun & Real-Phase Moon
-    drawSun(sunX, sunY, dp.sun, sunArc.elev, clamp(1 - nm * 1.25, 0, 1));
+    drawSun(sunX, sunY, dp.sun, sunArc.elev, clamp(1 - nm * 1.25, 0, 1), t);
     drawMoon(moonX, moonY, getMoonPhase(now), clamp((nm - 0.12) * 1.2, 0, 1));
 
-    // 6. Mid & Near Volumetric Cumulus Clouds (drifting gently in front)
+    // 6. Subtle Near Wispy Clouds (soft translucent foreground parallax)
+    ctx.save();
+    ctx.globalAlpha = 0.65;
     for (const c of clouds) {
-      if (c.depth >= 0.4) drawCloud(c, t, clPal, activeX, activeY, nm);
+      if (c.depth >= 0.85) drawCloud(c, t, clPal, activeX, activeY, nm);
     }
+    ctx.restore();
 
     // 7. Occasional Realistic Seabirds Gliding Across the Sky (Daytime / Golden Hour)
     if (!motion.matches && nm < 0.65) {

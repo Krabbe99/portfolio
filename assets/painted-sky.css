@@ -1,4 +1,4 @@
-/* Realistic Natural Sky Fallback & Legibility Veil */
+/* Realistic Natural Sky Fallback & Localized Text Legibility Veil */
 .hero-shell {
   background: linear-gradient(180deg, #1b6fc2 0%, #4da3e8 48%, #a6daf8 82%, #d8f1fd 100%);
 }
@@ -8,6 +8,7 @@
 .hero-sky-night {
   background: linear-gradient(180deg, #040b1c 0%, #0a1b3d 42%, #132f5e 78%, #183d6a 100%);
 }
+/* Keep legibility veil tightly behind left hero copy so upper & right sky stay crisp for Sun/Moon */
 .hero-sky::after {
   content: "";
   position: absolute;
@@ -15,28 +16,28 @@
   pointer-events: none;
   z-index: 2;
   background:
-    radial-gradient(ellipse 56% 52% at 28% 40%, rgba(240, 250, 255, 0.52) 0%, rgba(232, 246, 255, 0.24) 55%, transparent 100%),
-    linear-gradient(to top, rgba(214, 240, 252, 0.36) 0%, transparent 32%);
+    radial-gradient(ellipse 46% 42% at 24% 48%, rgba(240, 250, 255, 0.48) 0%, rgba(232, 246, 255, 0.18) 54%, transparent 100%),
+    linear-gradient(to top, rgba(214, 240, 252, 0.24) 0%, transparent 24%);
 }
 :root[data-theme="dark"] .hero-sky::after {
   background:
-    radial-gradient(ellipse 56% 50% at 28% 40%, rgba(5, 14, 34, 0.62) 0%, rgba(7, 18, 42, 0.28) 58%, transparent 100%),
-    linear-gradient(to top, rgba(12, 32, 58, 0.44) 0%, transparent 34%);
+    radial-gradient(ellipse 48% 42% at 24% 48%, rgba(5, 14, 34, 0.56) 0%, rgba(7, 18, 42, 0.22) 56%, transparent 100%),
+    linear-gradient(to top, rgba(12, 32, 58, 0.34) 0%, transparent 26%);
 }
 .hero-copy::before { display: none; }
-.hero-palm-corner { display: block; opacity: 0.24; }
-:root[data-theme="dark"] .hero-palm-corner { opacity: 0.18; }
+.hero-palm-corner { display: block; opacity: 0.22; }
+:root[data-theme="dark"] .hero-palm-corner { opacity: 0.16; }
 
 @media (max-width: 860px) {
   .hero-sky::after {
     background:
-      linear-gradient(165deg, rgba(240, 250, 255, 0.62) 4%, rgba(232, 246, 255, 0.30) 40%, transparent 66%),
-      linear-gradient(to top, rgba(214, 240, 252, 0.34) 0%, transparent 32%);
+      linear-gradient(165deg, rgba(240, 250, 255, 0.52) 4%, rgba(232, 246, 255, 0.22) 38%, transparent 62%),
+      linear-gradient(to top, rgba(214, 240, 252, 0.24) 0%, transparent 24%);
   }
   :root[data-theme="dark"] .hero-sky::after {
     background:
-      linear-gradient(165deg, rgba(5, 14, 34, 0.72) 4%, rgba(7, 18, 42, 0.36) 40%, transparent 66%),
-      linear-gradient(to top, rgba(12, 32, 58, 0.44) 0%, transparent 32%);
+      linear-gradient(165deg, rgba(5, 14, 34, 0.64) 4%, rgba(7, 18, 42, 0.28) 38%, transparent 62%),
+      linear-gradient(to top, rgba(12, 32, 58, 0.34) 0%, transparent 26%);
   }
 }
 
