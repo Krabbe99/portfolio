@@ -869,7 +869,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <div class="pills"><span class="avail"><i></i><span id="avail"></span></span></div>
 <p class="role" id="role"></p>
 <p class="lead" id="lead"></p>
-<div class="btns"><button class="btn p" type="button" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=7" data-p="assets/showreel_poster.webp?v=4" data-t="Showreel 2026 – Trương Anh Quân (Quân Cua)">Xem showreel · 38 giây</button><a class="btn cv" href="assets/CV-Truong-Anh-Quan-Media-Designer.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Tải CV (PDF)</a><a class="contact-shortcut" href="#contact">Liên hệ<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+<div class="btns"><button class="btn p" type="button" data-v="showreel" data-m="assets/videos/showreel_2026.mp4?v=7" data-p="assets/showreel_poster.webp?v=4" data-t="Showreel 2026 – Trương Anh Quân (Quân Cua)">Xem showreel · 38 giây</button><a class="btn cv" href="assets/CV-Truong-Anh-Quan-Media-Designer.pdf?v=2" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Tải CV (PDF)</a><a class="contact-shortcut" href="#contact">Liên hệ<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
 </div>
 <div class="hero-media">
 <div class="id-stage" id="avatar"></div>
@@ -1562,7 +1562,7 @@ document.querySelector("main").addEventListener("click",e=>{
   const u=b.dataset.u||"",mp4=b.dataset.m||"",poster=b.dataset.p||"",isReel=b.dataset.v==="showreel";
   const em=embedOf(u,b.dataset.v),orig=u||"https://drive.google.com/file/d/"+b.dataset.v+"/view";
   const altLink=isReel
-    ? `<a class="alt" href="assets/CV-Truong-Anh-Quan-Media-Designer.pdf" download>Tải CV chi tiết (PDF · 1 trang A4) ↓</a>`
+    ? `<a class="alt" href="assets/CV-Truong-Anh-Quan-Media-Designer.pdf?v=2" download>Tải CV chi tiết (PDF · 1 trang A4) ↓</a>`
     : `<a class="alt" href="${orig}" target="_blank" rel="noopener">${u?"Xem bản gốc trên "+(/tiktok/.test(u)?"TikTok":"Facebook"):"Xem bản gốc chất lượng cao trên Google Drive"} ↗</a>`;
   $("vtag").textContent=isReel?"SHOWREEL 2026":"NOW PLAYING";
   $("vtitle").textContent=b.dataset.t;
