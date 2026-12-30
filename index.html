@@ -632,77 +632,62 @@ section{border-top-color:color-mix(in srgb,var(--acc) 16%,var(--line))}
   100%{clip-path:circle(165% at 50% 45%);opacity:0}
 }
 
-/* Above-Sea Hero Sky: Authentic Van Gogh Starry Night (Dark) & Starry Day (Light) Continuous Visual LED + Real-Time Sun/Moon */
-.hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#4daee8 0%,#86ccf7 42%,#cdebfa 72%,#fde7cb 92%,#fccba6 100%)}
-.hero-sky-night{position:absolute;inset:0;background:linear-gradient(180deg,#060f28 0%,#0d2152 38%,#173878 72%,#1c3f6e 100%);opacity:0;transition:opacity .85s ease;pointer-events:none;z-index:0}
+/* Above-Sea Hero Sky: Sunny Coastal Sky (Light) & Authentic Van Gogh Starry Night 1889 Visual (Dark) */
+.hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#8fd3f4 0%,#bfe6fa 42%,#e8f5fb 70%,#fde7d2 90%,#fccba9 100%)}
+.hero-sky-night{position:absolute;inset:0;background:linear-gradient(180deg,#060f28 0%,#0d2152 40%,#173878 76%,#12345c 100%);opacity:0;transition:opacity .85s ease;pointer-events:none;z-index:0}
 :root[data-theme="dark"] .hero-sky-night{opacity:1}
-.sky-vg-art{position:absolute;inset:-6% -5%;width:110%;height:112%;background-size:cover;background-position:center 38%;pointer-events:none;z-index:1;will-change:transform,opacity,filter;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,rgba(0,0,0,.45) 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 76%,rgba(0,0,0,.45) 90%,transparent 100%);animation:vgSkyFlow 26s ease-in-out infinite alternate}
-.sky-vg-art.vg-day{background-image:url("assets/sky_starry_day.webp");opacity:.92;filter:saturate(1.06) brightness(1.03);transition:opacity .7s ease}
-.sky-vg-art.vg-night{background-image:url("assets/sky_starry_night.webp");opacity:0;filter:saturate(1.18) contrast(1.08) brightness(.96);transition:opacity .7s ease;animation-direction:alternate-reverse}
-:root[data-theme="dark"] .sky-vg-art.vg-day{opacity:0}
-:root[data-theme="dark"] .sky-vg-art.vg-night{opacity:.96}
-.hero-sky.vg-webgl-on .sky-vg-art{opacity:0!important;animation:none}
-@keyframes vgSkyFlow{
-  0%{transform:translate3d(-1.8%,-1.2%,0) scale(1.02) rotate(-.45deg);filter:saturate(1.08) brightness(1.0)}
-  50%{transform:translate3d(1.6%,1.1%,0) scale(1.075) rotate(.45deg);filter:saturate(1.22) brightness(1.08)}
-  100%{transform:translate3d(-.9%,1.5%,0) scale(1.04) rotate(-.25deg);filter:saturate(1.14) brightness(1.03)}
-}
-.sky-vg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;opacity:1;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.52) 91%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.52) 91%,transparent 100%)}
-.sky-vg-led{position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(rgba(255,255,255,.24) 1px,transparent 1px),linear-gradient(110deg,transparent 0%,rgba(255,244,180,.09) 48%,transparent 56%);background-size:5px 5px,240% 100%;background-position:0 0,0% 0;opacity:.28;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 96%);mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 96%);animation:ledSweep 8.5s linear infinite}
-:root[data-theme="dark"] .sky-vg-led{background-image:radial-gradient(rgba(255,236,166,.26) 1px,transparent 1px),linear-gradient(110deg,transparent 0%,rgba(125,211,252,.12) 48%,transparent 56%);opacity:.34;mix-blend-mode:screen}
-@keyframes ledSweep{from{background-position:0 0,200% 0}to{background-position:0 0,-100% 0}}
-.hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.18);transition:border-color .55s ease}
-.hero-shell .stat span{color:#163650;transition:color .55s ease}
+.sky-vg-art{position:absolute;inset:0;width:100%;height:100%;background:url("assets/sky_starry_night.webp") center 34%/cover no-repeat;opacity:0;pointer-events:none;z-index:1;transition:opacity .9s ease;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,rgba(0,0,0,.48) 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 76%,rgba(0,0,0,.48) 90%,transparent 100%)}
+:root[data-theme="dark"] .sky-vg-art{opacity:.96}
+.hero-sky.vg-webgl-on .sky-vg-art{opacity:0!important}
+.sky-vg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;opacity:0;transition:opacity .9s ease;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.52) 91%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.52) 91%,transparent 100%)}
+:root[data-theme="dark"] .sky-vg{opacity:1}
+.sky-vg-led{display:none}
+.hero-shell .stats,.hero-shell .stat{border-color:rgba(12,34,53,.15);transition:border-color .55s ease}
+.hero-shell .stat span{color:#294b66;transition:color .55s ease}
 :root[data-theme="dark"] .hero-shell .stats,:root[data-theme="dark"] .hero-shell .stat{border-color:rgba(255,222,200,.24)}
 :root[data-theme="dark"] .hero-shell .stat span{color:rgba(232,244,255,.92)}
 .hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .hero-stars{position:absolute;left:0;top:0;width:100%;height:54%;opacity:0;transition:opacity .95s ease;pointer-events:none;z-index:1}
-:root[data-theme="dark"] .hero-stars{opacity:.55}
+:root[data-theme="dark"] .hero-stars{opacity:0}
 
-/* Real-Time Orbiting Sun & Moon Celestial Bodies */
+/* Real-Time Orbiting Sun (Light) & Moon (Dark — subtle aura over Starry Night 1889) */
 .cel-body{position:absolute;left:0;top:0;width:82px;height:82px;margin:-41px 0 0 -41px;pointer-events:none;z-index:2;will-change:transform,opacity}
 .cel-corona{position:absolute;inset:-92px;border-radius:50%;animation:sunPulse 7s ease-in-out infinite alternate}
 .cel-sun .cel-corona{background:radial-gradient(circle,rgba(255,244,196,.74) 0%,rgba(255,204,122,.36) 28%,rgba(255,156,96,.12) 56%,transparent 74%)}
 .cel-sun-disc{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffef5 0%,#ffefad 42%,#ffbe6b 84%,#ff9b4a 100%);box-shadow:0 0 28px rgba(255,222,138,.88),0 0 72px rgba(255,176,94,.52)}
 .cel-sun.sunset .cel-sun-disc{background:radial-gradient(circle at 42% 38%,#fff2cc 0%,#ffc478 38%,#ff8252 78%,#e84d46 100%);box-shadow:0 0 34px rgba(255,134,82,.82),0 0 88px rgba(255,92,72,.44)}
-.cel-moon .cel-corona{background:radial-gradient(circle,rgba(255,226,118,.68) 0%,rgba(245,158,11,.32) 34%,rgba(59,130,246,.12) 60%,transparent 76%)}
-.cel-moon-disc{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:none;box-shadow:none;filter:drop-shadow(0 0 18px rgba(255,214,84,.92)) drop-shadow(0 0 42px rgba(245,158,11,.55))}
-.cel-moon-disc svg{width:100%;height:100%;display:block;opacity:1}
+.cel-moon{display:none}
 @keyframes sunPulse{from{transform:scale(.96);opacity:.88}to{transform:scale(1.08);opacity:1}}
 
-/* Multi-Layer Drifting Volumetric Clouds (hidden so Van Gogh painting is 100% unobstructed) */
-.sky-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;opacity:0;transition:opacity .85s ease}
-.cloud{position:absolute;left:0;will-change:transform;opacity:.22;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08));transition:opacity .8s ease}
-:root[data-theme="dark"] .cloud{opacity:.18;filter:drop-shadow(0 8px 18px rgba(6,14,28,.28))}
+/* Multi-Layer Drifting Volumetric Clouds (Bright & Fluffy in Light Mode, Hidden in Dark Starry Night) */
+.sky-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;opacity:1;transition:opacity .85s ease}
+:root[data-theme="dark"] .sky-clouds{opacity:0}
+.cloud{position:absolute;left:0;will-change:transform;opacity:.84;filter:drop-shadow(0 8px 16px rgba(18,54,84,.08));transition:opacity .8s ease}
 .cloud path{transition:fill .8s ease}
 .cloud .c-hi{fill:#ffffff}.cloud .c-mid{fill:#e8f4fc}.cloud .c-sh{fill:#c7e0f2}
-:root[data-theme="dark"] .cloud .c-hi{fill:#b8d6f5}
-:root[data-theme="dark"] .cloud .c-mid{fill:#3f68a8}
-:root[data-theme="dark"] .cloud .c-sh{fill:#183066}
 .cl-1{top:18px;width:230px;animation:cloudFly 64s linear -12s infinite}
-.cl-2{top:72px;width:180px;opacity:.42;animation:cloudFly 82s linear -44s infinite}
-.cl-3{top:138px;width:260px;opacity:.38;animation:cloudFly 96s linear -68s infinite}
-.cl-4{top:42px;width:148px;opacity:.34;animation:cloudFly 54s linear -28s infinite}
-:root[data-theme="dark"] .cl-2{opacity:.15}:root[data-theme="dark"] .cl-3{opacity:.13}:root[data-theme="dark"] .cl-4{opacity:.12}
+.cl-2{top:72px;width:180px;opacity:.68;animation:cloudFly 82s linear -44s infinite}
+.cl-3{top:138px;width:260px;opacity:.62;animation:cloudFly 96s linear -68s infinite}
+.cl-4{top:42px;width:148px;opacity:.55;animation:cloudFly 54s linear -28s infinite}
 @keyframes cloudFly{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 280px))}}
 
 /* Gliding Coastal Seabirds */
 .hero-birds{position:absolute;left:64%;top:96px;width:130px;height:48px;opacity:.48;color:#2b4a66;z-index:2;animation:birdDrift 20s ease-in-out infinite alternate;transition:color .8s ease,opacity .8s ease}
-:root[data-theme="dark"] .hero-birds{color:#d8ecff;opacity:.42}
+:root[data-theme="dark"] .hero-birds{opacity:0}
 @keyframes birdDrift{from{transform:translate(0,0)}to{transform:translate(-34px,-10px)}}
 
 /* Overhanging Top-Left Tropical Palm Corner */
 .hero-palm-corner{position:absolute;left:-14px;top:-10px;width:225px;height:165px;pointer-events:none;z-index:2;opacity:.44;transform-origin:0% 0%;animation:cornerPalm 7.5s ease-in-out infinite alternate}
-:root[data-theme="dark"] .hero-palm-corner{opacity:.52}
+:root[data-theme="dark"] .hero-palm-corner{opacity:.28}
 @keyframes cornerPalm{from{transform:rotate(-2.2deg)}to{transform:rotate(2.8deg)}}
 
-.hero-copy{position:relative;z-index:1;padding:18px 22px;border-radius:24px;background:rgba(242,250,255,.68);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.62);box-shadow:0 14px 36px rgba(10,44,74,.14)}
-:root[data-theme="dark"] .hero-copy{background:rgba(7,18,44,.64);border-color:rgba(125,211,252,.22);box-shadow:0 18px 42px rgba(2,8,24,.46)}
-.hero-copy::before{display:none}
+.hero-copy{position:relative;z-index:1;padding:0;border-radius:0;background:none;backdrop-filter:none;border:0;box-shadow:none}
+.hero-copy::before{content:"";position:absolute;inset:-20px -28px;border-radius:32px;background:none;pointer-events:none;z-index:-1;transition:background .6s ease}
+:root[data-theme="dark"] .hero-copy::before{background:radial-gradient(ellipse 85% 80% at 40% 50%,rgba(6,16,44,.72) 0%,rgba(8,22,56,.40) 56%,transparent 84%)}
 .hero h1 span{background:linear-gradient(120deg,#087496,#e85d3f);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-theme="dark"] .hero h1 span{background:linear-gradient(120deg,#ffe07a,#ff9654);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-copy .role,.hero-copy p.lead{text-shadow:none}
-:root[data-theme="dark"] .hero-copy .role,:root[data-theme="dark"] .hero-copy p.lead{text-shadow:0 1px 10px rgba(4,12,32,.65)}
+.hero-copy .role,.hero-copy p.lead{text-shadow:0 1px 12px rgba(234,246,251,.55)}
+:root[data-theme="dark"] .hero-copy .role,:root[data-theme="dark"] .hero-copy p.lead{text-shadow:0 2px 18px rgba(4,12,32,.90)}
 .wrap.hero{position:relative;z-index:3;padding:22px 20px 6px}
 .hero h1{font-size:clamp(38px,5.8vw,72px);margin:0 0 12px}
 .hero .pills{margin-bottom:12px}
@@ -843,10 +828,8 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <div class="hero-shell">
 <div class="hero-sky" aria-hidden="true">
 <div class="hero-sky-night"></div>
-<div class="sky-vg-art vg-day"></div>
-<div class="sky-vg-art vg-night"></div>
+<div class="sky-vg-art"></div>
 <canvas id="skyVanGogh" class="sky-vg"></canvas>
-<div class="sky-vg-led"></div>
 <svg class="hero-stars" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMin slice" fill="none">
 <circle cx="74" cy="48" r="1.3" fill="#e6f5ff" opacity=".72"/><circle cx="168" cy="112" r=".9" fill="#b4ecfa" opacity=".48"/>
 <circle cx="242" cy="34" r="1.5" fill="#fff6eb" opacity=".78"/><circle cx="318" cy="148" r="1" fill="#d8f2ff" opacity=".42"/>
@@ -1693,12 +1676,12 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
   });
 })();
 
-/* True WebGL Dual-Phase Flow Advection Engine — Makes the Actual Van Gogh Paintings Swirl & Flow Continuously */
+/* Authentic Van Gogh "The Starry Night" (1889) Crisp WebGL Cinemagraph Engine (Dark Mode Only) */
 (()=>{
   const cv=$("skyVanGogh"),heroEl=document.querySelector(".hero-shell"),skyEl=document.querySelector(".hero-sky");
   if(!cv||!heroEl)return;
   const gl=cv.getContext("webgl",{alpha:true,antialias:false,powerPreference:"high-performance"});
-  if(!gl)return; // Graceful fallback to animated CSS .sky-vg-art
+  if(!gl)return;
 
   const vsSrc=`
     attribute vec2 aPos;
@@ -1712,14 +1695,11 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
   const fsSrc=`
     precision highp float;
     varying vec2 vUv;
-    uniform sampler2D uDay;
-    uniform sampler2D uNightTex;
+    uniform sampler2D uTex;
     uniform float uTime;
-    uniform float uNight;
     uniform float uBeat;
     uniform vec2 uRes;
-    uniform vec2 uDayAspect;
-    uniform vec2 uNightAspect;
+    uniform vec2 uImgSize;
 
     vec2 coverUv(vec2 uv, float imgAsp, float vpAsp){
       vec2 s=vec2(1.0);
@@ -1728,98 +1708,108 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
       return (uv-0.5)*s+0.5;
     }
 
-    // Curved Swirl + Wind Flow Field matching "Animated Van Gogh" (Starry Night & Starry Day)
-    vec2 flowField(vec2 p, float asp, float nightMix){
-      // Smooth S-curve sky wind flowing left -> right
-      vec2 f=vec2(0.82, sin(p.x*6.2831*1.12 + p.y*2.2)*0.36);
+    // Exact 1889 Starry Night (MoMA) Vortex & Wind Field (mapped to 1600x886 sky crop)
+    vec2 flowField(vec2 p, float asp){
+      // Gentle S-curve sky wind flowing left -> right
+      vec2 f=vec2(0.58, sin(p.x*6.2831*1.10 + p.y*2.0)*0.24);
 
-      // Helper-style vortices: (center, radiusSq, strength, dir)
-      // 1. Grand Central Starry Night Spiral
-      vec2 c1=mix(vec2(0.41,0.48), vec2(0.47,0.46), nightMix);
-      vec2 d1=p-c1; d1.x*=asp;
+      // 1. Great Central Double Swirl (center: 0.49, 0.47, CCW)
+      vec2 d1=p-vec2(0.49,0.47); d1.x*=asp;
       float r1=length(d1)+0.001;
       vec2 t1=vec2(-d1.y, d1.x)/r1; t1.x/=asp;
-      f+=t1*(exp(-(r1*r1)/0.052)*2.65);
+      f+=t1*(exp(-(r1*r1)/0.044)*2.35);
 
-      // 2. Secondary Interlocking Counter-Spiral (right-mid)
-      vec2 c2=mix(vec2(0.58,0.63), vec2(0.69,0.58), nightMix);
-      vec2 d2=p-c2; d2.x*=asp;
+      // 2. Interlocking Right Counter-Swirl (center: 0.68, 0.66, CW)
+      vec2 d2=p-vec2(0.68,0.66); d2.x*=asp;
       float r2=length(d2)+0.001;
       vec2 t2=vec2(d2.y, -d2.x)/r2; t2.x/=asp;
-      f+=t2*(exp(-(r2*r2)/0.028)*2.25);
+      f+=t2*(exp(-(r2*r2)/0.022)*2.05);
 
-      // 3. Radiant Crescent Moon (Night) / Sun (Day) Spinning Halo
-      vec2 c3=mix(vec2(0.63,0.22), vec2(0.89,0.23), nightMix);
-      vec2 d3=p-c3; d3.x*=asp;
+      // 3. Golden Crescent Moon Halo (center: 0.90, 0.24, CCW)
+      vec2 d3=p-vec2(0.90,0.24); d3.x*=asp;
       float r3=length(d3)+0.001;
       vec2 t3=vec2(-d3.y, d3.x)/r3; t3.x/=asp;
-      f+=t3*(exp(-(r3*r3)/0.036)*2.10);
+      f+=t3*(exp(-(r3*r3)/0.030)*1.95);
 
-      // 4. Big Lower-Left Swirling Star Halo (Night) / Upper-Left Swirl (Day)
-      vec2 c4=mix(vec2(0.11,0.12), vec2(0.35,0.68), nightMix);
-      vec2 d4=p-c4; d4.x*=asp;
+      // 4. Radiant Venus Star Halo (center: 0.35, 0.75, CCW)
+      vec2 d4=p-vec2(0.35,0.75); d4.x*=asp;
       float r4=length(d4)+0.001;
       vec2 t4=vec2(-d4.y, d4.x)/r4; t4.x/=asp;
-      f+=t4*(exp(-(r4*r4)/0.018)*1.95);
+      f+=t4*(exp(-(r4*r4)/0.015)*1.85);
 
-      // 5. Upper-Mid Star Halo
-      vec2 c5=mix(vec2(0.28,0.10), vec2(0.61,0.12), nightMix);
-      vec2 d5=p-c5; d5.x*=asp;
+      // 5. Upper-Right & Mid-Right Stars (0.61, 0.13) & (0.71, 0.33)
+      vec2 d5=p-vec2(0.61,0.13); d5.x*=asp;
       float r5=length(d5)+0.001;
       vec2 t5=vec2(d5.y, -d5.x)/r5; t5.x/=asp;
-      f+=t5*(exp(-(r5*r5)/0.014)*1.70);
+      f+=t5*(exp(-(r5*r5)/0.010)*1.65);
 
-      // 6. Upper-Left Star Halo & Right Swirl Eddy
-      vec2 c6=mix(vec2(0.88,0.38), vec2(0.22,0.23), nightMix);
-      vec2 d6=p-c6; d6.x*=asp;
+      vec2 d6=p-vec2(0.71,0.33); d6.x*=asp;
       float r6=length(d6)+0.001;
       vec2 t6=vec2(-d6.y, d6.x)/r6; t6.x/=asp;
-      f+=t6*(exp(-(r6*r6)/0.016)*1.65);
+      f+=t6*(exp(-(r6*r6)/0.009)*1.55);
 
-      return f;
+      // 6. Upper-Left Stars (0.10, 0.07) & (0.24, 0.24)
+      vec2 d7=p-vec2(0.24,0.24); d7.x*=asp;
+      float r7=length(d7)+0.001;
+      vec2 t7=vec2(-d7.y, d7.x)/r7; t7.x/=asp;
+      f+=t7*(exp(-(r7*r7)/0.008)*1.50);
+
+      // Protect the iconic dark cypress tree (x ~ 0.14..0.28, y > 0.18) so it sways gently instead of smearing
+      float cxMask=smoothstep(0.11,0.17,p.x)*(1.0-smoothstep(0.24,0.31,p.x))*smoothstep(0.16,0.34,p.y);
+      float skyFactor=1.0 - cxMask*0.86;
+      return f*skyFactor;
     }
 
-    // 2-Step Curved Runge-Kutta (RK2) Advection: brushstrokes bend smoothly along spirals & star halos!
-    vec2 advectRK2(vec2 uv, float amt, float asp, float nm){
-      vec2 k1=flowField(uv, asp, nm);
-      vec2 mid=clamp(uv - k1*(amt*0.5), 0.003, 0.997);
-      vec2 k2=flowField(mid, asp, nm);
-      return clamp(uv - k2*amt, 0.003, 0.997);
+    vec2 advectRK2(vec2 uv, float amt, float asp){
+      vec2 k1=flowField(uv, asp);
+      vec2 mid=clamp(uv - k1*(amt*0.5), 0.002, 0.998);
+      vec2 k2=flowField(mid, asp);
+      return clamp(uv - k2*amt, 0.002, 0.998);
     }
 
-    // Dual-phase continuous cinemagraph advection: zero loop jump, silky smooth forever
-    vec3 sampleFlow(sampler2D tex, vec2 uv, float t, float strength, float asp, float nm){
+    // Crisp micro-advection (low ghosting + subtle unsharp oil-paint clarity)
+    vec3 sampleCrisp(vec2 uv, float t, float strength, float asp){
       float p0=fract(t);
       float p1=fract(t+0.5);
-      float w=abs(2.0*p0-1.0);
-      vec2 uv0=advectRK2(uv, (p0-0.5)*strength, asp, nm);
-      vec2 uv1=advectRK2(uv, (p1-0.5)*strength, asp, nm);
-      return mix(texture2D(tex, uv0).rgb, texture2D(tex, uv1).rgb, w);
+      // Smoothstepped triangle blend stays sharpest across 80% of each cycle
+      float rawW=abs(2.0*p0-1.0);
+      float w=smoothstep(0.08, 0.92, rawW);
+      vec2 uv0=advectRK2(uv, (p0-0.5)*strength, asp);
+      vec2 uv1=advectRK2(uv, (p1-0.5)*strength, asp);
+      vec3 c=mix(texture2D(uTex, uv0).rgb, texture2D(uTex, uv1).rgb, w);
+
+      // Subtle impasto unsharp mask so Van Gogh's oil brushstrokes stay razor-sharp
+      vec2 px=1.0/uImgSize;
+      vec3 blur=(
+        texture2D(uTex, clamp(uv0+vec2(px.x,0.0),0.002,0.998)).rgb +
+        texture2D(uTex, clamp(uv0-vec2(px.x,0.0),0.002,0.998)).rgb +
+        texture2D(uTex, clamp(uv0+vec2(0.0,px.y),0.002,0.998)).rgb +
+        texture2D(uTex, clamp(uv0-vec2(0.0,px.y),0.002,0.998)).rgb
+      )*0.25;
+      c=clamp(c + (c - blur)*0.35, 0.0, 1.0);
+      return c;
     }
 
     void main(){
       float vpAsp=uRes.x/max(1.0,uRes.y);
-      vec2 uvD=coverUv(vUv, uDayAspect.x/uDayAspect.y, vpAsp);
-      vec2 uvN=coverUv(vUv, uNightAspect.x/uNightAspect.y, vpAsp);
+      float imgAsp=uImgSize.x/max(1.0,uImgSize.y);
+      vec2 uv=coverUv(vUv, imgAsp, vpAsp);
 
-      float speed=0.28 + uBeat*0.10;
-      float tFlow=uTime*speed;
-      float strength=0.115 + uBeat*0.024;
+      float speed=0.25 + uBeat*0.08;
+      float strength=0.048 + uBeat*0.012;
+      vec3 col=sampleCrisp(uv, uTime*speed, strength, vpAsp);
 
-      vec3 colD=sampleFlow(uDay, uvD, tFlow, strength, vpAsp, 0.0);
-      vec3 colN=sampleFlow(uNightTex, uvN, tFlow, strength*1.08, vpAsp, 1.0);
-      vec3 col=mix(colD, colN, uNight);
-
-      // Visual LED Luminous Pulse on bright golden/white impasto brushstrokes
+      // Warm Visual LED twinkle strictly on Van Gogh's golden stars, crescent moon & bright wind highlights
+      float warmMask=smoothstep(0.14, 0.45, col.r + col.g*0.6 - col.b*1.25);
       float luma=dot(col, vec3(0.299,0.587,0.114));
-      float wave=0.5+0.5*sin(vUv.x*8.5 - uTime*2.1 + vUv.y*3.2);
-      float ledGlow=smoothstep(0.54, 0.94, luma)*(0.10 + 0.14*wave + uBeat*0.18);
-      vec3 glowTint=mix(vec3(1.0,0.96,0.82), vec3(1.0,0.88,0.48), uNight);
-      col+=glowTint*ledGlow;
+      float twinkle=0.5+0.5*sin(uTime*2.4 + uv.x*14.0 - uv.y*9.0);
+      float starGlow=warmMask*smoothstep(0.45, 0.85, luma)*(0.12 + 0.16*twinkle + uBeat*0.20);
+      col+=vec3(1.0, 0.86, 0.42)*starGlow;
 
-      // Subtle vivid LED saturation boost
-      float gray=dot(col, vec3(0.299,0.587,0.114));
-      col=mix(vec3(gray), col, mix(1.08, 1.18, uNight));
+      // Rich museum oil-paint contrast & deep cobalt saturation
+      col=pow(clamp(col, 0.0, 1.0), vec3(1.02));
+      float g=dot(col, vec3(0.299,0.587,0.114));
+      col=mix(vec3(g), col, 1.14);
 
       gl_FragColor=vec4(col, 1.0);
     }`;
@@ -1844,74 +1834,58 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
   gl.enableVertexAttribArray(aPos);
   gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
 
-  const uDay=gl.getUniformLocation(prog,"uDay");
-  const uNightTex=gl.getUniformLocation(prog,"uNightTex");
+  const uTex=gl.getUniformLocation(prog,"uTex");
   const uTime=gl.getUniformLocation(prog,"uTime");
-  const uNight=gl.getUniformLocation(prog,"uNight");
   const uBeat=gl.getUniformLocation(prog,"uBeat");
   const uRes=gl.getUniformLocation(prog,"uRes");
-  const uDayAspect=gl.getUniformLocation(prog,"uDayAspect");
-  const uNightAspect=gl.getUniformLocation(prog,"uNightAspect");
+  const uImgSize=gl.getUniformLocation(prog,"uImgSize");
 
-  let readyCount=0,dayW=1440,dayH=810,nightW=1440,nightH=690;
-  function loadTex(url,unit,onDim){
-    const tex=gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0+unit);
+  let ready=false,imgW=1600,imgH=886;
+  const tex=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.uniform1i(uTex,0);
+
+  const img=new Image();
+  img.crossOrigin="anonymous";
+  img.onload=()=>{
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([18,54,120,255]));
-    const img=new Image();
-    img.crossOrigin="anonymous";
-    img.onload=()=>{
-      gl.activeTexture(gl.TEXTURE0+unit);
-      gl.bindTexture(gl.TEXTURE_2D,tex);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
-      onDim(img.naturalWidth||1440,img.naturalHeight||810);
-      readyCount++;
-      if(readyCount>=2&&skyEl)skyEl.classList.add("vg-webgl-on");
-      start();
-    };
-    img.src=url;
-    return tex;
-  }
-  loadTex("assets/sky_starry_day.webp",0,(w,h)=>{dayW=w;dayH=h});
-  loadTex("assets/sky_starry_night.webp",1,(w,h)=>{nightW=w;nightH=h});
-  gl.uniform1i(uDay,0);
-  gl.uniform1i(uNightTex,1);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    imgW=img.naturalWidth||1600;imgH=img.naturalHeight||886;
+    ready=true;
+    if(skyEl)skyEl.classList.add("vg-webgl-on");
+    start();
+  };
+  img.src="assets/sky_starry_night.webp?v=2";
 
-  let W=0,H=0,raf=0,visible=true,running=!document.hidden;
-  let nightMix=document.documentElement.dataset.theme==="dark"?1:0;
+  let raf=0,visible=true,running=!document.hidden;
+  function isDark(){return document.documentElement.dataset.theme==="dark"}
 
   function resize(){
-    const dpr=Math.min(devicePixelRatio||1,1.5);
-    W=heroEl.clientWidth||innerWidth;
-    H=heroEl.clientHeight||680;
-    cv.width=Math.round(W*dpr);
-    cv.height=Math.round(H*dpr);
+    const dpr=Math.min(devicePixelRatio||1,1.6);
+    const w=heroEl.clientWidth||innerWidth,h=heroEl.clientHeight||680;
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
     gl.viewport(0,0,cv.width,cv.height);
   }
 
   function frame(ts){
-    if(!running||!visible){raf=0;return}
-    const targetNight=document.documentElement.dataset.theme==="dark"?1:0;
-    nightMix+=(targetNight-nightMix)*.06;
+    if(!running||!visible||!ready||!isDark()){raf=0;return}
     const beat=typeof beatEnergy==="number"&&bgmActive?beatEnergy:0;
-
     gl.uniform1f(uTime,ts*.001);
-    gl.uniform1f(uNight,nightMix);
     gl.uniform1f(uBeat,beat);
     gl.uniform2f(uRes,cv.width,cv.height);
-    gl.uniform2f(uDayAspect,dayW,dayH);
-    gl.uniform2f(uNightAspect,nightW,nightH);
+    gl.uniform2f(uImgSize,imgW,imgH);
     gl.drawArrays(gl.TRIANGLES,0,6);
-
     raf=requestAnimationFrame(frame);
   }
 
-  function start(){if(!raf&&running&&visible&&readyCount>=1)raf=requestAnimationFrame(frame)}
+  function start(){if(!raf&&running&&visible&&ready&&isDark())raf=requestAnimationFrame(frame)}
+  new MutationObserver(()=>start()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()},{threshold:0}).observe(heroEl);
   document.addEventListener("visibilitychange",()=>{running=!document.hidden;if(running)start()});
   addEventListener("resize",resize,{passive:true});
