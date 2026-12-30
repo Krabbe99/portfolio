@@ -14,7 +14,7 @@
   const ctx = cv.getContext("2d");
   if (!ctx) return;
 
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = { matches: false, addEventListener() {} };
   let W = 0, H = 0, dpr = 1, raf = 0, visible = true, running = !document.hidden;
   let nightMix = document.documentElement.dataset.theme === "dark" ? 1 : 0;
 
@@ -61,9 +61,9 @@
   // Multi-layer volumetric cumulus & cirrus clouds
   const clouds = [];
   const cloudLayers = [
-    { count: 5, yMin: 0.06, yMax: 0.24, scMin: 0.65, scMax: 1.05, spd: 0.0024, depth: 0.28, puffs: 7 }, // High wispy
-    { count: 6, yMin: 0.14, yMax: 0.42, scMin: 0.90, scMax: 1.45, spd: 0.0046, depth: 0.62, puffs: 9 }, // Mid cumulus
-    { count: 4, yMin: 0.26, yMax: 0.56, scMin: 1.15, scMax: 1.75, spd: 0.0072, depth: 0.95, puffs: 10 } // Near lush
+    { count: 5, yMin: 0.06, yMax: 0.24, scMin: 0.65, scMax: 1.05, spd: 0.0058, depth: 0.28, puffs: 7 }, // High wispy
+    { count: 6, yMin: 0.14, yMax: 0.42, scMin: 0.90, scMax: 1.45, spd: 0.0112, depth: 0.62, puffs: 9 }, // Mid cumulus
+    { count: 4, yMin: 0.26, yMax: 0.56, scMin: 1.15, scMax: 1.75, spd: 0.0175, depth: 0.95, puffs: 10 } // Near lush
   ];
   for (const L of cloudLayers) {
     for (let i = 0; i < L.count; i++) {
@@ -187,7 +187,7 @@
   function drawCloud(c, t, pal, bodyX, bodyY, nm) {
     const cx = (((c.x + t * c.spd) % 1.32) + 1.32) % 1.32 - 0.16;
     const px = cx * W;
-    const py = c.y * H;
+    const py = c.y * H + Math.sin(t * 0.42 + c.x * 7.5) * (2.5 + c.depth * 2.5);
     const sc = c.scale * (W < 720 ? 0.68 : 1.0);
 
     const dx = bodyX - px;

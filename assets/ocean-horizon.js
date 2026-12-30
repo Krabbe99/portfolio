@@ -6,7 +6,7 @@
   const ctx = cv.getContext("2d");
   if (!ctx) return;
 
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = { matches: false, addEventListener() {} };
   let W = 0, H = 0, dpr = 1, raf = 0, visible = true, running = !document.hidden;
   let nightMix = document.documentElement.dataset.theme === "dark" ? 1 : 0;
 
@@ -25,7 +25,7 @@
         z,
         persp,
         len: (0.018 + persp * 0.095) * (0.65 + rnd() * 0.75),
-        spd: (0.005 + persp * 0.022) * (rnd() < 0.18 ? -0.6 : 1),
+        spd: (0.012 + persp * 0.038) * (rnd() < 0.18 ? -0.65 : 1),
         ph: rnd() * Math.PI * 2,
         amp: 0.45 + rnd() * 0.55
       });
@@ -117,7 +117,8 @@
     ctx.lineCap = "round";
     for (let i = 0; i < wavelets.length; i++) {
       const wv = wavelets[i];
-      const y = hy + 2 + wv.persp * (seaH - 4);
+      const swell = Math.sin(t * (1.85 + wv.z * 1.2) + wv.ph + wv.u * 6.0) * (0.5 + wv.persp * 1.7);
+      const y = hy + 2 + wv.persp * (seaH - 4) + swell;
       const u = ((wv.u + t * wv.spd) % 1 + 1) % 1;
       const x = u * (W + 160) - 80;
       const halfL = wv.len * W * 0.5;
