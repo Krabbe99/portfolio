@@ -2046,9 +2046,8 @@ watchRv();
   }
 
   function baseOrigin(){
-    const r=wrap.getBoundingClientRect();
-    const w=r.width||btn.offsetWidth||122,h=r.height||btn.offsetHeight||124;
-    return {w,h,baseLeft:r.left-(dxVal+axVal),baseTop:r.top-(dyVal+ayVal)};
+    const w=wrap.offsetWidth||btn.offsetWidth||114,h=wrap.offsetHeight||btn.offsetHeight||116;
+    return {w,h,baseLeft:wrap.offsetLeft,baseTop:wrap.offsetTop};
   }
 
   function clampDrag(nx,ny){
@@ -2068,7 +2067,7 @@ watchRv();
     wrap.classList.toggle("mc-drifting",mode==="swim"&&activity==="drift"&&!dragging&&!hasCustomPos);
     if(mode==="sub"){
       // Automatically return smoothly to right-side submarine cruising lane when diving deeper
-      axVal=16;
+      axVal=hasCustomPos?0:16;
       if(!hasCustomPos){dxVal=0;dyVal=0}
     }
     if(animate){
@@ -2199,10 +2198,19 @@ watchRv();
     const ox=e.clientX-sx,oy=e.clientY-sy;
     if(!movedDrag&&Math.hypot(ox,oy)>5){
       movedDrag=true;dragging=true;hasCustomPos=true;
-      // Switch to lifebuoy when manually dragged in ocean surface mode
-      if(mode==="swim"&&activity!=="drift")setActivity("drift",false);
+      // Fold current visual island/drift offset cleanly into dx/dy with zero jump
+      const vr=wrap.getBoundingClientRect();
+      const {baseLeft,baseTop}=baseOrigin();
+      startDx=vr.left-baseLeft;
+      startDy=vr.top-baseTop;
+      dxVal=startDx;dyVal=startDy;axVal=0;ayVal=0;
+      if(mode==="swim"&&activity!=="drift"){
+        activity="drift";
+        ACTS.forEach(a=>wrap.classList.toggle("act-"+a,a==="drift"));
+      }
       wrap.classList.add("dragging");
       wrap.classList.remove("say","mc-drifting");
+      applyPos();
       wake();
     }
     if(dragging){
@@ -2222,7 +2230,7 @@ watchRv();
       wrap.classList.remove("dragging");
       wrap.classList.add("dragged");
       wrap.style.setProperty("--tilt","0deg");
-      try{localStorage.setItem("quan_mascot_pos_v2",JSON.stringify({dx:dxVal,dy:dyVal}))}catch(_){}
+      try{localStorage.setItem("quan_mascot_pos_v3",JSON.stringify({dx:dxVal,dy:dyVal}))}catch(_){}
       say("Đã lưu vị trí này! Tải lại trang mình vẫn đứng đúng đây (bấm ↺ để về tự động) 🦀",3200);
     }
   }
@@ -2231,7 +2239,7 @@ watchRv();
 
   function resetPosition(){
     hasCustomPos=false;dxVal=0;dyVal=0;axVal=0;ayVal=0;
-    try{localStorage.removeItem("quan_mascot_pos_v2")}catch(_){}
+    try{localStorage.removeItem("quan_mascot_pos_v3")}catch(_){}
     wrap.classList.remove("dragged");
     setActivity(activity,false);
     syncDive();applyPos();wake();
@@ -2243,7 +2251,7 @@ watchRv();
 
   /* Restore saved custom drag position if user previously placed mascot */
   try{
-    const saved=JSON.parse(localStorage.getItem("quan_mascot_pos_v2")||"null");
+    const saved=JSON.parse(localStorage.getItem("quan_mascot_pos_v3")||"null");
     if(saved&&typeof saved.dx==="number"&&typeof saved.dy==="number"&&innerWidth>=1180){
       hasCustomPos=true;ayVal=0;
       [dxVal,dyVal]=clampDrag(saved.dx,saved.dy);
