@@ -467,12 +467,12 @@ button.more:hover::after{transform:translateX(4px)}
 /* Lifebuoy: active swimming when moving vs. feet-propped chill pose when sleeping */
 .mc-buoy-swim-arms,.mc-swim-splash{opacity:1;transition:opacity .32s ease}
 .mc-buoy-chill-legs{opacity:0;transform:translateY(8px) scale(.92);transform-origin:92px 152px;transition:opacity .36s ease,transform .42s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.mascot.mode-swim.act-drift:not(.mc-sleep):not(.dragging) #mcChar{animation:mcSwimRoll 1.7s ease-in-out infinite}
-@keyframes mcSwimRoll{0%,100%{transform:translateY(0) rotate(-2.4deg)}50%{transform:translateY(-2.5px) rotate(2.4deg)}}
-.mascot.mode-swim.act-drift:not(.mc-sleep) .mc-arm-l{transform-origin:56px 144px;animation:mcPaddleL 1.15s ease-in-out infinite}
-.mascot.mode-swim.act-drift:not(.mc-sleep) .mc-arm-r{transform-origin:128px 144px;animation:mcPaddleR 1.15s ease-in-out infinite}
-@keyframes mcPaddleL{0%,100%{transform:rotate(-8deg) translate(0,0)}50%{transform:rotate(22deg) translate(-5px,4px)}}
-@keyframes mcPaddleR{0%,100%{transform:rotate(22deg) translate(5px,4px)}50%{transform:rotate(-8deg) translate(0,0)}}
+.mascot.mode-swim.act-drift:not(.mc-sleep):not(.dragging) #mcRig{animation:mcSwimRoll 1.8s ease-in-out infinite}
+@keyframes mcSwimRoll{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2.5px) rotate(2deg)}}
+.mascot.mode-swim.act-drift:not(.mc-sleep) .mc-arm-l{transform-origin:62px 141px;animation:mcPaddleL 1.15s ease-in-out infinite}
+.mascot.mode-swim.act-drift:not(.mc-sleep) .mc-arm-r{transform-origin:122px 141px;animation:mcPaddleR 1.15s ease-in-out infinite}
+@keyframes mcPaddleL{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes mcPaddleR{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-8deg)}}
 .mascot.mode-swim.act-drift:not(.mc-sleep) .mc-sw-drop1{animation:mcSwimDrop 1.15s ease-out infinite}
 .mascot.mode-swim.act-drift:not(.mc-sleep) .mc-sw-drop2{animation:mcSwimDrop 1.15s ease-out .58s infinite}
 @keyframes mcSwimDrop{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:.95}100%{opacity:0;transform:translate(0,-10px) scale(1.15)}}
@@ -1314,12 +1314,14 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <!-- Active swimming arms & splashing droplets when moving on lifebuoy -->
 <g class="mc-buoy-swim-arms">
 <g class="mc-arm-l">
-<path d="M56 140 C44 143, 35 151, 31 159 L39 162 C44 155, 51 150, 61 148 Z" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7" stroke-linejoin="round"/>
-<ellipse cx="33" cy="160" rx="6.4" ry="4.4" transform="rotate(-24 33 160)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.6"/>
+<path d="M65 137 C52 138, 40 147, 34 157 L42 160 C48 152, 56 146, 67 145 Z" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M66 135.5 C61 136, 56 138, 53 141 L57 147.5 C60 145.5, 64 144.5, 68 144.5 Z" fill="url(#mcShirtG)" stroke="#142234" stroke-width="1.6" stroke-linejoin="round"/>
+<ellipse cx="36" cy="158.5" rx="6.2" ry="4.3" transform="rotate(-24 36 158.5)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.6"/>
 </g>
 <g class="mc-arm-r">
-<path d="M128 140 C140 143, 149 151, 153 159 L145 162 C140 155, 133 150, 123 148 Z" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7" stroke-linejoin="round"/>
-<ellipse cx="151" cy="160" rx="6.4" ry="4.4" transform="rotate(24 151 160)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.6"/>
+<path d="M119 137 C132 138, 144 147, 150 157 L142 160 C136 152, 128 146, 117 145 Z" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M118 135.5 C123 136, 128 138, 131 141 L127 147.5 C124 145.5, 120 144.5, 116 144.5 Z" fill="url(#mcShirtG)" stroke="#142234" stroke-width="1.6" stroke-linejoin="round"/>
+<ellipse cx="148" cy="158.5" rx="6.2" ry="4.3" transform="rotate(24 148 158.5)" fill="url(#mcSkinG)" stroke="#1a2638" stroke-width="1.6"/>
 </g>
 </g>
 <g class="mc-swim-splash">
