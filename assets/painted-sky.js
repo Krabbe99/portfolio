@@ -33,41 +33,39 @@
       return vec2((uv.x-0.5)*s.x+0.5, uv.y*s.y);
     }
 
-    // Work in image space so the same painted strokes move on a phone and desktop.
-    vec2 curl(vec2 uv, vec2 center, float aspect, float radius, float time, float direction) {
-      vec2 offset = (uv - center) * vec2(aspect, 1.0);
-      float r = length(offset) / radius;
-      if (r >= 1.0) return uv;
-      float envelope = 1.0 - smoothstep(0.30, 1.0, r);
-      vec2 unitOffset = offset / max(length(offset), 0.0001);
-      float phase = time * direction - r * 2.8;
-      float crest = dot(unitOffset, vec2(cos(phase), sin(phase)));
-      float angle = direction * envelope * (0.48 * crest + 0.16 * sin(phase - r));
-      float c = cos(angle), s = sin(angle);
-      vec2 warped = vec2(c*offset.x - s*offset.y, s*offset.x + c*offset.y);
-      return center + warped / vec2(aspect, 1.0);
+    // Sample upstream on a closed circular path. A periodic spiral offset gives
+    // the rings different phases without accumulating shear over long sessions.
+    vec3 flowingPaint(sampler2D paint, vec2 uv, float aspect, vec2 center,
+                      float radius, float phase, vec3 base) {
+      vec2 metric = vec2(aspect, 1.0);
+      vec2 offset = (uv-center)*metric;
+      float r = length(offset)/radius;
+      if (r >= 1.0) return base;
+      float angle = phase + 0.20*(sin(phase-r*3.0)+sin(r*3.0));
+      float c=cos(angle), s=sin(angle);
+      vec2 upstream=vec2(c*offset.x+s*offset.y, -s*offset.x+c*offset.y);
+      vec3 moving=texture2D(paint,center+upstream/metric).rgb;
+      return mix(base,moving,1.0-smoothstep(0.58,1.0,r));
+    }
+
+    vec3 paintedSky(sampler2D paint, vec2 size, float vpAspect, vec2 largeCenter,
+                    vec2 smallCenter, vec2 radii) {
+      float aspect=size.x/size.y;
+      vec2 uv=coverUv(vUv,aspect,vpAspect);
+      vec3 color=texture2D(paint,uv).rgb;
+      color=flowingPaint(paint,uv,aspect,largeCenter,radii.x,uTime*0.29,color);
+      return flowingPaint(paint,uv,aspect,smallCenter,radii.y,-uTime*0.36,color);
     }
 
     void main(){
       float vpAsp=uRes.x/max(1.0,uRes.y);
-      float time=uTime*0.94;
       vec3 col=vec3(0.0);
-      if(uNight<0.995){
-        float aspect=uDaySize.x/uDaySize.y;
-        vec2 uv=coverUv(vUv,aspect,vpAsp);
-        uv=curl(uv,vec2(0.473,0.416),aspect,0.275,time,1.0);
-        uv=curl(uv,vec2(0.687,0.587),aspect,0.150,time+1.1,-1.0);
-        col=texture2D(uDayTex,uv).rgb;
-      }
+      if(uNight<0.995)
+        col=paintedSky(uDayTex,uDaySize,vpAsp,vec2(0.473,0.416),vec2(0.687,0.587),vec2(0.275,0.150));
       if(uNight>0.005){
-        float aspect=uNightSize.x/uNightSize.y;
-        vec2 uv=coverUv(vUv,aspect,vpAsp);
-        uv=curl(uv,vec2(0.484,0.500),aspect,0.328,time,1.0);
-        uv=curl(uv,vec2(0.681,0.690),aspect,0.163,time+1.1,-1.0);
-        vec3 night=texture2D(uNightTex,uv).rgb;
+        vec3 night=paintedSky(uNightTex,uNightSize,vpAsp,vec2(0.484,0.500),vec2(0.681,0.690),vec2(0.328,0.163));
         col=uNight>=0.995?night:mix(col,night,uNight);
       }
-
       // Warm Visual LED twinkle on golden stars, crescent orb & creamy wind highlights
       float luma=dot(col, vec3(0.299,0.587,0.114));
       float twinkle=0.5+0.5*sin(uTime*2.4 + vUv.x*14.0 - vUv.y*9.0);

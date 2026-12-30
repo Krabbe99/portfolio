@@ -22,3 +22,32 @@
   .hero-horizon { height:110px; }
 }
 @media(max-width:375px) { .nav .wrap { padding-inline:12px; } }
+
+/* A single-line editorial title, with enough leading for Vietnamese accents. */
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5.1vw, 4.55rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.16;
+  color: #20212b;
+  margin-bottom: .22em;
+}
+:root[data-theme="dark"] .hero h1 { color: #fff2d7; }
+@media(max-width:720px) { .hero h1 { font-size: clamp(1.95rem, 8.6vw, 3.8rem); } }
+
+/* Section edges share the same underlying water column. */
+main section { border-top: 0; }
+:root[data-theme] :is(#about, #skills) { background: transparent; }
+:is(#about, #exp, #skills, #contact) {
+  --ink:#edf6ff;
+  --mute:#c2d6e4;
+  --panel:#102d42;
+  --line:#456173;
+  --bg:#10293a;
+  --acc:#8be5ef;
+  --accink:#092631;
+  color:var(--ink);
+}
+#contact, footer { --sand-top:#122a38; --sand-deep:#081521; }
+footer { color:#b8c9d4; }

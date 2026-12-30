@@ -782,7 +782,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 
 </style>
 <link rel="stylesheet" href="assets/painted-sky.css">
-<link rel="stylesheet" href="assets/portfolio-layout.css">
+<link rel="stylesheet" href="assets/portfolio-layout.css?v=dive-3">
 </head>
 <body>
 <div class="page-led-stage" aria-hidden="true"><canvas id="oceanCanvas" class="page-led"></canvas></div>
@@ -1303,7 +1303,7 @@ const $=id=>document.getElementById(id);
 const full=D.name.join(" ");
 document.title="Portfolio – "+full;
 $("logo").innerHTML=`<span class="crab" aria-hidden="true">🦀</span> ${D.nick}.`; $("avail").textContent=D.avail;
-$("name").innerHTML=D.name[0]+"<span>"+D.name[1]+"</span>";
+$("name").textContent=D.name.join(" ");
 $("role").textContent=D.role; $("lead").textContent=D.lead;
 $("avatar").innerHTML=`<div class="id-rig" id="idRig"><div class="id-lanyard" aria-hidden="true"></div><div class="id-clip" aria-hidden="true"></div><div class="id-card" role="button" tabindex="0" aria-label="Thẻ nhân viên Trương Anh Quân — bấm để lắc thẻ"><div class="id-slot" aria-hidden="true"></div><div class="id-top"><span class="id-brand">🦀 QUÂN CUA.</span><span class="id-pass"><i></i>MEDIA PASS</span></div><div class="id-pic"><img src="${PHOTO}" alt="Ảnh chân dung Trương Anh Quân"></div><div class="id-meta"><div><div class="id-nm">${full}</div><div class="id-rl">Media Designer · Quay dựng</div></div><div class="id-code" aria-hidden="true"><svg viewBox="0 0 60 18" width="54" height="16" fill="currentColor"><rect x="0" y="0" width="2" height="18"/><rect x="4" y="0" width="1" height="18"/><rect x="7" y="0" width="3" height="18"/><rect x="12" y="0" width="1" height="18"/><rect x="15" y="0" width="2" height="18"/><rect x="20" y="0" width="3" height="18"/><rect x="25" y="0" width="1" height="18"/><rect x="28" y="0" width="2" height="18"/><rect x="33" y="0" width="1" height="18"/><rect x="36" y="0" width="3" height="18"/><rect x="41" y="0" width="2" height="18"/><rect x="45" y="0" width="1" height="18"/><rect x="48" y="0" width="3" height="18"/><rect x="53" y="0" width="1" height="18"/><rect x="56" y="0" width="4" height="18"/></svg><span>ID · TAQ-99</span></div></div><div class="id-glare" aria-hidden="true"></div></div></div>`;
 const idRig=$("idRig");
@@ -2098,20 +2098,28 @@ watchRv();
   const rayDark=makeBeamSprite(118,240,255);
   const rayLight=makeBeamSprite(255,255,255);
 
-  // 5 Scientific Ocean Depth Stops: Sunlight -> Reef Drop-off -> Twilight -> Midnight -> Abyssal Hang Cua
-  const darkTop=[[14,78,108],[7,42,68],[3,18,36],[2,8,18],[1,4,10]];
-  const darkBot=[[9,54,82],[4,26,48],[2,11,24],[1,4,11],[1,3,7]];
-  const lightTop=[[194,234,248],[166,217,238],[140,196,222],[118,174,205],[106,160,194]];
-  const lightBot=[[170,222,242],[144,202,228],[120,179,210],[104,160,194],[94,148,182]];
-  function sampleRGBArr(stops,d){
-    const s=Math.max(0,Math.min(1,d))*(stops.length-1);
-    const i=Math.min(stops.length-2,Math.floor(s)),f=s-i;
-    const a=stops[i],b=stops[i+1];
-    return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];
-  }
-  function mixRGB(lStops,dStops,d,m){
-    const l=sampleRGBArr(lStops,d),dk=sampleRGBArr(dStops,d);
-    return `rgb(${Math.round(l[0]+(dk[0]-l[0])*m)},${Math.round(l[1]+(dk[1]-l[1])*m)},${Math.round(l[2]+(dk[2]-l[2])*m)})`;
+  // Depth is compressed for the scroll journey. Optical boundaries follow
+  // NOAA Ocean Service: sunlight to ~200 m, twilight to ~1,000 m.
+  const depthPower=1.55, floorMeters=4000;
+  const oceanStops=[
+    [0,[194,234,248],[14,78,108]],
+    [50,[132,203,224],[12,64,91]],
+    [200,[53,120,151],[8,42,65]],
+    [500,[24,71,103],[5,25,43]],
+    [1000,[12,35,55],[4,14,25]],
+    [4000,[5,13,22],[2,6,13]]
+  ];
+  function waterColor(meters,themeMix){
+    let i=1;
+    while(i<oceanStops.length-1 && meters>oceanStops[i][0])i++;
+    const a=oceanStops[i-1],b=oceanStops[i];
+    const f=Math.max(0,Math.min(1,(meters-a[0])/(b[0]-a[0])));
+    const channels=a[1].map((day,k)=>{
+      const light=day+(b[1][k]-day)*f;
+      const night=a[2][k]+(b[2][k]-a[2][k])*f;
+      return Math.round(light+(night-light)*themeMix);
+    });
+    return "rgb("+channels.join(",")+")";
   }
   function zoneVis(depth,dMin,dMax){
     if(depth<dMin-.1||depth>dMax+.1)return 0;
@@ -2450,13 +2458,11 @@ watchRv();
     dgEl.classList.toggle("show",show);
     if(!show)return;
     // Map scroll depth to realistic scientific ocean depth (0m -> 4,000m)
-    const meters=waterTop>40?0:Math.round(Math.pow(depth,1.55)*4000/10)*10;
+    const meters=waterTop>40?0:Math.round(Math.pow(depth,depthPower)*floorMeters/10)*10;
     const zone=waterTop>40?"Mặt biển"
-      :meters<200?"Mặt Trời"
-      :meters<600?"Rạn sâu"
-      :meters<1500?"Chạng vạng"
-      :meters<3500?"Bóng đêm"
-      :"Hang Cua";
+      :meters<200?"Tầng sáng"
+      :meters<1000?"Chạng vạng"
+      :meters<4000?"Vùng tối":"Hang Cua";
     const key=meters+"|"+zone;
     if(key===lastDg)return;
     lastDg=key;
@@ -2489,24 +2495,25 @@ watchRv();
     if(Math.abs(targetDark-darkMix)<.002)darkMix=targetDark;
     updateDepthGauge(depth,waterTop);
 
-    // 1. 5-Zone Depth-Reactive Ocean Backdrop (exact .w-front match at waterTop, smooth Day/Night lerp)
-    const topCol=mixRGB(lightTop,darkTop,depth,darkMix);
-    const botCol=mixRGB(lightBot,darkBot,depth,darkMix);
-    ctx.fillStyle=topCol;
-    ctx.fillRect(0,0,W,Math.ceil(waterTop));
+    // Anchor color to the document so both sides of a section boundary
+    // share the same water color, including after a project filter changes.
+    const surface=scrollY+(heroRect?heroRect.bottom:0);
+    const column=Math.max(1,document.documentElement.scrollHeight-surface);
+    const metersAt=y=>floorMeters*Math.pow(Math.max(0,Math.min(1,(scrollY+y-surface)/column)),depthPower);
     const bg=ctx.createLinearGradient(0,waterTop,0,Math.max(waterTop+1,H));
-    bg.addColorStop(0,topCol);
-    bg.addColorStop(1,botCol);
+    for(let i=0;i<=12;i++){
+      const f=i/12;
+      bg.addColorStop(f,waterColor(metersAt(waterTop+(H-waterTop)*f),darkMix));
+    }
     ctx.fillStyle=bg;
-    ctx.fillRect(0,Math.floor(waterTop),W,H-Math.floor(waterTop)+2);
-
+    ctx.fillRect(0,0,W,H);
     ctx.save();
     ctx.beginPath();
     ctx.rect(0,waterTop,W,Math.max(0,H-waterTop));
     ctx.clip();
 
     // 2. Sunlight Zone Caustic Rays (fade out cleanly by ~350m, just like real ocean physics)
-    const rayVis=Math.max(0,1-depth*2.2);
+    const rayVis=Math.exp(-metersAt(waterTop)*0.019)*(1-darkMix*.75);
     if(rayVis>.01){
       ctx.save();
       if(dark)ctx.globalCompositeOperation="screen";
@@ -2628,14 +2635,6 @@ watchRv();
       }
     }
 
-    // 10. Soft Reading-Calm Center Veil (keeps typography crisp & comfortable at every depth)
-    const veilVis=waterTop>0?0:Math.min(1,depth*2.4);
-    if(veilVis>.01){
-      const vg=ctx.createRadialGradient(W*.5,H*.48,base*.08,W*.5,H*.48,base*.62);
-      vg.addColorStop(0,dark?`rgba(2,8,16,${(.28*veilVis).toFixed(3)})`:`rgba(220,240,248,${(.28*veilVis).toFixed(3)})`);
-      vg.addColorStop(1,dark?"rgba(2,8,16,0)":"rgba(220,240,248,0)");
-      ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
-    }
     ctx.restore();
   }
 
@@ -2651,6 +2650,6 @@ watchRv();
   if(running)raf=requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/painted-sky.js?v=brush-2"></script>
+<script src="assets/painted-sky.js?v=flow-3"></script>
 </body>
 </html>
