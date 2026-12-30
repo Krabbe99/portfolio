@@ -33,28 +33,53 @@
       return vec2((uv.x-0.5)*s.x+0.5, uv.y*s.y);
     }
 
-    // Sample upstream on a closed circular path. A periodic spiral offset gives
-    // the rings different phases without accumulating shear over long sessions.
-    vec3 flowingPaint(sampler2D paint, vec2 uv, float aspect, vec2 center,
-                      float radius, float phase, vec3 base) {
-      vec2 metric = vec2(aspect, 1.0);
-      vec2 offset = (uv-center)*metric;
-      float r = length(offset)/radius;
-      if (r >= 1.0) return base;
-      float angle = phase + 0.20*(sin(phase-r*3.0)+sin(r*3.0));
-      float c=cos(angle), s=sin(angle);
-      vec2 upstream=vec2(c*offset.x+s*offset.y, -s*offset.x+c*offset.y);
-      vec3 moving=texture2D(paint,center+upstream/metric).rgb;
-      return mix(base,moving,1.0-smoothstep(0.58,1.0,r));
+    // All coordinates below are in painting-height units so the flow stays
+    // attached to the brushwork when the hero crops the image on mobile.
+    vec2 eddy(vec2 offset, float radius) {
+      vec2 d = offset / radius;
+      float r2 = dot(d,d);
+      return vec2(-d.y,d.x) / (1.0 + 2.8*r2*r2);
+    }
+
+    vec2 paintVelocity(vec2 p, float aspect, vec2 a, vec2 b, vec2 radii) {
+      float x = p.x/aspect;
+      vec2 join = mix(a,b,0.52);
+      // A broad S-shaped current passes between the counter-rotating eddies.
+      float phase = (x-join.x/aspect)*6.2;
+      float centerY = join.y-0.14*sin(phase);
+      float distanceY = (p.y-centerY)/0.28;
+      float ribbon = 1.0/(1.0+distanceY*distanceY);
+      vec2 tangent = normalize(vec2(1.0,-0.868*cos(phase)/aspect));
+      vec2 v = tangent*(0.009+0.030*ribbon);
+      v -= 0.100*eddy(p-a,radii.x);
+      v += 0.078*eddy(p-b,radii.y);
+      // Taper the displacement at the frame and painted landscape.
+      vec2 uv = vec2(x,p.y);
+      vec2 edge = min(uv,1.0-uv);
+      return v*smoothstep(0.0,0.045,min(edge.x,edge.y))*
+               (1.0-smoothstep(0.80,0.99,uv.y));
+    }
+
+    vec2 upstream(vec2 p, float age, float aspect, vec2 a, vec2 b, vec2 radii) {
+      vec2 mid = p-0.5*age*paintVelocity(p,aspect,a,b,radii);
+      return p-age*paintVelocity(mid,aspect,a,b,radii);
     }
 
     vec3 paintedSky(sampler2D paint, vec2 size, float vpAspect, vec2 largeCenter,
                     vec2 smallCenter, vec2 radii) {
       float aspect=size.x/size.y;
-      vec2 uv=coverUv(vUv,aspect,vpAspect);
-      vec3 color=texture2D(paint,uv).rgb;
-      color=flowingPaint(paint,uv,aspect,largeCenter,radii.x,uTime*0.29,color);
-      return flowingPaint(paint,uv,aspect,smallCenter,radii.y,-uTime*0.36,color);
+      vec2 metric=vec2(aspect,1.0);
+      vec2 p=coverUv(vUv,aspect,vpAspect)*metric;
+      vec2 a=largeCenter*metric, b=smallCenter*metric;
+      // Stagger two short advection passes. Each pass is invisible when its
+      // clock wraps; both sample the same continuous velocity field.
+      const float duration=2.4;
+      float first=fract(uTime/duration);
+      float second=fract(first+0.5);
+      vec2 u=upstream(p,(first-0.5)*duration,aspect,a,b,radii)/metric;
+      vec2 v=upstream(p,(second-0.5)*duration,aspect,a,b,radii)/metric;
+      float weight=smoothstep(0.0,1.0,1.0-abs(2.0*first-1.0));
+      return mix(texture2D(paint,v).rgb,texture2D(paint,u).rgb,weight);
     }
 
     void main(){
