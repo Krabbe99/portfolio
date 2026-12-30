@@ -12,23 +12,23 @@ const D = {
     ["03 · Đa nhiệm sản xuất","Video · Chụp ảnh · Thiết kế","Chủ động từ quay chụp, hậu kỳ video đến thiết kế ấn phẩm & ứng dụng AI để đảm bảo tiến độ bàn giao."]
   ],
   about: [
-    "Tôi là Anh Quân, người làm media với tư duy hình ảnh hiện đại. Với tôi, quay dựng không chỉ là bấm record, mà là kể một câu chuyện qua ống kính để chạm đến cảm xúc người xem.",
+    "Mình là Anh Quân, người làm media với tư duy hình ảnh hiện đại. Với mình, quay dựng không chỉ là bấm record, mà là kể một câu chuyện qua ống kính để chạm đến cảm xúc người xem.",
     "Ở video cơm gà cho Danny Dzuy, mình quay cận món ăn và dựng gọn nhịp thoại trong ba giây đầu. Video đạt 387,9 nghìn lượt xem tự nhiên.",
-    "Tôi theo học Truyền thông đa phương tiện tại Học viện Phụ nữ Việt Nam và chuyên sâu Thiết kế Truyền thông Đa phương tiện tại Arena Multimedia. Ngoài công việc, tôi thích chụp ảnh, làm video và khám phá các quán cà phê."
+    "Mình theo học Truyền thông đa phương tiện tại Học viện Phụ nữ Việt Nam và chuyên sâu Thiết kế Truyền thông Đa phương tiện tại Arena Multimedia. Ngoài công việc, mình thích chụp ảnh, làm video và khám phá các quán cà phê."
   ],
   skills: [
     {g:"Dựng phim & Hậu kỳ",items:[
-      {name:"Adobe Premiere Pro",task:"Dựng TVC",example:"TVC VS Racing",image:"assets/vsracing.webp"},
-      {name:"Adobe After Effects",task:"Hậu kỳ video thương mại",example:"TVC VS Racing",image:"assets/vsracing.webp"},
-      {name:"CapCut",task:"Dựng thoại cho video dọc",example:"Review cơm gà",image:"assets/danny_com.webp"}
+      {name:"Adobe Premiere Pro",score:9,task:"Dựng TVC",example:"TVC VS Racing",image:"assets/vsracing.webp"},
+      {name:"Adobe After Effects",score:7,task:"Hậu kỳ video thương mại",example:"TVC VS Racing",image:"assets/vsracing.webp"},
+      {name:"CapCut",score:9,task:"Dựng thoại cho video dọc",example:"Review cơm gà",image:"assets/danny_com.webp"}
     ]},
     {g:"Nhiếp ảnh & Thiết kế",items:[
-      {name:"Lightroom · Adobe Photoshop",task:"Chụp ảnh và retouch màu",example:"KATINAT 8/3",image:"assets/photo_katinat83_4.webp"},
-      {name:"Adobe Illustrator",task:"Nhận diện và khuôn hộp",example:"Board game HANOIPOLIAN",image:"assets/des_hanoipolian_1.webp"},
-      {name:"Adobe InDesign",task:"Dàn trang tạp chí",example:"VALORANT Esports Magazine",image:"assets/des_valorant_1.webp"}
+      {name:"Lightroom · Adobe Photoshop",score:8,task:"Chụp ảnh và retouch màu",example:"KATINAT 8/3",image:"assets/photo_katinat83_4.webp"},
+      {name:"Adobe Illustrator",score:9,task:"Nhận diện và khuôn hộp",example:"Board game HANOIPOLIAN",image:"assets/des_hanoipolian_1.webp"},
+      {name:"Adobe InDesign",score:8,task:"Dàn trang tạp chí",example:"VALORANT Esports Magazine",image:"assets/des_valorant_1.webp"}
     ]}
   ],
-  otherTools:["DaVinci Resolve · Chỉnh màu","Canva · Ấn phẩm social","Figma · Wireframe và prototype"],
+  otherTools:[{name:"DaVinci Resolve",task:"Chỉnh màu",score:7},{name:"Canva",task:"Ấn phẩm social",score:8},{name:"Figma",task:"Wireframe và prototype",score:8}],
   prod: ["Quay đa góc máy (Multi-cam)","Ánh sáng Studio & Tự nhiên","Góc máy cận cảnh F&B / Sản phẩm","Chụp ảnh thương mại & Lifestyle","Thu âm & Xử lý tiếng","Chỉnh màu Lightroom"],
   ai: ["ChatGPT","Gemini","Claude","Tạo phụ đề & lồng tiếng AI","Viết kịch bản / ý tưởng","Tạo ảnh và video minh họa"],
   cats: ["Nổi bật","Video","Chụp ảnh","Thiết kế"],
@@ -56,8 +56,8 @@ const D = {
     ]
   },
   projects: [
-    {"t": "Review Cơm Gà – Kênh Danny Dzuy", "c": "Quay & dựng", "co": "Freelance", "sub": "Danny Dzuy", "role": "Quay chính & Dựng hậu kỳ", "tools": "CapCut", "d": "Quân phụ trách quay chính và dựng hậu kỳ. Video mở bằng cảnh Danny xé thịt gà rồi chuyển sang phần nhận xét trước máy quay. Video đạt 387,9 nghìn lượt xem tự nhiên trên kênh TikTok Danny Dzuy.", "stat": "387.9K view", "tags": ["Viral 387.9K", "Ẩm thực", "TikTok"], "img": "assets/danny_com.webp", "vid": "1by2M5Z6kGVvGSaHGqQTtn_UHOEMYpLC-", "g": ["#b5179e", "#f72585"], "feat": 1},
-    {"t": "TVC VS Racing", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "VS Racing & VS Pickleball", "role": "Dựng hậu kỳ & Chỉnh màu", "tools": "Premiere Pro · After Effects", "d": "TVC đường đua go-kart VS Racing. Từ cận cảnh tay đua và mũ bảo hiểm, đoạn dựng chuyển sang góc nhìn sát vô-lăng rồi mở ra toàn cảnh đường đua. Quân phụ trách dựng hậu kỳ và chỉnh màu.", "tags": ["TVC", "Thương mại", "Thể thao"], "feat": 1, "url": "https://www.facebook.com/share/v/1FebZ1HMDu/", "img": "assets/vsracing.webp", "pos": "center", "vid": "1m3Fk-m1hlQyyI6KewGJeuPRbkQzus3OS", "g": ["#d6246e", "#ff6fa5"]},
+    {"t": "Review Cơm Gà – Kênh Danny Dzuy", "c": "Quay & dựng", "co": "Freelance", "sub": "Danny Dzuy", "role": "Quay chính & Dựng hậu kỳ", "tools": "CapCut", "d": "Mình phụ trách quay chính và dựng hậu kỳ. Video mở bằng cảnh Danny xé thịt gà rồi chuyển sang phần nhận xét trước máy quay. Video đạt 387,9 nghìn lượt xem tự nhiên trên kênh TikTok Danny Dzuy.", "stat": "387.9K view", "tags": ["Viral 387.9K", "Ẩm thực", "TikTok"], "img": "assets/danny_com.webp", "vid": "1by2M5Z6kGVvGSaHGqQTtn_UHOEMYpLC-", "g": ["#b5179e", "#f72585"], "feat": 1},
+    {"t": "TVC VS Racing", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "VS Racing & VS Pickleball", "role": "Dựng hậu kỳ & Chỉnh màu", "tools": "Premiere Pro · After Effects", "d": "TVC đường đua go-kart VS Racing. Từ cận cảnh tay đua và mũ bảo hiểm, đoạn dựng chuyển sang góc nhìn sát vô-lăng rồi mở ra toàn cảnh đường đua. Mình phụ trách dựng hậu kỳ và chỉnh màu.", "tags": ["TVC", "Thương mại", "Thể thao"], "feat": 1, "url": "https://www.facebook.com/share/v/1FebZ1HMDu/", "img": "assets/vsracing.webp", "pos": "center", "vid": "1m3Fk-m1hlQyyI6KewGJeuPRbkQzus3OS", "g": ["#d6246e", "#ff6fa5"]},
     {"t": "Brushie – 365 Days of Love", "c": "Dựng video", "co": "Long Khoa Học & Xin Chào Việt Nam", "sub": "Booking Long Khoa Học", "role": "Dựng hậu kỳ", "tools": "Premiere Pro", "d": "Dựng hậu kỳ video booking hộp quà Brushie: mở hộp trực quan, cắt nhịp linh hoạt và nổi bật thiết kế sản phẩm.", "tags": ["Booking", "Review sản phẩm"], "feat": 1, "url": "https://www.tiktok.com/@longkhoahoc/video/7688666766641351956", "img": "assets/brushie.webp", "vid": "1UgrAsdrU2VhfUEMMvlW43KksFSD6RwWV", "g": ["#d6246e", "#ff6fa5"]},
     {"t": "Câu chuyện nghề – Diễn viên Jay", "c": "Quay & dựng", "co": "JinPro Network", "sub": "TalkShow & Show giải trí", "role": "Quay chính & Dựng hậu kỳ", "tools": "CapCut", "d": "Talkshow chân dung phong cách tài liệu tại studio nền tối: diễn viên người Mỹ Jay chia sẻ hành trình 6 năm làm nghề tại Việt Nam.", "tags": ["TalkShow", "Studio", "Đa góc máy"], "img": "assets/jp_ts_jay.webp", "pos": "center", "vid": "1y8RphEYeYsj4tBUBI2MDZdBHtk25cYy5", "g": ["#7a1c4f", "#e0489b"], "feat": 1},
     {"t": "KATINAT – Chiến dịch 8/3", "c": "Chụp ảnh", "co": "Thiết kế & Chụp ảnh", "sub": "Chụp ảnh thương mại", "kind": "Thương mại", "role": "Chụp ảnh & Retouch màu", "tools": "Lightroom · Photoshop", "d": "Bộ ảnh thương mại quảng bá ly hoa hồng phiên bản 8/3 của KATINAT: kết hợp ánh sáng tự nhiên, bố cục storefront và màu hồng ngọt đúng tinh thần chiến dịch.", "tags": ["F&B", "KATINAT", "Lifestyle"], "img": "assets/photo_katinat83_4.webp", "pos": "center", "feat": 1, "g": ["#d6246e", "#ff9bc4"], "gallery": [{"src": "assets/photo_katinat83_2.webp", "cap": "Cận cảnh bó hoa hồng pastel và ly phiên bản đặc biệt 8/3"}, {"src": "assets/photo_katinat83_4.webp", "cap": "Concept đôi giữ bó hoa và ly KATINAT 8/3 trước cửa tiệm"}, {"src": "assets/photo_katinat83_1.webp", "cap": "Khung hình lifestyle ngoài trời với điểm nhấn sản phẩm"}, {"src": "assets/photo_katinat83_3.webp", "cap": "Góc máy mặt tiền nhận diện thương hiệu KATINAT"}]},

@@ -844,7 +844,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 
 </style>
 <link rel="stylesheet" href="assets/painted-sky.css?v=real-2">
-<link rel="stylesheet" href="assets/portfolio-layout.css?v=producer-1">
+<link rel="stylesheet" href="assets/portfolio-layout.css?v=producer-2">
 <link rel="stylesheet" href="assets/liquid-glass.css?v=2">
 </head>
 <body>
@@ -901,7 +901,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <p class="role" id="role"></p>
 <p class="disciplines" id="disciplines"></p>
 <p class="lead" id="lead"></p>
-<div class="btns"><a class="btn p" href="#work">Xem dự án nổi bật</a><a class="btn cv" href="assets/CV-Truong-Anh-Quan-Multimedia-Producer.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Tải CV (PDF)</a><a class="contact-shortcut" href="#contact">Liên hệ<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+<div class="btns"><a class="btn p" href="#work">Xem dự án nổi bật</a><a class="btn cv" href="assets/CV-Truong-Anh-Quan-Multimedia-Producer.pdf?v=3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Tải CV (PDF)</a><a class="contact-shortcut" href="#contact">Liên hệ<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
 </div>
 <div class="hero-media">
 <div class="id-stage" id="avatar"></div>
@@ -1492,7 +1492,7 @@ footer{position:relative;z-index:1;border-top:0;background:var(--sand-deep);colo
 <div id="depthGauge" aria-hidden="true"><span class="dg-bar"><i id="dgFill"></i></span><span class="dg-txt"><span class="dg-m" id="dgM">0 m</span><span class="dg-z" id="dgZ">Mặt biển</span></span></div>
 <button id="btt" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
 
-<script src="assets/portfolio-data.js?v=producer-1"></script>
+<script src="assets/portfolio-data.js?v=producer-2"></script>
 <script>
 /* ====== CHỈNH NỘI DUNG Ở ĐÂY ====== */
 const PHOTO="assets/avatar.webp";
@@ -1525,12 +1525,11 @@ function projectButton(image, label, className="more") {
 $("stats").innerHTML=D.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[2]?projectButton(s[2],s[1]+" ↗","stat-link"):s[1]}</span></div>`).join("");
 $("pillars").innerHTML=D.pillars.map(x=>`<div class="pillar"><small>${x[0]}</small><strong>${x[1]}</strong><p>${x[2]}</p></div>`).join("");
 $("aboutText").innerHTML=D.about.map(p=>`<p>${p}</p>`).join("");
+const skillRow=skill=>`<div class="skill-example"><div class="sk-head"><strong>${skill.name}</strong><span class="slvl" aria-label="Mức thành thạo ${skill.score} trên 10">${skill.score}/10</span></div><div class="sk-meter" aria-hidden="true"><i style="width:${skill.score*10}%"></i></div><p>${skill.task}</p>${skill.image?projectButton(skill.image,skill.example):""}</div>`;
 $("skillList").innerHTML=D.skills.map(group=>
-  `<div class="sgroup"><h3>${group.g}</h3>${group.items.map(skill=>
-    `<div class="skill-example"><strong>${skill.name}</strong><p>${skill.task}</p>${projectButton(skill.image,skill.example)}</div>`
-  ).join("")}</div>`
-).join("")+`<div class="sgroup"><h3>Quay phim &amp; Chụp ảnh</h3><div class="chips">${D.prod.map(x=>`<span>${x}</span>`).join("")}</div>${projectButton("assets/photo_katinat83_4.webp","Xem bộ ảnh KATINAT")}</div><div class="sgroup"><h3>Công cụ bổ trợ</h3><div class="chips">${[...D.otherTools,...D.ai].map(x=>`<span>${x}</span>`).join("")}</div></div>`;
-$("timeline").innerHTML=D.exp.map((e,i)=>`<li${e[3]?' class="nodot"':''}>${e[0]?`<time>${e[0]}</time>`:''}<h3>${e[1]}</h3><p>${e[2]}</p>${projectButton(["assets/vsracing.webp","assets/danny_com.webp","assets/jp_ts_quan.webp"][i],"Xem dự án ↗")}</li>`).join("");
+  `<div class="sgroup"><h3>${group.g}</h3>${group.items.map(skillRow).join("")}</div>`
+).join("")+`<div class="sgroup"><h3>Quay phim &amp; Chụp ảnh</h3><div class="chips">${D.prod.map(x=>`<span>${x}</span>`).join("")}</div>${projectButton("assets/photo_katinat83_4.webp","Xem bộ ảnh KATINAT")}</div><div class="sgroup"><h3>Công cụ bổ trợ</h3>${D.otherTools.map(skillRow).join("")}<div class="chips sk-ai">${D.ai.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
+$("timeline").innerHTML=D.exp.map((e,i)=>`<li${e[3]?' class="nodot"':''}>${e[0]?`<time>${e[0]}</time>`:''}<h3>${e[1]}</h3><p>${e[2]}</p>${projectButton(["assets/vsracing.webp","assets/danny_com.webp","assets/jp_ts_quan.webp"][i],"Xem dự án")}</li>`).join("");
 $("edu").innerHTML=D.edu.map(e=>`<li><time>${e[0]}</time><h3 class="sch">${e[3]?`<i class="ic">${e[3]}</i>`:''}<span>${e[1]}</span></h3><p>${e[2]}</p></li>`).join("");
 $("contactText").textContent=D.contactText;
 $("links").innerHTML=D.links.map(l=>`<a class="crow" href="${l[1]}"><span class="cl">${CI[l[0]]||""}<b>${l[0]}</b></span><span class="cv">${l[2]}</span><span class="ar" aria-hidden="true">↗</span></a>`).join("");
@@ -1631,7 +1630,7 @@ document.querySelector("main").addEventListener("click",e=>{
   const u=b.dataset.u||"",mp4=b.dataset.m||"",poster=b.dataset.p||"",isReel=b.dataset.v==="showreel";
   const em=embedOf(u,b.dataset.v),orig=u||"https://drive.google.com/file/d/"+b.dataset.v+"/view";
   const altLink=isReel
-    ? `<a class="alt" href="assets/CV-Truong-Anh-Quan-Multimedia-Producer.pdf" download>Tải CV chi tiết (PDF · 1 trang A4) ↓</a>`
+    ? `<a class="alt" href="assets/CV-Truong-Anh-Quan-Multimedia-Producer.pdf?v=3" download>Tải CV chi tiết (PDF · 1 trang A4) ↓</a>`
     : `<a class="alt" href="${orig}" target="_blank" rel="noopener">${u?"Xem bản gốc trên "+(/tiktok/.test(u)?"TikTok":"Facebook"):"Xem bản gốc chất lượng cao trên Google Drive"} ↗</a>`;
   $("vtag").textContent=isReel?"SHOWREEL 2026":"NOW PLAYING";
   $("vtitle").textContent=b.dataset.t;
