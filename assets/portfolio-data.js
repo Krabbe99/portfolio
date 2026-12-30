@@ -16,8 +16,8 @@ const D = {
     "Tôi theo học Truyền thông đa phương tiện tại Học viện Phụ nữ Việt Nam và chuyên sâu Thiết kế Truyền thông Đa phương tiện tại Arena Multimedia. Ngoài công việc, tôi thích chụp ảnh, làm video và khám phá các quán cà phê."
   ],
   skills: [
-    {g:"Dựng video & Hậu kỳ",items:[["Adobe Premiere Pro",90,"Chủ lực","Cắt dựng · Nhịp phim · TVC · Talkshow"],["CapCut",85,"Thành thạo","Reels · TikTok · Sub nhanh"],["DaVinci Resolve",75,"Khá tốt","Chỉnh màu · Color Grading"],["Adobe After Effects",70,"Ứng dụng tốt","Motion · Title · Hiệu ứng"]]},
-    {g:"Thiết kế đồ họa",items:[["Adobe Photoshop",88,"Chủ lực","Retouch · Key Visual · Poster"],["Adobe Illustrator",82,"Thành thạo","Vector · Bao bì · Dieline"],["Adobe InDesign",72,"Ứng dụng tốt","Dàn trang · Tạp chí · Editorial"],["Canva",75,"Hỗ trợ nhanh","Social Post · Slide nhanh"]]}
+    {g:"Dựng video & Hậu kỳ",items:[["Adobe Premiere Pro",90,"9/10","Cắt dựng · Nhịp phim · TVC · Talkshow"],["CapCut",90,"9/10","Reels · TikTok · Sub nhanh"],["DaVinci Resolve",70,"7/10","Chỉnh màu · Color Grading"],["Adobe After Effects",70,"7/10","Motion · Title · Hiệu ứng"]]},
+    {g:"Thiết kế đồ họa",items:[["Adobe Photoshop",80,"8/10","Retouch · Key Visual · Poster"],["Adobe Illustrator",90,"9/10","Vector · Bao bì · Dieline"],["Adobe InDesign",80,"8/10","Dàn trang · Tạp chí · Editorial"],["Canva",80,"8/10","Social Post · Slide nhanh"],["Figma",80,"8/10","UI/UX · Wireframe · Prototype"]]}
   ],
   prod: ["Quay đa góc máy (Multi-cam)","Ánh sáng Studio & Tự nhiên","Góc máy cận cảnh F&B / Sản phẩm","Chụp ảnh thương mại & Lifestyle","Thu âm & Xử lý tiếng","Chỉnh màu Lightroom"],
   ai: ["ChatGPT","Gemini","Claude","Tạo phụ đề & lồng tiếng AI","Viết kịch bản / ý tưởng","Tạo ảnh và video minh họa"],
