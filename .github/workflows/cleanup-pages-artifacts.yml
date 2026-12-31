@@ -1,9 +1,10 @@
 name: Cleanup GitHub Pages Artifacts
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,11 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - name: Delete old github-pages artifacts
+      - name: Wait for Pages deploy to finish
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Delete github-pages artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
